@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>METIS AIT Data Archive Specification</title>
+  <style>/* METIS palette and typography taken from the supplied LaTeX template. */
+:root {
+  --metis-brown: #632423;
+  --metis-rose: #e5b8b7;
+  --metis-pale: #f2dbdb;
+}
+
+* { box-sizing: border-box; }
+html { background: #e9e7e4; color: #222; }
+body {
+  max-width: 210mm;
+  margin: 2rem auto;
+  background: white;
+  box-shadow: 0 4px 28px #0002;
+  font: 11pt/1.45 "Times New Roman", Times, serif;
+}
+main { padding: 18mm 23mm 22mm; }
+h1, h2, h3, h4, th, .running-header, .running-footer, .cover-metadata, .approvals {
+  font-family: Arial, Helvetica, sans-serif;
+}
+h1, h2, h3, h4 { line-height: 1.2; }
+h2 { margin: 1.7em 0 .7em; font-size: 23pt; font-variant: small-caps; font-weight: normal; }
+h3 { margin: 1.3em 0 .6em; font-size: 17pt; font-weight: normal; }
+h4 { font-size: 13pt; }
+p { margin: .6em 0; }
+a { color: var(--metis-brown); text-underline-offset: .15em; }
+img { max-width: 100%; }
+table { width: 100%; border-collapse: collapse; margin: 1em 0; font-size: 10pt; }
+th, td { padding: .45em .6em; border: 1px solid var(--metis-brown); text-align: left; vertical-align: top; }
+th { background: var(--metis-rose); font-weight: bold; }
+tbody tr:nth-child(even) { background: #fcf7f7; }
+td { overflow-wrap: anywhere; }
+blockquote { margin: 1em 0; padding: .3em 1em; border-left: 3px solid var(--metis-brown); background: #faf5f5; color: #555; }
+code { font: .88em/1.4 monospace; background: #f2f2f2; padding: .1em .2em; overflow-wrap: anywhere; }
+pre { padding: 1em; border: 1px solid #ccc; background: #f2f2f2; white-space: pre-wrap; }
+pre code { padding: 0; }
+.running-header { display: flex; gap: 1em; padding: 6mm 0 2mm; margin: 0 23mm; border-bottom: .5pt solid var(--metis-brown); font-size: 8pt; }
+.running-header span:first-child { flex: 1; }
+.running-header span:not(:first-child) { white-space: nowrap; }
+.running-footer { display: flex; justify-content: space-between; align-items: center; margin: 0 23mm; padding: 0 0 8mm; font-size: 8pt; }
+.running-footer img { width: 25mm; }
+.cover { min-height: 235mm; display: flex; flex-direction: column; }
+.cover-logo { width: 66.9mm; align-self: flex-start; }
+.cover-title { margin: auto 0; padding: 18mm 0; }
+.cover h1 { font-size: 34pt; font-weight: normal; color: var(--metis-brown); border-top: 1.5pt solid var(--metis-brown); border-bottom: 1.5pt solid var(--metis-brown); padding: .3em 0; margin: 0 0 .5em; }
+.cover-metadata table { width: auto; font-size: 14pt; }
+.cover-metadata thead { display: none; }
+.cover-metadata td { border: 0; padding: .15em 1em .15em 0; background: white; }
+.cover-metadata td:first-child { font-size: 10pt; color: #555; }
+.approvals h2 { font-size: 10pt; font-variant: normal; margin: 0; }
+.approvals table { font-size: 9pt; border-top: 1.5pt solid var(--metis-brown); border-bottom: 1.5pt solid var(--metis-brown); }
+.approvals th, .approvals td { border-width: 0 0 1px; background: white; }
+.approvals th { font-size: 8pt; }
+.document-body { border-top: 1px solid var(--metis-brown); }
+.requirements-appendix { margin-top: 3em; }
+.requirements-appendix table { font-size: 9pt; }
+.requirements-appendix td:first-child { white-space: nowrap; }
+
+@media (max-width: 650px) {
+  body { margin: 0; box-shadow: none; }
+  main { padding: 7mm; }
+  .running-header, .running-footer { margin: 0 7mm; }
+  .running-header { flex-wrap: wrap; }
+  .cover { min-height: 90vh; }
+  .cover h1 { font-size: 28pt; }
+  th, td { padding: .3em; }
+  .requirements-appendix td:first-child { white-space: normal; }
+}
+
+@page { size: A4; margin: 22mm 23mm 20mm; }
+@media print {
+  html, body { background: white; }
+  body { max-width: none; margin: 0; box-shadow: none; font-size: 11pt; }
+  main { padding: 0; }
+  .running-header { position: fixed; top: -15mm; left: 0; right: 0; margin: 0; padding-top: 0; }
+  .running-footer { position: fixed; bottom: -15mm; left: 0; right: 0; margin: 0; padding: 0; }
+  .cover { min-height: 253mm; break-after: page; }
+  .cover-title { padding: 10mm 0; }
+  .document-body { border: 0; }
+  h2, h3, h4 { break-after: avoid; }
+  tr, img, pre { break-inside: avoid; }
+  thead { display: table-header-group; }
+  a { color: inherit; text-decoration: none; }
+  p { orphans: 3; widows: 3; }
+  #contents, #introduction, .requirements-appendix { break-before: page; }
+  th, blockquote { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
+</style>
+</head>
+<body>
+  <header class="running-header" aria-hidden="true">
+    <span>METIS AIT Data Archive Specification</span><span>E-SPE-NOVA-MET-2449</span>
+    <span>1.0</span><span>2023-09-05</span>
+  </header>
+  <main>
+    <section class="cover" aria-labelledby="document-title">
+      <img class="cover-logo" src="assets/metis-logo.png" alt="METIS">
+      <div class="cover-title">
+        <h1 id="document-title">METIS AIT Data Archive Specification</h1>
+        <div class="cover-metadata"><table>
+<thead>
+<tr>
+<th>Document field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Document number</td>
+<td>E-SPE-NOVA-MET-2449</td>
+</tr>
+<tr>
+<td>Issue</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>Issue date</td>
+<td>2023-09-05</td>
+</tr>
+<tr>
+<td>Work package</td>
+<td>42</td>
+</tr>
+</tbody>
+</table></div>
+      </div>
+      <div class="approvals"><h2 id="signature-and-approval">Signature and approval</h2>
+        <table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Name</th>
+<th>Date / approval record</th>
+<th>Signature</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Prepared</td>
+<td>H. Buddelmeijer</td>
+<td>05-09-2023</td>
+<td></td>
+</tr>
+<tr>
+<td>Reviewed</td>
+<td>Z. Kostrzewa</td>
+<td>In Polarion</td>
+<td></td>
+</tr>
+<tr>
+<td>Approved</td>
+<td>Adrian Glauser</td>
+<td>In Polarion</td>
+<td></td>
+</tr>
+<tr>
+<td>Released</td>
+<td>Felix Bettonvil</td>
+<td>In Polarion</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+      </div>
+    </section>
+    <article class="document-body">
+      <h2 id="revision-history">Revision history</h2>
+<table>
+<thead>
+<tr>
+<th>Issue</th>
+<th>Date</th>
+<th>Owner</th>
+<th>Changes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td>2020-05-27</td>
+<td>Czoske</td>
+<td>initial draft</td>
+</tr>
+<tr>
+<td>0.1</td>
+<td>2020-09-27</td>
+<td>all</td>
+<td>MTR release</td>
+</tr>
+<tr>
+<td>0.2</td>
+<td>2022-06-30</td>
+<td>all</td>
+<td>preliminary internal release</td>
+</tr>
+<tr>
+<td>0.3</td>
+<td>2022-09-07</td>
+<td>all</td>
+<td>LSS Sections</td>
+</tr>
+<tr>
+<td>0.35</td>
+<td>2023-05-26</td>
+<td>all</td>
+<td>Telluric correction revision</td>
+</tr>
+<tr>
+<td>0.4</td>
+<td>2023-07-01</td>
+<td>all</td>
+<td>Internal review release</td>
+</tr>
+<tr>
+<td>1.0</td>
+<td>2023-09-05</td>
+<td>all</td>
+<td>PIP-FDR release</td>
+</tr>
+</tbody>
+</table>
+<h2 id="contents">Contents</h2>
+<ul>
+<li><a href="#signature-and-approval">Signature and approval</a></li>
+<li><a href="#revision-history">Revision history</a></li>
+<li><a href="#introduction">Introduction</a></li>
+<li><a href="#scope">Scope</a></li>
+<li><a href="#applicable-documents">Applicable documents</a></li>
+<li><a href="#reference-documents">Reference documents</a></li>
+<li><a href="#acronyms">Acronyms</a></li>
+<li><a href="#document-body">Document body</a></li>
+</ul>
+<h2 id="introduction">Introduction</h2>
+<h3 id="scope">Scope</h3>
+<p>This document describes the design of the data reduction software for the
+Mid-infrared E-ELT Imager and Spectrograph (METIS), one of the instruments for the
+Extremely Large Telescope (ELT). It builds upon the Data Reduction Library
+Specifications document (DRLS; see <a href="#reference-documents">Reference documents</a>)
+presented for Preliminary Design Review (PDR) and supersedes that document for
+Final Design Review (FDR).</p>
+<h3 id="applicable-documents">Applicable documents</h3>
+<p>TODO: List the documents that impose requirements on this work, including their
+identifiers, issues, and links. The source references <code>references.bib</code>, which was
+not supplied, so its bibliography cannot be reproduced.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Title</th>
+<th>Document number / issue</th>
+<th>Link</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TODO</td>
+<td>TODO</td>
+<td>TODO</td>
+<td>TODO</td>
+</tr>
+</tbody>
+</table>
+<h3 id="reference-documents">Reference documents</h3>
+<p>TODO: Complete these entries from the missing bibliography. Citation keys are
+preserved below; no titles or destinations have been inferred for DRLVT or PIPVCD.</p>
+<table>
+<thead>
+<tr>
+<th>Citation key</th>
+<th>Title</th>
+<th>Document number / issue</th>
+<th>Link</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DRLS</td>
+<td>Data Reduction Library Specifications</td>
+<td>TODO</td>
+<td>TODO</td>
+</tr>
+<tr>
+<td>DRLVT</td>
+<td>TODO</td>
+<td>TODO</td>
+<td>TODO</td>
+</tr>
+<tr>
+<td>PIPVCD</td>
+<td>TODO</td>
+<td>TODO</td>
+<td>TODO</td>
+</tr>
+</tbody>
+</table>
+<h3 id="acronyms">Acronyms</h3>
+<p>This document employs several abbreviations and acronyms to refer concisely to an
+item, after it has been introduced. The following list helps the reader recall
+the extended meaning of each short expression.</p>
+<table>
+<thead>
+<tr>
+<th>Acronym</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ADC</td>
+<td>Atmospheric Dispersion Corrector</td>
+</tr>
+<tr>
+<td>ADI</td>
+<td>Angular Differential Imaging</td>
+</tr>
+<tr>
+<td>ADU</td>
+<td>Analogue-Digital-Unit</td>
+</tr>
+<tr>
+<td>AIT</td>
+<td>Assembly Integration and Test</td>
+</tr>
+<tr>
+<td>AO</td>
+<td>Adaptive Optics</td>
+</tr>
+<tr>
+<td>CRIRES</td>
+<td>CRyogenic high-resolution InfraRed Echelle Spectrograph</td>
+</tr>
+<tr>
+<td>CPL</td>
+<td>Common Pipeline Library</td>
+</tr>
+<tr>
+<td>DPR</td>
+<td>Data Products</td>
+</tr>
+<tr>
+<td>DRL</td>
+<td>Data Reduction Library</td>
+</tr>
+<tr>
+<td>DRS</td>
+<td>Data Reduction Software</td>
+</tr>
+<tr>
+<td>EDPS</td>
+<td>ESO Data Processing System</td>
+</tr>
+<tr>
+<td>ELFN</td>
+<td>Excess Low Frequency Noise</td>
+</tr>
+<tr>
+<td>ELT</td>
+<td>Extremely Large Telescope</td>
+</tr>
+<tr>
+<td>ESO</td>
+<td>European Southern Observatory</td>
+</tr>
+<tr>
+<td>FDR</td>
+<td>Final Design Review</td>
+</tr>
+<tr>
+<td>FITS</td>
+<td>Flexible Image Transport System</td>
+</tr>
+<tr>
+<td>FoV</td>
+<td>Field-of-View</td>
+</tr>
+<tr>
+<td>FWHM</td>
+<td>Full Width Half Maximum</td>
+</tr>
+<tr>
+<td>HCI</td>
+<td>High-Contrast Imaging</td>
+</tr>
+<tr>
+<td>HDRL</td>
+<td>High-Level Data-Reduction Library</td>
+</tr>
+<tr>
+<td>HITRAN</td>
+<td>HIgh-resolution TRANsmission molecular absorption database</td>
+</tr>
+<tr>
+<td>HST</td>
+<td>Hubble-Space-Telescope</td>
+</tr>
+<tr>
+<td>ICS</td>
+<td>Instrument Control System</td>
+</tr>
+<tr>
+<td>IAU</td>
+<td>International Astronomical Union</td>
+</tr>
+<tr>
+<td>IFU</td>
+<td>Integral Field Unit</td>
+</tr>
+<tr>
+<td>IMG</td>
+<td>Imaging Mode</td>
+</tr>
+<tr>
+<td>IRTF</td>
+<td>NASA Infrared Telescope Facility</td>
+</tr>
+<tr>
+<td>JWST</td>
+<td>James-Webb-Space-Telescope</td>
+</tr>
+<tr>
+<td>KMOS</td>
+<td>K-band Multi Object Spectrograph</td>
+</tr>
+<tr>
+<td>LHATPRO</td>
+<td>Low Humidity And Temperature Profiling microwave RadiOmeter</td>
+</tr>
+<tr>
+<td>LSF</td>
+<td>Line Spread Function</td>
+</tr>
+<tr>
+<td>LMS</td>
+<td>L/M band Spectrograph Subsystem</td>
+</tr>
+<tr>
+<td>LSS</td>
+<td>Long-Slit Spectroscopy</td>
+</tr>
+<tr>
+<td>METIS</td>
+<td>Mid-infrared E-ELT Imager and Spectrograph</td>
+</tr>
+<tr>
+<td>MIR</td>
+<td>Mid-Infrared</td>
+</tr>
+<tr>
+<td>NGS</td>
+<td>Natural Guide Star</td>
+</tr>
+<tr>
+<td>OB</td>
+<td>Observation Block</td>
+</tr>
+<tr>
+<td>OCA</td>
+<td>Organisation Classification Association</td>
+</tr>
+<tr>
+<td>PAE</td>
+<td>Preliminary Acceptance Europe</td>
+</tr>
+<tr>
+<td>PDR</td>
+<td>Preliminary Design Review</td>
+</tr>
+<tr>
+<td>PSF</td>
+<td>Point Spread Function</td>
+</tr>
+<tr>
+<td>PWV</td>
+<td>Precipitable Water Vapour</td>
+</tr>
+<tr>
+<td>QC</td>
+<td>Quality Control</td>
+</tr>
+<tr>
+<td>QCL</td>
+<td>Quantum Cascade Laser</td>
+</tr>
+<tr>
+<td>RSRF</td>
+<td>Relative Spectral Response Function</td>
+</tr>
+<tr>
+<td>SNR</td>
+<td>Signal-to-Noise Ratio</td>
+</tr>
+<tr>
+<td>SCAO</td>
+<td>Single Conjugate Adaptive Optics</td>
+</tr>
+<tr>
+<td>SDP</td>
+<td>Science Data Product</td>
+</tr>
+<tr>
+<td>SOF</td>
+<td>Set-of-Files</td>
+</tr>
+<tr>
+<td>STD</td>
+<td>Standard star</td>
+</tr>
+<tr>
+<td>TSS</td>
+<td>Telluric Standard Star</td>
+</tr>
+<tr>
+<td>WFS</td>
+<td>Wave Front Sensor</td>
+</tr>
+<tr>
+<td>WFS-FS</td>
+<td>Wave Front Sensor Field Selector</td>
+</tr>
+<tr>
+<td>VISIR</td>
+<td>VLT Imager and Spectrometer for mid Infrared</td>
+</tr>
+<tr>
+<td>WCU</td>
+<td>Warm Calibration Unit</td>
+</tr>
+</tbody>
+</table>
+<h2 id="document-body">Document body</h2>
+<p>TODO: Replace this paragraph with the specification, design, or other document
+content. Keep the descriptions with the software they describe, and link to
+source files or existing documentation when that information is maintained there.</p>
+<p>See the <a href="REQUIREMENTS.md">requirements compliance appendix</a>.</p>
+    </article>
+  </main>
+  <footer class="running-footer" aria-hidden="true">
+    <span>E-SPE-NOVA-MET-2449</span>
+    <img src="assets/metis-mark.png" alt="">
+  </footer>
+</body>
+</html>
