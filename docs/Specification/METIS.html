@@ -96,7 +96,7 @@ pre code { padding: 0; }
 <body>
   <header class="running-header" aria-hidden="true">
     <span>METIS AIT Data Archive Specification</span><span>E-SPE-NOVA-MET-2449</span>
-    <span>1.0</span><span>2023-09-05</span>
+    <span>0.1</span><span>2026-11-24</span>
   </header>
   <main>
     <section class="cover" aria-labelledby="document-title">
@@ -117,15 +117,15 @@ pre code { padding: 0; }
 </tr>
 <tr>
 <td>Issue</td>
-<td>1.0</td>
+<td>0.1</td>
 </tr>
 <tr>
 <td>Issue date</td>
-<td>2023-09-05</td>
+<td>2026-11-24</td>
 </tr>
 <tr>
 <td>Work package</td>
-<td>42</td>
+<td>2.5.2</td>
 </tr>
 </tbody>
 </table></div>
@@ -144,25 +144,25 @@ pre code { padding: 0; }
 <tr>
 <td>Prepared</td>
 <td>H. Buddelmeijer</td>
-<td>05-09-2023</td>
+<td>2026-11-24</td>
 <td></td>
 </tr>
 <tr>
 <td>Reviewed</td>
-<td>Z. Kostrzewa</td>
-<td>In Polarion</td>
+<td></td>
+<td></td>
 <td></td>
 </tr>
 <tr>
 <td>Approved</td>
-<td>Adrian Glauser</td>
-<td>In Polarion</td>
+<td></td>
+<td></td>
 <td></td>
 </tr>
 <tr>
 <td>Released</td>
-<td>Felix Bettonvil</td>
-<td>In Polarion</td>
+<td></td>
+<td></td>
 <td></td>
 </tr>
 </tbody>
@@ -182,46 +182,10 @@ pre code { padding: 0; }
 </thead>
 <tbody>
 <tr>
-<td></td>
-<td>2020-05-27</td>
-<td>Czoske</td>
-<td>initial draft</td>
-</tr>
-<tr>
 <td>0.1</td>
-<td>2020-09-27</td>
-<td>all</td>
-<td>MTR release</td>
-</tr>
-<tr>
-<td>0.2</td>
-<td>2022-06-30</td>
-<td>all</td>
-<td>preliminary internal release</td>
-</tr>
-<tr>
-<td>0.3</td>
-<td>2022-09-07</td>
-<td>all</td>
-<td>LSS Sections</td>
-</tr>
-<tr>
-<td>0.35</td>
-<td>2023-05-26</td>
-<td>all</td>
-<td>Telluric correction revision</td>
-</tr>
-<tr>
-<td>0.4</td>
-<td>2023-07-01</td>
-<td>all</td>
-<td>Internal review release</td>
-</tr>
-<tr>
-<td>1.0</td>
-<td>2023-09-05</td>
-<td>all</td>
-<td>PIP-FDR release</td>
+<td>2026-11-24</td>
+<td>H. Buddelmeijer</td>
+<td>Initial Version</td>
 </tr>
 </tbody>
 </table>
@@ -231,44 +195,15 @@ pre code { padding: 0; }
 <li><a href="#revision-history">Revision history</a></li>
 <li><a href="#introduction">Introduction</a></li>
 <li><a href="#scope">Scope</a></li>
-<li><a href="#applicable-documents">Applicable documents</a></li>
 <li><a href="#reference-documents">Reference documents</a></li>
 <li><a href="#acronyms">Acronyms</a></li>
 <li><a href="#document-body">Document body</a></li>
 </ul>
 <h2 id="introduction">Introduction</h2>
+<p>This document specifies the METIS AIT Archive.</p>
 <h3 id="scope">Scope</h3>
-<p>This document describes the design of the data reduction software for the
-Mid-infrared E-ELT Imager and Spectrograph (METIS), one of the instruments for the
-Extremely Large Telescope (ELT). It builds upon the Data Reduction Library
-Specifications document (DRLS; see <a href="#reference-documents">Reference documents</a>)
-presented for Preliminary Design Review (PDR) and supersedes that document for
-Final Design Review (FDR).</p>
-<h3 id="applicable-documents">Applicable documents</h3>
-<p>TODO: List the documents that impose requirements on this work, including their
-identifiers, issues, and links. The source references <code>references.bib</code>, which was
-not supplied, so its bibliography cannot be reproduced.</p>
-<table>
-<thead>
-<tr>
-<th>ID</th>
-<th>Title</th>
-<th>Document number / issue</th>
-<th>Link</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>TODO</td>
-<td>TODO</td>
-<td>TODO</td>
-<td>TODO</td>
-</tr>
-</tbody>
-</table>
+<p>This document describes the AIT Archive for the Mid-infrared E-ELT Imager and Spectrograph (METIS), one of the instruments for the Extremely Large Telescope (ELT).</p>
 <h3 id="reference-documents">Reference documents</h3>
-<p>TODO: Complete these entries from the missing bibliography. Citation keys are
-preserved below; no titles or destinations have been inferred for DRLVT or PIPVCD.</p>
 <table>
 <thead>
 <tr>
@@ -280,29 +215,16 @@ preserved below; no titles or destinations have been inferred for DRLVT or PIPVC
 </thead>
 <tbody>
 <tr>
-<td>DRLS</td>
-<td>Data Reduction Library Specifications</td>
-<td>TODO</td>
-<td>TODO</td>
-</tr>
-<tr>
-<td>DRLVT</td>
-<td>TODO</td>
-<td>TODO</td>
-<td>TODO</td>
-</tr>
-<tr>
-<td>PIPVCD</td>
-<td>TODO</td>
-<td>TODO</td>
-<td>TODO</td>
+<td>DRLD</td>
+<td>Data Reduction Library Design</td>
+<td>(E-REP-AST-MET-1006, 1.0</td>
+<td>https://github.com/AstarVienna/METIS_DRLD</td>
 </tr>
 </tbody>
 </table>
 <h3 id="acronyms">Acronyms</h3>
-<p>This document employs several abbreviations and acronyms to refer concisely to an
-item, after it has been introduced. The following list helps the reader recall
-the extended meaning of each short expression.</p>
+<p>This document employs several abbreviations and acronyms to refer concisely to an item, after it has been introduced.
+The following list helps the reader recall the extended meaning of each short expression.</p>
 <table>
 <thead>
 <tr>
@@ -312,52 +234,12 @@ the extended meaning of each short expression.</p>
 </thead>
 <tbody>
 <tr>
-<td>ADC</td>
-<td>Atmospheric Dispersion Corrector</td>
-</tr>
-<tr>
-<td>ADI</td>
-<td>Angular Differential Imaging</td>
-</tr>
-<tr>
-<td>ADU</td>
-<td>Analogue-Digital-Unit</td>
-</tr>
-<tr>
 <td>AIT</td>
 <td>Assembly Integration and Test</td>
 </tr>
 <tr>
-<td>AO</td>
-<td>Adaptive Optics</td>
-</tr>
-<tr>
-<td>CRIRES</td>
-<td>CRyogenic high-resolution InfraRed Echelle Spectrograph</td>
-</tr>
-<tr>
-<td>CPL</td>
-<td>Common Pipeline Library</td>
-</tr>
-<tr>
-<td>DPR</td>
-<td>Data Products</td>
-</tr>
-<tr>
 <td>DRL</td>
 <td>Data Reduction Library</td>
-</tr>
-<tr>
-<td>DRS</td>
-<td>Data Reduction Software</td>
-</tr>
-<tr>
-<td>EDPS</td>
-<td>ESO Data Processing System</td>
-</tr>
-<tr>
-<td>ELFN</td>
-<td>Excess Low Frequency Noise</td>
 </tr>
 <tr>
 <td>ELT</td>
@@ -368,176 +250,207 @@ the extended meaning of each short expression.</p>
 <td>European Southern Observatory</td>
 </tr>
 <tr>
-<td>FDR</td>
-<td>Final Design Review</td>
-</tr>
-<tr>
 <td>FITS</td>
 <td>Flexible Image Transport System</td>
-</tr>
-<tr>
-<td>FoV</td>
-<td>Field-of-View</td>
-</tr>
-<tr>
-<td>FWHM</td>
-<td>Full Width Half Maximum</td>
-</tr>
-<tr>
-<td>HCI</td>
-<td>High-Contrast Imaging</td>
-</tr>
-<tr>
-<td>HDRL</td>
-<td>High-Level Data-Reduction Library</td>
-</tr>
-<tr>
-<td>HITRAN</td>
-<td>HIgh-resolution TRANsmission molecular absorption database</td>
-</tr>
-<tr>
-<td>HST</td>
-<td>Hubble-Space-Telescope</td>
-</tr>
-<tr>
-<td>ICS</td>
-<td>Instrument Control System</td>
-</tr>
-<tr>
-<td>IAU</td>
-<td>International Astronomical Union</td>
-</tr>
-<tr>
-<td>IFU</td>
-<td>Integral Field Unit</td>
-</tr>
-<tr>
-<td>IMG</td>
-<td>Imaging Mode</td>
-</tr>
-<tr>
-<td>IRTF</td>
-<td>NASA Infrared Telescope Facility</td>
-</tr>
-<tr>
-<td>JWST</td>
-<td>James-Webb-Space-Telescope</td>
-</tr>
-<tr>
-<td>KMOS</td>
-<td>K-band Multi Object Spectrograph</td>
-</tr>
-<tr>
-<td>LHATPRO</td>
-<td>Low Humidity And Temperature Profiling microwave RadiOmeter</td>
-</tr>
-<tr>
-<td>LSF</td>
-<td>Line Spread Function</td>
-</tr>
-<tr>
-<td>LMS</td>
-<td>L/M band Spectrograph Subsystem</td>
-</tr>
-<tr>
-<td>LSS</td>
-<td>Long-Slit Spectroscopy</td>
 </tr>
 <tr>
 <td>METIS</td>
 <td>Mid-infrared E-ELT Imager and Spectrograph</td>
 </tr>
-<tr>
-<td>MIR</td>
-<td>Mid-Infrared</td>
-</tr>
-<tr>
-<td>NGS</td>
-<td>Natural Guide Star</td>
-</tr>
-<tr>
-<td>OB</td>
-<td>Observation Block</td>
-</tr>
-<tr>
-<td>OCA</td>
-<td>Organisation Classification Association</td>
-</tr>
-<tr>
-<td>PAE</td>
-<td>Preliminary Acceptance Europe</td>
-</tr>
-<tr>
-<td>PDR</td>
-<td>Preliminary Design Review</td>
-</tr>
-<tr>
-<td>PSF</td>
-<td>Point Spread Function</td>
-</tr>
-<tr>
-<td>PWV</td>
-<td>Precipitable Water Vapour</td>
-</tr>
-<tr>
-<td>QC</td>
-<td>Quality Control</td>
-</tr>
-<tr>
-<td>QCL</td>
-<td>Quantum Cascade Laser</td>
-</tr>
-<tr>
-<td>RSRF</td>
-<td>Relative Spectral Response Function</td>
-</tr>
-<tr>
-<td>SNR</td>
-<td>Signal-to-Noise Ratio</td>
-</tr>
-<tr>
-<td>SCAO</td>
-<td>Single Conjugate Adaptive Optics</td>
-</tr>
-<tr>
-<td>SDP</td>
-<td>Science Data Product</td>
-</tr>
-<tr>
-<td>SOF</td>
-<td>Set-of-Files</td>
-</tr>
-<tr>
-<td>STD</td>
-<td>Standard star</td>
-</tr>
-<tr>
-<td>TSS</td>
-<td>Telluric Standard Star</td>
-</tr>
-<tr>
-<td>WFS</td>
-<td>Wave Front Sensor</td>
-</tr>
-<tr>
-<td>WFS-FS</td>
-<td>Wave Front Sensor Field Selector</td>
-</tr>
-<tr>
-<td>VISIR</td>
-<td>VLT Imager and Spectrometer for mid Infrared</td>
-</tr>
-<tr>
-<td>WCU</td>
-<td>Warm Calibration Unit</td>
-</tr>
 </tbody>
 </table>
-<h2 id="document-body">Document body</h2>
-<p>TODO: Replace this paragraph with the specification, design, or other document
-content. Keep the descriptions with the software they describe, and link to
-source files or existing documentation when that information is maintained there.</p>
-<p>See the <a href="REQUIREMENTS.md">requirements compliance appendix</a>.</p>
+<h2 id="deliverables">Deliverables</h2>
+<h3 id="infrastructure">Infrastructure</h3>
+<p>METIS AIV Archive infrastructure consisting of following components:</p>
+<ul>
+<li>database for metadata, e.g. FITS headers (the current version is accessible for those with an account at https://metis.hpc.rug.nl)</li>
+<li>bulk storage area for FITS files (and any other bulky data items if needed).</li>
+</ul>
+<p>There will be three versions of this infrastructure:</p>
+<ul>
+<li>Development, to run locally on your machine.</li>
+<li>Testing, a shared infrastructure for testing and validation, with a small amount of storage.</li>
+<li>Production, a shared infrastructure with a large amount of storage.</li>
+</ul>
+<p>The production system will grow with the respective data rates.</p>
+<h3 id="interfaces">Interfaces</h3>
+<p>The archive has four interfaces</p>
+<ul>
+<li>InterFace1: ingest interface between the ICS / INS Workstation and METIS AIV Archive. This is a software→software interface that allows the raw FITS files to be ingested into the METIS Archive.</li>
+<li>InterFace2: an interface between the ESO-Data Processing System with the METIS pipeline on the PIP Workstation and the METIS AIV Archive. This is a software→software interface that allows the processed FITS files output by the pipeline to be ingested into the METIS AIV Archive. </li>
+<li>InterFace3: a web-browser-based Graphical User Interface between the user and the METIS AIV Archive. This is a user↔software interface that allows any person anywhere to query and download data items from the archive. Provided that user has a METIS AIT Archive user account.</li>
+<li>Interface4: an Application Programming Interface for software applications (including jupyter notebooks) to query the METIS Archive and then retrieve data items from the archive as Python objects.</li>
+</ul>
+<h3 id="python-library">Python Library</h3>
+<p>Open source python package(s) called <code>MetisWISE</code>, with</p>
+<ul>
+<li>The METIS AIV Data Model (see below)</li>
+<li>The server side software for both infrastructure components above.</li>
+<li>The client software for interfaces 1, 2 and 4 above.</li>
+</ul>
+<h2 id="interfaces_1">Interfaces</h2>
+<p>Four interfaces are distinguished.</p>
+<h3 id="interface1-ingest-interface-between-ics-ins-workstation-and-metis-aiv-archive">InterFace1: ingest interface between ICS / INS Workstation and METIS AIV Archive</h3>
+<p>The ICS / INS Workstation outputs on the staging area the FITS data that are ESO compliant and conform to the METIS DRLD. During normal operations, the OLAS software will upload the FITS files to the ESO archive. During AIV,  a python Monitoring &amp; Ingest Script installed on the INST Workstation will monitor arrival of new raw FITS data and ingest it into the METIS AIV Archive instead.</p>
+<p>Alternatively, if feasible, the METIS AIV Archive will support the data ingestion interface of the ESO Archive such that the OLAS software itself can be used to ingest the data. This option mimics operations more closely, but would require the OLAS software to be available to us in a timely manner.</p>
+<h3 id="interface2-ingest-interface-between-metis-aiv-pipeline-workstation-and-and-metis-aiv-archivea">InterFace2: ingest interface between METIS AIV Pipeline Workstation and and METIS AIV Archivea</h3>
+<p>Interface2 will have three levels:
+- Interface4 already contains support for ingesting data that can be used as-is. Based upon that we will provide:
+- A script to ingest a specific FITS file.
+- A script + cronjob to monitor a specific directory for new files to ingest automatically.</p>
+<h3 id="interface3-web-browser-based-graphical-user-interface-between-the-user-and-the-metis-aiv-archive">Interface3: Web-browser-based Graphical User Interface between the user and the METIS AIV Archive</h3>
+<p>For illustration, the similar interface for the MICADO Simulated Archive: the  MICADO Simulated Archive web service.</p>
+<h3 id="interface4-application-programmatic-interface-between-python-programs-and-metis-aiv-archive">InterFace4: Application Programmatic Interface between Python programs and METIS AIV Archive</h3>
+<p>All other interfaces are built upon the Python Object-Relational Mapping, but this Python interface can be used on its own. For example, some of the METIS AIV tests might require data that is no longer on the Staging Area. This data can then be queried and retrieved programmatically from the archive.</p>
+<h2 id="data-rates">Data Rates</h2>
+<p>TODO</p>
+<h2 id="use-cases">Use Cases</h2>
+<p>The Platform is meant to be used by following users:</p>
+<ul>
+<li>AIV Test Operator</li>
+<li>AIV manager</li>
+<li>Calibration Scientist</li>
+<li>METIS Pipeline Operator</li>
+</ul>
+<p>Additional users can apply for an account on the METIS AIV Archive; the procedure for this is to be written.</p>
+<p>Some user stories for the archive</p>
+<ol>
+<li>
+<p>Time evolution of METIS construction / functionality
+Teddy is part of the IFU integration team in Leiden and needs to determine whether the correction to the alignment of the LMS boresight was successful (METIS-9795). He takes data with cold METIS, determines the position of the boresight from the fresh data (multiple 10s of frames), and then calls up data from the archive to check whether the offset matches that determined during the warm intervention. 
+For this Teddy needs to access the processed LMS data from the previous bore-sight integration test 2 months ago. Teddy notices that the pipeline software has been updated in the intervening months, and hence wants to re-reduce the raw data from the initial boresight test.</p>
+</li>
+<li>
+<p>Benoit works at ESO in Garching. He needs to characterise the dark current of the Geosnap detector to see if this has changed due to the frequent warm up and cool down cycles. For this he needs access to &gt;10 raw dark frames at &gt;10 different exposure times from all the cool down periods (&gt;5 epochs). This totals &gt;500 frames (30 GB of data). He wishes to download this data set and analyse them locally on his own machine.</p>
+</li>
+<li>
+<p>Remko has just finished running the imager in burst mode for 10 minutes (60k frames = 4TB) to monitor the temperature of the readout electronics. He is interested in fine-tuning the liquid nitrogen pumps to reduce vibrations. After plotting the dark current properties against the temperature sensor values in the FITS headers, he plans to discard the data set. Just in case some-one else redoes the test in the next cool down period, Remko wants to upload every 100th frame to the archive for posterity. Maybe they will be useful again in the future.</p>
+</li>
+<li>
+<p>Yannis is responsible for tracking the scientific performance of METIS during AIV and commissioning. Therefore he is interested in determining the final sensitivity of METIS after using all the tricks the pipeline has to offer. He writes scripts which mimic the use of METIS on-sky and runs mock METIS observations in the integration Hall. To mock an hour-long observation, Yannis runs METIS with the expected read-out parameters for an hour-long OB, thus producing ~100 GB of raw data and several 10 GBs of processed data. As it is his job to track the scientific readiness of METIS over time, he wishes to keep all raw and processed data from each observing run in the archive.</p>
+</li>
+<li>
+<p>Kieran is working on the pipeline and wants to test whether the new persistence correction algorithm from ESO is any good. So Kieran uses some QC parameters to find a particular bright observation, and subsequently queries all exposures taken in the next two hours and downloads those to test the new algorithm.</p>
+</li>
+<li>
+<p>Roy van Boekel finds out that certain data sets are processed incorrectly, and suspects a dependency on the time of day. Roy quickly puts a script together that fetches a key QC parameter of the processed data, as well as the date and the fractional lunar illumination of the raw data, for hundreds of thousands of observations and plots the QC parameter as a function of time.</p>
+</li>
+</ol>
+<h2 id="requirements">Requirements</h2>
+<p>We summarize the following requirements:</p>
+<p>Software:</p>
+<ul>
+<li>[ ] A Python library for the archive (MetisWISE)</li>
+<li>[ ] Using the Data Model as defined by the Pipeline</li>
+</ul>
+<p>Services:</p>
+<ul>
+<li>[ ] Metadadata database</li>
+<li>[ ] Bulk file storage</li>
+</ul>
+<p>In three different deployments:</p>
+<ul>
+<li>[ ] Development</li>
+<li>[ ] Testing</li>
+<li>[ ] Production</li>
+</ul>
+<p>Supporting the following interfaces</p>
+<ul>
+<li>[ ] Interface 1</li>
+<li>[ ] Interface 2</li>
+<li>[ ] Interface 3</li>
+<li>[ ] Interface 4</li>
+</ul>
+<p>Meeting the following use cases</p>
+<ul>
+<li>[ ] Usecase 1</li>
+<li>[ ] Usecase 2</li>
+<li>[ ] Usecase 3</li>
+<li>[ ] Usecase 4</li>
+<li>[ ] Usecase 5</li>
+<li>[ ] Usecase 6</li>
+</ul>
+<p>Achieving the following data rates</p>
+<ul>
+<li>[ ] TODO</li>
+</ul>
+<h2 id="verification-matrices-for-deliveries-per-phase">Verification Matrices for Deliveries per Phase</h2>
+<p>Four delivery phases are identified, where the requirements are met in stages.</p>
+<h3 id="phase-1-development-database-system-for-raw-data">Phase 1: Development database system for raw data.</h3>
+<p>Deployments:</p>
+<ul>
+<li>Development database and data server systems.</li>
+</ul>
+<p>Deliveries:</p>
+<ul>
+<li>Python package (pip or conda) with MetisWISE library. Including</li>
+<li>Data Model for raw data.</li>
+<li>Support for ingesting, querying, and retrieving simulated data.</li>
+<li>Database initialization scripts.</li>
+<li>Scripts for development and test setup.</li>
+<li>Tests for consistency with DRLD and Pipeline.</li>
+<li>Initial ingestion script to run in Leiden integration hall.</li>
+</ul>
+<p>Interfaces supported (for raw data, development infrastructure):
+- Interface 1: Ready for functional testing.
+- Interface 2: Not ready.
+- Interface 3: Ready for functional testing.
+- Interface 4: Ready for functional testing.</p>
+<p>External risks:
+- Simulated data should have the proper structure (as currently defined in the DRLD). Workaround: support part of the data.
+- The WISE system is properly open sourced. Workaround: have the software behind a login.</p>
+<h3 id="phase-2-test-database-system-for-raw-and-processed-data">Phase 2: Test database system for raw and processed data</h3>
+<p>Deployments:
+- Test database and data server systems.</p>
+<p>Deliveries:
+- Python package with MetisWISE library.
+  - Everything from Phase 1.
+  - Support for ingesting, querying, and retrieving processed data.
+  - Queries with the WISE hierarchical dot-syntax.
+- Ingestion script for raw and processed data in Leiden integration hall.</p>
+<p>Interfaces supported (for raw and processed data data, test infrastructure):
+- Interface 1: Ready for functional testing.
+- Interface 2: Ready for functional testing.
+- Interface 3: Ready for functional testing.
+- Interface 4: Ready for functional testing.</p>
+<p>External Risks:
+- Pipeline produces incorrect files. Workaround: support only the files that are available.</p>
+<h3 id="phase-3-delivery-of-functional-database-system-entry-level-for-pipeline-development">Phase 3: Delivery of functional database system: entry level for Pipeline development</h3>
+<p>Deployments:
+- Production database and data server systems.</p>
+<p>Deliveries:
+- Python package with
+  - Everything from Phase 1 and 2.
+  - Support for raw data from the instrument control software.
+- Ingestion script for raw and processed data in Leiden integration hall.</p>
+<p>Interfaces supported (for raw and processed data data, on proposed production infrastructure):
+- Interface 1: Ready for performance testing.
+- Interface 2: Ready for performance testing.
+- Interface 3: Ready for performance testing.
+- Interface 4: Ready for performance testing.</p>
+<p>External Risks:
+- Instrument control software produces incorrect files. Workaround: store files as dumb files.
+- Pipeline produces incorrect files. Workaround: store files as dumb files.
+- No agreement for production infrastructure reached. Workaround: use an interim environment.</p>
+<h3 id="phase-4-delivery-of-production-database-system">Phase 4: Delivery of production database system</h3>
+<p>Deployments:
+- Production database and data server systems.</p>
+<p>Deliveries:
+- Python package with
+  - Everything from Phase 1, 2 and 3.
+- Ingestion script for raw and processed data in Leiden integration hall.</p>
+<p>Interfaces supported (for raw and processed data data, on production infrastructure):
+- Interface 1: Ready for production.
+- Interface 2: Ready for production.
+- Interface 3: Ready for production.
+- Interface 4: Ready for production.</p>
+<p>Performance capabilities:
+- Archive client and server software should support expected data rates.
+- Maximum data rate is currently expected to be 100,000 files totaling 1 TiB per hour.</p>
+<p>External Risks:
+- Instrument control software produces incorrect files. Workaround: store files as dumb files.
+- Pipeline produces incorrect files. Workaround: store files as dumb files.
+- No agreement for production infrastructure reached. Workaround: scale back.</p>
     </article>
   </main>
   <footer class="running-footer" aria-hidden="true">
