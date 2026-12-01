@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 def render(text):
-    # Match the two-space list indentation used by the document and Contents tool.
+    # Match the document's two-space list indentation.
     html = markdown.markdown(text, extensions=["tables", "fenced_code", "toc"],
                              tab_length=2)
     # Both Markdown source files are combined into this standalone document.

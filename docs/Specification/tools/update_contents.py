@@ -54,10 +54,10 @@ def update_contents(text):
     def entries(tokens):
         for token in tokens:
             level = token["level"]
-            if level >= 2 and not (level == 2 and token["name"] == "Contents"):
+            if level == 2 and token["name"] != "Contents":
                 label = unescape(token["name"])
                 label = re.sub(r"([\\\[\]`*_<>])", r"\\\1", label)
-                yield f'{"  " * (level - 2)}- [{label}](#{token["id"]})'
+                yield f'- [{label}](#{token["id"]})'
             yield from entries(token["children"])
 
     newline = "\r\n" if "\r\n" in text else "\n"
