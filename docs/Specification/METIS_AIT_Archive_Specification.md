@@ -171,41 +171,41 @@ We summarize the following requirements:
 
 Software:
 
-- [ ] A Python library for the archive (MetisWISE)
-- [ ] Using the Data Model as defined by the Pipeline
+- A Python library for the archive (MetisWISE)
+- Using the Data Model as defined by the Pipeline
 
 Services:
 
-- [ ] Metadadata database
-- [ ] Bulk file storage
+- Metadadata database
+- Bulk file storage
 
 In three different deployments:
 
-- [ ] Development
-- [ ] Testing
-- [ ] Production
+- Development
+- Testing
+- Production
 
 Supporting the following interfaces
 
-- [ ] Interface 1
-- [ ] Interface 2
-- [ ] Interface 3
-- [ ] Interface 4
+- Interface 1
+- Interface 2
+- Interface 3
+- Interface 4
 
 Meeting the following use cases
 
-- [ ] Usecase 1
-- [ ] Usecase 2
-- [ ] Usecase 3
-- [ ] Usecase 4
-- [ ] Usecase 5
-- [ ] Usecase 6
+- Usecase 1
+- Usecase 2
+- Usecase 3
+- Usecase 4
+- Usecase 5
+- Usecase 6
 
 Achieving the following data rates/volumes
 
-- [ ] TODO
-
-
+- 200 TiB for 2027 and 2028
+- 2 PiB in total
+- minimal supported data rate of 1TiB per hour
 
 ## 7 Verification Matrices for Deliveries per Phase
 
