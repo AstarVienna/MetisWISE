@@ -42,13 +42,7 @@ This document specifies the METIS AIT Archive.
 
 This document describes the AIT Archive for the Mid-infrared E-ELT Imager and Spectrograph (METIS), one of the instruments for the Extremely Large Telescope (ELT).
 
-### Overview
-
-![METIS AIT Archive Overvies](assets/METIS_AIT_Archive_Overview.svg)
-
-
 ### Reference documents
-
 
 | Citation key | Title | Document number / issue | Link |
 | --- | --- | --- | --- |
@@ -86,6 +80,8 @@ There will be three versions of this infrastructure:
 The production system will grow with the respective data rates.
 
 ### Interfaces
+
+![METIS AIT Archive Overvies](assets/METIS_AIT_Archive_Overview.svg)
 
 The archive has four interfaces
 
