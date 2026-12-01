@@ -317,3 +317,7 @@ External Risks:
 - Instrument control software produces incorrect files. Workaround: store files as dumb files.
 - Pipeline produces incorrect files. Workaround: store files as dumb files.
 - No agreement for production infrastructure reached. Workaround: scale back.
+
+### 7.5 Phase 5 & 6: Operations and Maintenance of the Archive
+
+The maintenance and operations phases are beyond the scope of the archive specification.
