@@ -161,14 +161,48 @@ For this Teddy needs to access the processed LMS data from the previous bore-sig
 
 ## Requirements
 
-TODO
+We summarize the following requirements:
 
+Software:
+
+- [ ] A Python library for the archive (MetisWISE)
+
+Services:
+
+- [ ] Metadadata database
+- [ ] Bulk file storage
+
+In three different deployments:
+
+- [ ] Development
+- [ ] Testing
+- [ ] Production
+
+Supporting the following interfaces
+
+- [ ] Interface 1
+- [ ] Interface 2
+- [ ] Interface 3
+- [ ] Interface 4
+
+Meeting the following use cases
+
+- [ ] Usecase 1
+- [ ] Usecase 2
+- [ ] Usecase 3
+- [ ] Usecase 4
+- [ ] Usecase 5
+- [ ] Usecase 6
+
+Achieving the following data rates
+
+- [ ] TODO
 
 
 
 ## Verification Matrices for Deliveries per Phase
 
-Four delivery phases are identified:
+Four delivery phases are identified, where the requirements are met in 
 
 ### Phase 1: Development database system for raw data.
 
