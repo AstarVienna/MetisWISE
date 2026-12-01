@@ -193,27 +193,35 @@ pre code { padding: 0; }
 <ul>
 <li><a href="#signature-and-approval">Signature and approval</a></li>
 <li><a href="#revision-history">Revision history</a></li>
-<li><a href="#introduction">Introduction</a></li>
+<li><a href="#introduction">Introduction</a><ul>
 <li><a href="#scope">Scope</a></li>
 <li><a href="#reference-documents">Reference documents</a></li>
 <li><a href="#acronyms">Acronyms</a></li>
-<li><a href="#deliverables">Deliverables</a></li>
+</ul>
+</li>
+<li><a href="#deliverables">Deliverables</a><ul>
 <li><a href="#infrastructure">Infrastructure</a></li>
 <li><a href="#interfaces">Interfaces</a></li>
 <li><a href="#python-library">Python Library</a></li>
-<li><a href="#interfaces_1">Interfaces</a></li>
+</ul>
+</li>
+<li><a href="#interfaces_1">Interfaces</a><ul>
 <li><a href="#interface1-ingest-interface-between-ics-ins-workstation-and-metis-aiv-archive">Interface1: ingest interface between ICS / INS Workstation and METIS AIV Archive</a></li>
 <li><a href="#interface2-ingest-interface-between-metis-aiv-pipeline-workstation-and-and-metis-aiv-archivea">Interface2: ingest interface between METIS AIV Pipeline Workstation and and METIS AIV Archivea</a></li>
 <li><a href="#interface3-web-browser-based-graphical-user-interface-between-the-user-and-the-metis-aiv-archive">Interface3: Web-browser-based Graphical User Interface between the user and the METIS AIV Archive</a></li>
 <li><a href="#interface4-application-programmatic-interface-between-python-programs-and-metis-aiv-archive">Interface4: Application Programmatic Interface between Python programs and METIS AIV Archive</a></li>
+</ul>
+</li>
 <li><a href="#data-rates">Data Rates</a></li>
 <li><a href="#use-cases">Use Cases</a></li>
 <li><a href="#requirements">Requirements</a></li>
-<li><a href="#verification-matrices-for-deliveries-per-phase">Verification Matrices for Deliveries per Phase</a></li>
+<li><a href="#verification-matrices-for-deliveries-per-phase">Verification Matrices for Deliveries per Phase</a><ul>
 <li><a href="#phase-1-development-database-system-for-raw-data">Phase 1: Development database system for raw data.</a></li>
 <li><a href="#phase-2-test-database-system-for-raw-and-processed-data">Phase 2: Test database system for raw and processed data</a></li>
 <li><a href="#phase-3-delivery-of-functional-database-system-entry-level-for-pipeline-development">Phase 3: Delivery of functional database system: entry level for Pipeline development</a></li>
 <li><a href="#phase-4-delivery-of-production-database-system">Phase 4: Delivery of production database system</a></li>
+</ul>
+</li>
 </ul>
 <h2 id="introduction">Introduction</h2>
 <p>This document specifies the METIS AIT Archive.</p>
@@ -400,12 +408,14 @@ For this Teddy needs to access the processed LMS data from the previous bore-sig
 </ul>
 <p>Deliveries:</p>
 <ul>
-<li>Python package (pip or conda) with MetisWISE library. Including</li>
+<li>Python package (pip or conda) with MetisWISE library. Including<ul>
 <li>Data Model for raw data.</li>
 <li>Support for ingesting, querying, and retrieving simulated data.</li>
 <li>Database initialization scripts.</li>
 <li>Scripts for development and test setup.</li>
 <li>Tests for consistency with DRLD and Pipeline.</li>
+</ul>
+</li>
 <li>Initial ingestion script to run in Leiden integration hall.</li>
 </ul>
 <p>Interfaces supported (for raw data, development infrastructure):</p>
@@ -427,10 +437,12 @@ For this Teddy needs to access the processed LMS data from the previous bore-sig
 </ul>
 <p>Deliveries:</p>
 <ul>
-<li>Python package with MetisWISE library.</li>
+<li>Python package with MetisWISE library.<ul>
 <li>Everything from Phase 1.</li>
 <li>Support for ingesting, querying, and retrieving processed data.</li>
 <li>Queries with the WISE hierarchical dot-syntax.</li>
+</ul>
+</li>
 <li>Ingestion script for raw and processed data in Leiden integration hall.</li>
 </ul>
 <p>Interfaces supported (for raw and processed data data, test infrastructure):</p>
@@ -449,9 +461,11 @@ For this Teddy needs to access the processed LMS data from the previous bore-sig
 </ul>
 <p>Deliveries:</p>
 <ul>
-<li>Python package with</li>
+<li>Python package with<ul>
 <li>Everything from Phase 1 and 2.</li>
 <li>Support for raw data from the instrument control software.</li>
+</ul>
+</li>
 <li>Ingestion script for raw and processed data in Leiden integration hall.</li>
 </ul>
 <p>Interfaces supported (for raw and processed data data, on proposed production infrastructure):</p>
@@ -474,8 +488,10 @@ For this Teddy needs to access the processed LMS data from the previous bore-sig
 </ul>
 <p>Deliveries:</p>
 <ul>
-<li>Python package with</li>
+<li>Python package with<ul>
 <li>Everything from Phase 1, 2 and 3.</li>
+</ul>
+</li>
 <li>Ingestion script for raw and processed data in Leiden integration hall.</li>
 </ul>
 <p>Interfaces supported (for raw and processed data data, on production infrastructure):</p>

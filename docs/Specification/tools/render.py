@@ -15,7 +15,9 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 def render(text):
-    html = markdown.markdown(text, extensions=["tables", "fenced_code", "toc"])
+    # Match the two-space list indentation used by the document and Contents tool.
+    html = markdown.markdown(text, extensions=["tables", "fenced_code", "toc"],
+                             tab_length=2)
     # Both Markdown source files are combined into this standalone document.
     html = re.sub(r'href="METIS_AIT_Archive_Specification\.md(?:#([^" ]+))?"',
                   lambda m: f'href="#{m[1] or "document-title"}"', html)

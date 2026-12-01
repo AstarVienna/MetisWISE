@@ -47,7 +47,8 @@ def update_contents(text):
     suffix = "".join(lines[end:])
 
     # Share the renderer's parsing and anchor rules, including duplicate IDs.
-    document = markdown.Markdown(extensions=["tables", "fenced_code", "toc"])
+    document = markdown.Markdown(extensions=["tables", "fenced_code", "toc"],
+                                 tab_length=2)
     document.convert(prefix + "\n" + suffix)
 
     def entries(tokens):
