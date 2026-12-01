@@ -196,7 +196,7 @@ pre code { padding: 0; }
 <li><a href="#1-introduction">1 Introduction</a></li>
 <li><a href="#2-deliverables">2 Deliverables</a></li>
 <li><a href="#3-interfaces">3 Interfaces</a></li>
-<li><a href="#4-data-rates">4 Data Rates</a></li>
+<li><a href="#4-data-rates-and-volume">4 Data Rates and Volume</a></li>
 <li><a href="#5-use-cases">5 Use Cases</a></li>
 <li><a href="#6-requirements">6 Requirements</a></li>
 <li><a href="#7-verification-matrices-for-deliveries-per-phase">7 Verification Matrices for Deliveries per Phase</a></li>
@@ -305,8 +305,15 @@ The following list helps the reader recall the extended meaning of each short ex
 <p>For illustration, the similar interface for the MICADO Simulated Archive: the  MICADO Simulated Archive web service.</p>
 <h3 id="34-interface4-application-programmatic-interface-between-python-programs-and-metis-aiv-archive">3.4 Interface4: Application Programmatic Interface between Python programs and METIS AIV Archive</h3>
 <p>All other interfaces are built upon the Python Object-Relational Mapping, but this Python interface can be used on its own. For example, some of the METIS AIV tests might require data that is no longer on the Staging Area. This data can then be queried and retrieved programmatically from the archive.</p>
-<h2 id="4-data-rates">4 Data Rates</h2>
-<p>TODO</p>
+<h2 id="4-data-rates-and-volume">4 Data Rates and Volume</h2>
+<p>The data rate will increase over time as more subsystems of METIS will be integrated.  The data floodgates will be expected around January 2029.</p>
+<p>The following assumptions are made about the data:</p>
+<ul>
+<li>About 200 TiB is sufficient for 2027 and 2028.</li>
+<li>About 2 PiB will be needed in total.</li>
+<li>The maximum expected data rate is about 1TiB / hour.</li>
+</ul>
+<p><img alt="Expected METIS Data Volume" src="assets/cumulative_data_volume.svg" /></p>
 <h2 id="5-use-cases">5 Use Cases</h2>
 <p>The Platform is meant to be used by following users:</p>
 <ul>

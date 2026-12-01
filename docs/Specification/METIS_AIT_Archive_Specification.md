@@ -31,7 +31,7 @@
 - [1 Introduction](#1-introduction)
 - [2 Deliverables](#2-deliverables)
 - [3 Interfaces](#3-interfaces)
-- [4 Data Rates](#4-data-rates)
+- [4 Data Rates and Volume](#4-data-rates-and-volume)
 - [5 Use Cases](#5-use-cases)
 - [6 Requirements](#6-requirements)
 - [7 Verification Matrices for Deliveries per Phase](#7-verification-matrices-for-deliveries-per-phase)
@@ -124,10 +124,17 @@ For illustration, the similar interface for the MICADO Simulated Archive: the  M
 ### 3.4 Interface4: Application Programmatic Interface between Python programs and METIS AIV Archive
 All other interfaces are built upon the Python Object-Relational Mapping, but this Python interface can be used on its own. For example, some of the METIS AIV tests might require data that is no longer on the Staging Area. This data can then be queried and retrieved programmatically from the archive.
 
-## 4 Data Rates
+## 4 Data Rates and Volume
 
-TODO
+The data rate will increase over time as more subsystems of METIS will be integrated.  The data floodgates will be expected around January 2029.
 
+The following assumptions are made about the data:
+
+- About 200 TiB is sufficient for 2027 and 2028.
+- About 2 PiB will be needed in total.
+- The maximum expected data rate is about 1TiB / hour.
+
+![Expected METIS Data Volume](assets/cumulative_data_volume.svg)
 
 ## 5 Use Cases
 
