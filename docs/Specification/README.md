@@ -60,3 +60,23 @@ Regenerate the HTML preview afterward with `tools/render.py`.
 
 The PNG logos were rasterized from the supplied PDF logos. Neither renderer
 requires the `LaTeX/` directory once the conversion is adopted.
+
+## Automatic updates before commits
+
+Enable the tracked Git hook once per checkout, from the repository root:
+
+```sh
+git config --local core.hooksPath .githooks
+```
+
+When specification files are staged, the hook runs `update_contents.py` and then
+`render.py`. If the generated Markdown or HTML differs from the staged files, it
+stops the commit: review the updates, stage both files, and retry the commit.
+Unstaged changes to the Markdown, stylesheet, or either tool must be staged or
+stashed first, so the generated HTML matches the inputs being committed.
+Commits unrelated to the specification skip these tools.
+
+The hook uses `docs/Specification/.venv/bin/python`, the repository's
+`.venv/bin/python`, or `python3`, in that order. Install the Markdown dependency
+from `tools/requirements.txt` in the selected environment, as described above.
+Git hook settings are local and are not enabled automatically in new clones.
