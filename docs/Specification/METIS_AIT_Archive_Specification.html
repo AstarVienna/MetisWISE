@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>METIS AIT Data Archive Specification</title>
+  <style>/* METIS palette and typography taken from the supplied LaTeX template. */
+:root {
+  --metis-brown: #632423;
+  --metis-rose: #e5b8b7;
+  --metis-pale: #f2dbdb;
+}
+
+* { box-sizing: border-box; }
+html { background: #e9e7e4; color: #222; }
+body {
+  max-width: 210mm;
+  margin: 2rem auto;
+  background: white;
+  box-shadow: 0 4px 28px #0002;
+  font: 11pt/1.45 "Times New Roman", Times, serif;
+}
+main { padding: 18mm 23mm 22mm; }
+h1, h2, h3, h4, th, .running-header, .running-footer, .cover-metadata, .approvals {
+  font-family: Arial, Helvetica, sans-serif;
+}
+h1, h2, h3, h4 { line-height: 1.2; }
+h2 { margin: 1.7em 0 .7em; font-size: 23pt; font-variant: small-caps; font-weight: normal; }
+h3 { margin: 1.3em 0 .6em; font-size: 17pt; font-weight: normal; }
+h4 { font-size: 13pt; }
+p { margin: .6em 0; }
+a { color: var(--metis-brown); text-underline-offset: .15em; }
+img { max-width: 100%; }
+table { width: 100%; border-collapse: collapse; margin: 1em 0; font-size: 10pt; }
+th, td { padding: .45em .6em; border: 1px solid var(--metis-brown); text-align: left; vertical-align: top; }
+th { background: var(--metis-rose); font-weight: bold; }
+tbody tr:nth-child(even) { background: #fcf7f7; }
+td { overflow-wrap: anywhere; }
+blockquote { margin: 1em 0; padding: .3em 1em; border-left: 3px solid var(--metis-brown); background: #faf5f5; color: #555; }
+code { font: .88em/1.4 monospace; background: #f2f2f2; padding: .1em .2em; overflow-wrap: anywhere; }
+pre { padding: 1em; border: 1px solid #ccc; background: #f2f2f2; white-space: pre-wrap; }
+pre code { padding: 0; }
+.running-header { display: flex; gap: 1em; padding: 6mm 0 2mm; margin: 0 23mm; border-bottom: .5pt solid var(--metis-brown); font-size: 8pt; }
+.running-header span:first-child { flex: 1; }
+.running-header span:not(:first-child) { white-space: nowrap; }
+.running-footer { display: flex; justify-content: space-between; align-items: center; margin: 0 23mm; padding: 0 0 8mm; font-size: 8pt; }
+.running-footer img { width: 25mm; }
+.cover { min-height: 235mm; display: flex; flex-direction: column; }
+.cover-logo { width: 66.9mm; align-self: flex-start; }
+.cover-title { margin: auto 0; padding: 18mm 0; }
+.cover h1 { font-size: 34pt; font-weight: normal; color: var(--metis-brown); border-top: 1.5pt solid var(--metis-brown); border-bottom: 1.5pt solid var(--metis-brown); padding: .3em 0; margin: 0 0 .5em; }
+.cover-metadata table { width: auto; font-size: 14pt; }
+.cover-metadata thead { display: none; }
+.cover-metadata td { border: 0; padding: .15em 1em .15em 0; background: white; }
+.cover-metadata td:first-child { font-size: 10pt; color: #555; }
+.approvals h2 { font-size: 10pt; font-variant: normal; margin: 0; }
+.approvals table { font-size: 9pt; border-top: 1.5pt solid var(--metis-brown); border-bottom: 1.5pt solid var(--metis-brown); }
+.approvals th, .approvals td { border-width: 0 0 1px; background: white; }
+.approvals th { font-size: 8pt; }
+.document-body { border-top: 1px solid var(--metis-brown); }
+.requirements-appendix { margin-top: 3em; }
+.requirements-appendix table { font-size: 9pt; }
+.requirements-appendix td:first-child { white-space: nowrap; }
+
+@media (max-width: 650px) {
+  body { margin: 0; box-shadow: none; }
+  main { padding: 7mm; }
+  .running-header, .running-footer { margin: 0 7mm; }
+  .running-header { flex-wrap: wrap; }
+  .cover { min-height: 90vh; }
+  .cover h1 { font-size: 28pt; }
+  th, td { padding: .3em; }
+  .requirements-appendix td:first-child { white-space: normal; }
+}
+
+@page { size: A4; margin: 22mm 23mm 20mm; }
+@media print {
+  html, body { background: white; }
+  body { max-width: none; margin: 0; box-shadow: none; font-size: 11pt; }
+  main { padding: 0; }
+  .running-header { position: fixed; top: -15mm; left: 0; right: 0; margin: 0; padding-top: 0; }
+  .running-footer { position: fixed; bottom: -15mm; left: 0; right: 0; margin: 0; padding: 0; }
+  .cover { min-height: 253mm; break-after: page; }
+  .cover-title { padding: 10mm 0; }
+  .document-body { border: 0; }
+  h2, h3, h4 { break-after: avoid; }
+  tr, img, pre { break-inside: avoid; }
+  thead { display: table-header-group; }
+  a { color: inherit; text-decoration: none; }
+  p { orphans: 3; widows: 3; }
+  #contents, #introduction, [id="1-introduction"], .requirements-appendix { break-before: page; }
+  th, blockquote { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
+</style>
+</head>
+<body>
+  <header class="running-header" aria-hidden="true">
+    <span>METIS AIT Data Archive Specification</span><span>E-SPE-NOVA-MET-2449</span>
+    <span>0.1</span><span>2026-11-24</span>
+  </header>
+  <main>
+    <section class="cover" aria-labelledby="document-title">
+      <img class="cover-logo" src="assets/metis-logo.png" alt="METIS">
+      <div class="cover-title">
+        <h1 id="document-title">METIS AIT Data Archive Specification</h1>
+        <div class="cover-metadata"><table>
+<thead>
+<tr>
+<th>Document field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Document number</td>
+<td>E-SPE-NOVA-MET-2449</td>
+</tr>
+<tr>
+<td>Issue</td>
+<td>0.1</td>
+</tr>
+<tr>
+<td>Issue date</td>
+<td>2026-11-24</td>
+</tr>
+<tr>
+<td>Work package</td>
+<td>2.5.2</td>
+</tr>
+</tbody>
+</table></div>
+      </div>
+      <div class="approvals"><h2 id="signature-and-approval">Signature and approval</h2>
+        <table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Name</th>
+<th>Date / approval record</th>
+<th>Signature</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Prepared</td>
+<td>H. Buddelmeijer</td>
+<td>2026-11-24</td>
+<td></td>
+</tr>
+<tr>
+<td>Reviewed</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Approved</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Released</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+      </div>
+    </section>
+    <article class="document-body">
+      <h2 id="revision-history">Revision history</h2>
+<table>
+<thead>
+<tr>
+<th>Issue</th>
+<th>Date</th>
+<th>Owner</th>
+<th>Changes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.1</td>
+<td>2026-11-24</td>
+<td>H. Buddelmeijer</td>
+<td>Initial Version</td>
+</tr>
+</tbody>
+</table>
+<h2 id="contents">Contents</h2>
+<ul>
+<li><a href="#signature-and-approval">Signature and approval</a></li>
+<li><a href="#revision-history">Revision history</a></li>
+<li><a href="#1-introduction">1 Introduction</a></li>
+<li><a href="#2-deliverables">2 Deliverables</a></li>
+<li><a href="#3-interfaces">3 Interfaces</a></li>
+<li><a href="#4-data-rates-and-volume">4 Data Rates and Volume</a></li>
+<li><a href="#5-use-cases">5 Use Cases</a></li>
+<li><a href="#6-requirements">6 Requirements</a></li>
+<li><a href="#7-verification-matrices-for-deliveries-per-phase">7 Verification Matrices for Deliveries per Phase</a></li>
+</ul>
+<h2 id="1-introduction">1 Introduction</h2>
+<p>This document specifies the METIS AIT Archive.</p>
+<h3 id="11-scope">1.1 Scope</h3>
+<p>This document describes the AIT Archive for the Mid-infrared E-ELT Imager and Spectrograph (METIS), one of the instruments for the Extremely Large Telescope (ELT).</p>
+<h3 id="12-reference-documents">1.2 Reference documents</h3>
+<table>
+<thead>
+<tr>
+<th>Citation key</th>
+<th>Title</th>
+<th>Document number / issue</th>
+<th>Link</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DRLD</td>
+<td>Data Reduction Library Design</td>
+<td>(E-REP-AST-MET-1006, 1.0</td>
+<td>https://github.com/AstarVienna/METIS_DRLD</td>
+</tr>
+</tbody>
+</table>
+<h3 id="13-acronyms">1.3 Acronyms</h3>
+<p>This document employs several abbreviations and acronyms to refer concisely to an item, after it has been introduced.
+The following list helps the reader recall the extended meaning of each short expression.</p>
+<table>
+<thead>
+<tr>
+<th>Acronym</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AIT</td>
+<td>Assembly Integration and Test</td>
+</tr>
+<tr>
+<td>DRL</td>
+<td>Data Reduction Library</td>
+</tr>
+<tr>
+<td>ELT</td>
+<td>Extremely Large Telescope</td>
+</tr>
+<tr>
+<td>ESO</td>
+<td>European Southern Observatory</td>
+</tr>
+<tr>
+<td>FITS</td>
+<td>Flexible Image Transport System</td>
+</tr>
+<tr>
+<td>METIS</td>
+<td>Mid-infrared E-ELT Imager and Spectrograph</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-deliverables">2 Deliverables</h2>
+<h3 id="21-infrastructure">2.1 Infrastructure</h3>
+<p>METIS AIV Archive infrastructure consisting of following components:</p>
+<ul>
+<li>database for metadata, e.g. FITS headers (the current version is accessible for those with an account at https://metis.hpc.rug.nl)</li>
+<li>bulk storage area for FITS files (and any other bulky data items if needed).</li>
+</ul>
+<p>There will be three versions of this infrastructure:</p>
+<ul>
+<li>Development, to run locally on your machine.</li>
+<li>Testing, a shared infrastructure for testing and validation, with a small amount of storage.</li>
+<li>Production, a shared infrastructure with a large amount of storage.</li>
+</ul>
+<p>The production system will grow with the respective data rates.</p>
+<h3 id="22-interfaces">2.2 Interfaces</h3>
+<p><img alt="METIS AIT Archive Overvies" src="assets/METIS_AIT_Archive_Overview.svg" /></p>
+<p>The archive has four interfaces</p>
+<ul>
+<li>Interface1: ingest interface between the ICS / INS Workstation and METIS AIV Archive. This is a software→software interface that allows the raw FITS files to be ingested into the METIS Archive.</li>
+<li>Interface2: an interface between the ESO-Data Processing System with the METIS pipeline on the PIP Workstation and the METIS AIV Archive. This is a software→software interface that allows the processed FITS files output by the pipeline to be ingested into the METIS AIV Archive. </li>
+<li>Interface3: a web-browser-based Graphical User Interface between the user and the METIS AIV Archive. This is a user↔software interface that allows any person anywhere to query and download data items from the archive. Provided that user has a METIS AIT Archive user account.</li>
+<li>Interface4: an Application Programming Interface for software applications (including jupyter notebooks) to query the METIS Archive and then retrieve data items from the archive as Python objects.</li>
+</ul>
+<h3 id="23-python-library">2.3 Python Library</h3>
+<p>Open source python package(s) called <code>MetisWISE</code>, with</p>
+<ul>
+<li>The METIS AIV Data Model (see below)</li>
+<li>The server side software for both infrastructure components above.</li>
+<li>The client software for interfaces 1, 2 and 4 above.</li>
+</ul>
+<h2 id="3-interfaces">3 Interfaces</h2>
+<p>Four interfaces are distinguished.</p>
+<h3 id="31-interface1-ingest-interface-between-ics-ins-workstation-and-metis-aiv-archive">3.1 Interface1: ingest interface between ICS / INS Workstation and METIS AIV Archive</h3>
+<p>The ICS / INS Workstation outputs on the staging area the FITS data that are ESO compliant and conform to the METIS DRLD. During normal operations, the OLAS software will upload the FITS files to the ESO archive. During AIV,  a python Monitoring &amp; Ingest Script installed on the INST Workstation will monitor arrival of new raw FITS data and ingest it into the METIS AIV Archive instead.</p>
+<p>Alternatively, if feasible, the METIS AIV Archive will support the data ingestion interface of the ESO Archive such that the OLAS software itself can be used to ingest the data. This option mimics operations more closely, but would require the OLAS software to be available to us in a timely manner.</p>
+<h3 id="32-interface2-ingest-interface-between-metis-aiv-pipeline-workstation-and-and-metis-aiv-archivea">3.2 Interface2: ingest interface between METIS AIV Pipeline Workstation and and METIS AIV Archivea</h3>
+<p>Interface2 will have three levels:
+- Interface4 already contains support for ingesting data that can be used as-is. Based upon that we will provide:
+- A script to ingest a specific FITS file.
+- A script + cronjob to monitor a specific directory for new files to ingest automatically.</p>
+<h3 id="33-interface3-web-browser-based-graphical-user-interface-between-the-user-and-the-metis-aiv-archive">3.3 Interface3: Web-browser-based Graphical User Interface between the user and the METIS AIV Archive</h3>
+<p>For illustration, the similar interface for the MICADO Simulated Archive: the  MICADO Simulated Archive web service.</p>
+<h3 id="34-interface4-application-programmatic-interface-between-python-programs-and-metis-aiv-archive">3.4 Interface4: Application Programmatic Interface between Python programs and METIS AIV Archive</h3>
+<p>All other interfaces are built upon the Python Object-Relational Mapping, but this Python interface can be used on its own. For example, some of the METIS AIV tests might require data that is no longer on the Staging Area. This data can then be queried and retrieved programmatically from the archive.</p>
+<h2 id="4-data-rates-and-volume">4 Data Rates and Volume</h2>
+<p>The data rate will increase over time as more subsystems of METIS will be integrated.  The data floodgates will be expected around January 2029.</p>
+<p>The following assumptions are made about the data:</p>
+<ul>
+<li>About 200 TiB is sufficient for 2027 and 2028.</li>
+<li>About 2 PiB will be needed in total.</li>
+<li>The maximum expected data rate is about 1TiB / hour.</li>
+</ul>
+<p><img alt="Expected METIS Data Volume" src="assets/cumulative_data_volume.svg" /></p>
+<h2 id="5-use-cases">5 Use Cases</h2>
+<p>The Platform is meant to be used by following users:</p>
+<ul>
+<li>AIV Test Operator</li>
+<li>AIV manager</li>
+<li>Calibration Scientist</li>
+<li>METIS Pipeline Operator</li>
+</ul>
+<p>Additional users can apply for an account on the METIS AIV Archive; the procedure for this is to be written.</p>
+<p>Some user stories for the archive</p>
+<ol>
+<li>
+<p>Time evolution of METIS construction / functionality
+Teddy is part of the IFU integration team in Leiden and needs to determine whether the correction to the alignment of the LMS boresight was successful (METIS-9795). He takes data with cold METIS, determines the position of the boresight from the fresh data (multiple 10s of frames), and then calls up data from the archive to check whether the offset matches that determined during the warm intervention. 
+For this Teddy needs to access the processed LMS data from the previous bore-sight integration test 2 months ago. Teddy notices that the pipeline software has been updated in the intervening months, and hence wants to re-reduce the raw data from the initial boresight test.</p>
+</li>
+<li>
+<p>Benoit works at ESO in Garching. He needs to characterise the dark current of the Geosnap detector to see if this has changed due to the frequent warm up and cool down cycles. For this he needs access to &gt;10 raw dark frames at &gt;10 different exposure times from all the cool down periods (&gt;5 epochs). This totals &gt;500 frames (30 GB of data). He wishes to download this data set and analyse them locally on his own machine.</p>
+</li>
+<li>
+<p>Remko has just finished running the imager in burst mode for 10 minutes (60k frames = 4TB) to monitor the temperature of the readout electronics. He is interested in fine-tuning the liquid nitrogen pumps to reduce vibrations. After plotting the dark current properties against the temperature sensor values in the FITS headers, he plans to discard the data set. Just in case some-one else redoes the test in the next cool down period, Remko wants to upload every 100th frame to the archive for posterity. Maybe they will be useful again in the future.</p>
+</li>
+<li>
+<p>Yannis is responsible for tracking the scientific performance of METIS during AIV and commissioning. Therefore he is interested in determining the final sensitivity of METIS after using all the tricks the pipeline has to offer. He writes scripts which mimic the use of METIS on-sky and runs mock METIS observations in the integration Hall. To mock an hour-long observation, Yannis runs METIS with the expected read-out parameters for an hour-long OB, thus producing ~100 GB of raw data and several 10 GBs of processed data. As it is his job to track the scientific readiness of METIS over time, he wishes to keep all raw and processed data from each observing run in the archive.</p>
+</li>
+<li>
+<p>Kieran is working on the pipeline and wants to test whether the new persistence correction algorithm from ESO is any good. So Kieran uses some QC parameters to find a particular bright observation, and subsequently queries all exposures taken in the next two hours and downloads those to test the new algorithm.</p>
+</li>
+<li>
+<p>Roy van Boekel finds out that certain data sets are processed incorrectly, and suspects a dependency on the time of day. Roy quickly puts a script together that fetches a key QC parameter of the processed data, as well as the date and the fractional lunar illumination of the raw data, for hundreds of thousands of observations and plots the QC parameter as a function of time.</p>
+</li>
+</ol>
+<h2 id="6-requirements">6 Requirements</h2>
+<p>We summarize the following requirements:</p>
+<p>Software:</p>
+<ul>
+<li>A Python library for the archive (MetisWISE)</li>
+<li>Using the Data Model as defined by the Pipeline</li>
+</ul>
+<p>Services:</p>
+<ul>
+<li>Metadadata database</li>
+<li>Bulk file storage</li>
+</ul>
+<p>In three different deployments:</p>
+<ul>
+<li>Development</li>
+<li>Testing</li>
+<li>Production</li>
+</ul>
+<p>Supporting the following interfaces</p>
+<ul>
+<li>Interface 1</li>
+<li>Interface 2</li>
+<li>Interface 3</li>
+<li>Interface 4</li>
+</ul>
+<p>Meeting the following use cases</p>
+<ul>
+<li>Usecase 1</li>
+<li>Usecase 2</li>
+<li>Usecase 3</li>
+<li>Usecase 4</li>
+<li>Usecase 5</li>
+<li>Usecase 6</li>
+</ul>
+<p>Achieving the following data rates/volumes</p>
+<ul>
+<li>200 TiB for 2027 and 2028</li>
+<li>2 PiB in total</li>
+<li>minimal supported data rate of 1TiB per hour</li>
+</ul>
+<h2 id="7-verification-matrices-for-deliveries-per-phase">7 Verification Matrices for Deliveries per Phase</h2>
+<p>Four delivery phases are identified, where the requirements are met in stages.</p>
+<h3 id="71-phase-1-development-database-system-for-raw-data">7.1 Phase 1: Development database system for raw data.</h3>
+<p>Deployments:</p>
+<ul>
+<li>Development database and data server systems.</li>
+</ul>
+<p>Deliveries:</p>
+<ul>
+<li>Python package (pip or conda) with MetisWISE library. Including<ul>
+<li>Data Model for raw data.</li>
+<li>Support for ingesting, querying, and retrieving simulated data.</li>
+<li>Database initialization scripts.</li>
+<li>Scripts for development and test setup.</li>
+<li>Tests for consistency with DRLD and Pipeline.</li>
+</ul>
+</li>
+<li>Initial ingestion script to run in Leiden integration hall.</li>
+</ul>
+<p>Interfaces supported (for raw data, development infrastructure):</p>
+<ul>
+<li>Interface 1: Ready for functional testing.</li>
+<li>Interface 2: Not ready.</li>
+<li>Interface 3: Ready for functional testing.</li>
+<li>Interface 4: Ready for functional testing.</li>
+</ul>
+<p>External risks:</p>
+<ul>
+<li>Simulated data should have the proper structure (as currently defined in the DRLD). Workaround: support part of the data.</li>
+<li>The WISE system is properly open sourced. Workaround: have the software behind a login.</li>
+</ul>
+<h3 id="72-phase-2-test-database-system-for-raw-and-processed-data">7.2 Phase 2: Test database system for raw and processed data</h3>
+<p>Deployments:</p>
+<ul>
+<li>Test database and data server systems.</li>
+</ul>
+<p>Deliveries:</p>
+<ul>
+<li>Python package with MetisWISE library.<ul>
+<li>Everything from Phase 1.</li>
+<li>Support for ingesting, querying, and retrieving processed data.</li>
+<li>Queries with the WISE hierarchical dot-syntax.</li>
+</ul>
+</li>
+<li>Ingestion script for raw and processed data in Leiden integration hall.</li>
+</ul>
+<p>Interfaces supported (for raw and processed data data, test infrastructure):</p>
+<ul>
+<li>Interface 1: Ready for functional testing.</li>
+<li>Interface 2: Ready for functional testing.</li>
+<li>Interface 3: Ready for functional testing.</li>
+<li>Interface 4: Ready for functional testing.</li>
+</ul>
+<p>External Risks:
+- Pipeline produces incorrect files. Workaround: support only the files that are available.</p>
+<h3 id="73-phase-3-delivery-of-functional-database-system-entry-level-for-pipeline-development">7.3 Phase 3: Delivery of functional database system: entry level for Pipeline development</h3>
+<p>Deployments:</p>
+<ul>
+<li>Production database and data server systems.</li>
+</ul>
+<p>Deliveries:</p>
+<ul>
+<li>Python package with<ul>
+<li>Everything from Phase 1 and 2.</li>
+<li>Support for raw data from the instrument control software.</li>
+</ul>
+</li>
+<li>Ingestion script for raw and processed data in Leiden integration hall.</li>
+</ul>
+<p>Interfaces supported (for raw and processed data data, on proposed production infrastructure):</p>
+<ul>
+<li>Interface 1: Ready for performance testing.</li>
+<li>Interface 2: Ready for performance testing.</li>
+<li>Interface 3: Ready for performance testing.</li>
+<li>Interface 4: Ready for performance testing.</li>
+</ul>
+<p>External Risks:</p>
+<ul>
+<li>Instrument control software produces incorrect files. Workaround: store files as dumb files.</li>
+<li>Pipeline produces incorrect files. Workaround: store files as dumb files.</li>
+<li>No agreement for production infrastructure reached. Workaround: use an interim environment.</li>
+</ul>
+<h3 id="74-phase-4-delivery-of-production-database-system">7.4 Phase 4: Delivery of production database system</h3>
+<p>Deployments:</p>
+<ul>
+<li>Production database and data server systems.</li>
+</ul>
+<p>Deliveries:</p>
+<ul>
+<li>Python package with<ul>
+<li>Everything from Phase 1, 2 and 3.</li>
+</ul>
+</li>
+<li>Ingestion script for raw and processed data in Leiden integration hall.</li>
+</ul>
+<p>Interfaces supported (for raw and processed data data, on production infrastructure):</p>
+<ul>
+<li>Interface 1: Ready for production.</li>
+<li>Interface 2: Ready for production.</li>
+<li>Interface 3: Ready for production.</li>
+<li>Interface 4: Ready for production.</li>
+</ul>
+<p>Performance capabilities:</p>
+<ul>
+<li>Archive client and server software should support expected data rates.</li>
+<li>Maximum data rate is currently expected to be 100,000 files totaling 1 TiB per hour.</li>
+</ul>
+<p>External Risks:</p>
+<ul>
+<li>Instrument control software produces incorrect files. Workaround: store files as dumb files.</li>
+<li>Pipeline produces incorrect files. Workaround: store files as dumb files.</li>
+<li>No agreement for production infrastructure reached. Workaround: scale back.</li>
+</ul>
+<h3 id="75-phase-5-6-operations-and-maintenance-of-the-archive">7.5 Phase 5 &amp; 6: Operations and Maintenance of the Archive</h3>
+<p>The maintenance and operations phases are beyond the scope of the archive specification.</p>
+    </article>
+  </main>
+  <footer class="running-footer" aria-hidden="true">
+    <span>E-SPE-NOVA-MET-2449</span>
+    <img src="assets/metis-mark.png" alt="">
+  </footer>
+</body>
+</html>

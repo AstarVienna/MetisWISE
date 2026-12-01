@@ -1,0 +1,39 @@
+#!/bin/sh
+set -eu
+
+cd "$(git rev-parse --show-toplevel)"
+
+# Unrelated commits do not need the optional documentation dependencies.
+if git diff --cached --quiet -- docs/Specification .githooks/pre-commit; then
+    exit 0
+fi
+
+document=docs/Specification/METIS_AIT_Archive_Specification
+tools=docs/Specification/tools
+
+# Generate from exactly the inputs being committed, preserving partial staging.
+if ! git diff --quiet -- "$document.md" docs/Specification/assets/metis.css \
+    "$tools/update_contents.py" "$tools/render.py"; then
+    echo "Specification inputs have unstaged edits. Stage or stash them before committing." >&2
+    exit 1
+fi
+
+if [ -x docs/Specification/.venv/bin/python ]; then
+    python=docs/Specification/.venv/bin/python
+elif [ -x .venv/bin/python ]; then
+    python=.venv/bin/python
+else
+    python=python3
+fi
+
+"$python" "$tools/update_contents.py"
+"$python" "$tools/render.py"
+
+if ! git diff --quiet -- "$document.md" "$document.html"; then
+    cat >&2 <<'MESSAGE'
+Updated the specification. Review and stage the Markdown and HTML, then retry:
+  git add docs/Specification/METIS_AIT_Archive_Specification.md \
+    docs/Specification/METIS_AIT_Archive_Specification.html
+MESSAGE
+    exit 1
+fi
