@@ -7,16 +7,16 @@
 | Document number | E-SPE-NOVA-MET-2449 |
 | Issue | 0.1 |
 | Issue date | 2026-11-24 |
-| Work package | TODO |
+| Work package | 2.5.2 |
 
 ## Signature and approval
 
 | Role | Name | Date / approval record | Signature |
 | --- | --- | --- | --- |
 | Prepared | H. Buddelmeijer | 2026-11-24 | |
-| Reviewed | Z. Kostrzewa | In Polarion | |
-| Approved | Adrian Glauser | In Polarion | |
-| Released | Felix Bettonvil | In Polarion | |
+| Reviewed | |  | |
+| Approved |  |  | |
+| Released |  | | |
 
 ## Revision history
 
@@ -47,7 +47,7 @@ This document describes the AIT Archive for the Mid-infrared E-ELT Imager and Sp
 
 | Citation key | Title | Document number / issue | Link |
 | --- | --- | --- | --- |
-| DRLD | Data Reduction Library Design | TODO | TODO |
+| DRLD | Data Reduction Library Design | (E-REP-AST-MET-1006, 1.0 | https://github.com/AstarVienna/METIS_DRLD |
 
 ### Acronyms
 
@@ -166,6 +166,7 @@ We summarize the following requirements:
 Software:
 
 - [ ] A Python library for the archive (MetisWISE)
+- [ ] Using the Data Model as defined by the Pipeline
 
 Services:
 
@@ -202,7 +203,7 @@ Achieving the following data rates
 
 ## Verification Matrices for Deliveries per Phase
 
-Four delivery phases are identified, where the requirements are met in 
+Four delivery phases are identified, where the requirements are met in stages.
 
 ### Phase 1: Development database system for raw data.
 
