@@ -17,13 +17,13 @@ ROOT = Path(__file__).resolve().parent.parent
 def render(text):
     html = markdown.markdown(text, extensions=["tables", "fenced_code", "toc"])
     # Both Markdown source files are combined into this standalone document.
-    html = re.sub(r'href="METIS\.md(?:#([^" ]+))?"',
+    html = re.sub(r'href="METIS_AIT_Archive_Specification\.md(?:#([^" ]+))?"',
                   lambda m: f'href="#{m[1] or "document-title"}"', html)
     return html
 
 
 def main():
-    source = (ROOT / "METIS.md").read_text()
+    source = (ROOT / "METIS_AIT_Archive_Specification.md").read_text()
     title = re.search(r"^# (.+)$", source, re.M).group(1)
     # The cover uses the existing Markdown metadata and approval tables.
     # There is no second metadata file to keep in sync.
@@ -70,7 +70,7 @@ def main():
 </body>
 </html>
 '''
-    output = ROOT / "METIS.html"
+    output = ROOT / "METIS_AIT_Archive_Specification.html"
     output.write_text(html)
     print(f"Created {output}")
 

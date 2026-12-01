@@ -1,6 +1,6 @@
 # METIS Markdown document template
 
-Write the document in [METIS.md](METIS.md). Keep these files in the software
+Write the document in [METIS_AIT_Archive_Specification.md](METIS_AIT_Archive_Specification.md). Keep these files in the software
 repository and review their changes along with the code.
 
 The focus is the METIS presentation: logo, brown title rules, sans-serif
@@ -20,7 +20,7 @@ python3 -m venv .venv
 .venv/bin/python tools/render.py
 ```
 
-Open the generated `METIS.html` in a browser. Use Print / Save as PDF with A4
+Open the generated `METIS_AIT_Archive_Specification.html` in a browser. Use Print / Save as PDF with A4
 paper and disable the browser's own headers and footers. Browser pagination
 varies; this preview is an approximation of the LaTeX style. Keep `assets/`
 beside the HTML when sharing it. Regenerate the HTML after editing Markdown;
@@ -32,7 +32,7 @@ could not run in this environment, so the print layout is not visually verified.
 
 ## Editing later
 
-- Update the title and metadata in `METIS.md`, and the project title in `myst.yml`.
+- Update the title and metadata in `METIS_AIT_Archive_Specification.md`, and the project title in `myst.yml`.
 - Add sections with Markdown headings. Link to source code or existing repository
   documentation when the information is maintained there.
 - Use Markdown tables, fenced code blocks, and images.
