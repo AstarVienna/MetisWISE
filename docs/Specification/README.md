@@ -32,16 +32,19 @@ could not run in this environment, so the print layout is not visually verified.
 
 ## Editing later
 
-After changing headings, rebuild the Contents section from the repository root:
+After changing headings, update section numbers and Contents from the repository root:
 
 ```sh
 python3 docs/Specification/tools/update_contents.py
 ```
 
 The tool finds the specification relative to its own location. An optional file
-argument selects another Markdown document. It replaces the existing
-`## Contents` section with links to level 2 (`##`) headings, excluding Contents
-itself and headings inside fenced code blocks.
+argument selects another Markdown document. It numbers headings after Contents
+as `1`, `1.1`, `1.1.1`, and so on; the title and front matter stay unnumbered.
+Use consecutive heading levels (`##`, then `###`, then `####`). Existing section
+numbers are replaced on each run, so inserting or moving sections renumbers them.
+It replaces the existing `## Contents` section with links to level 2 (`##`)
+headings, excluding Contents itself and headings inside fenced code blocks.
 It uses the same Markdown dependency and anchor rules as the HTML renderer.
 Regenerate the HTML preview afterward with `tools/render.py`.
 

@@ -28,29 +28,29 @@
 
 - [Signature and approval](#signature-and-approval)
 - [Revision history](#revision-history)
-- [Introduction](#introduction)
-- [Deliverables](#deliverables)
-- [Interfaces](#interfaces_1)
-- [Data Rates](#data-rates)
-- [Use Cases](#use-cases)
-- [Requirements](#requirements)
-- [Verification Matrices for Deliveries per Phase](#verification-matrices-for-deliveries-per-phase)
+- [1 Introduction](#1-introduction)
+- [2 Deliverables](#2-deliverables)
+- [3 Interfaces](#3-interfaces)
+- [4 Data Rates](#4-data-rates)
+- [5 Use Cases](#5-use-cases)
+- [6 Requirements](#6-requirements)
+- [7 Verification Matrices for Deliveries per Phase](#7-verification-matrices-for-deliveries-per-phase)
 
-## Introduction
+## 1 Introduction
 
 This document specifies the METIS AIT Archive.
 
-### Scope
+### 1.1 Scope
 
 This document describes the AIT Archive for the Mid-infrared E-ELT Imager and Spectrograph (METIS), one of the instruments for the Extremely Large Telescope (ELT).
 
-### Reference documents
+### 1.2 Reference documents
 
 | Citation key | Title | Document number / issue | Link |
 | --- | --- | --- | --- |
 | DRLD | Data Reduction Library Design | (E-REP-AST-MET-1006, 1.0 | https://github.com/AstarVienna/METIS_DRLD |
 
-### Acronyms
+### 1.3 Acronyms
 
 This document employs several abbreviations and acronyms to refer concisely to an item, after it has been introduced.
 The following list helps the reader recall the extended meaning of each short expression.
@@ -64,9 +64,9 @@ The following list helps the reader recall the extended meaning of each short ex
 | FITS | Flexible Image Transport System |
 | METIS | Mid-infrared E-ELT Imager and Spectrograph |
 
-## Deliverables
+## 2 Deliverables
 
-### Infrastructure
+### 2.1 Infrastructure
 
 METIS AIV Archive infrastructure consisting of following components:
 
@@ -81,7 +81,7 @@ There will be three versions of this infrastructure:
 
 The production system will grow with the respective data rates.
 
-### Interfaces
+### 2.2 Interfaces
 
 ![METIS AIT Archive Overvies](assets/METIS_AIT_Archive_Overview.svg)
 
@@ -92,7 +92,7 @@ The archive has four interfaces
 - Interface3: a web-browser-based Graphical User Interface between the user and the METIS AIV Archive. This is a user↔software interface that allows any person anywhere to query and download data items from the archive. Provided that user has a METIS AIT Archive user account.
 - Interface4: an Application Programming Interface for software applications (including jupyter notebooks) to query the METIS Archive and then retrieve data items from the archive as Python objects.
 
-### Python Library
+### 2.3 Python Library
 
 Open source python package(s) called `MetisWISE`, with
 
@@ -101,35 +101,35 @@ Open source python package(s) called `MetisWISE`, with
 - The client software for interfaces 1, 2 and 4 above.
 
 
-## Interfaces
+## 3 Interfaces
 
 Four interfaces are distinguished.
 
-### Interface1: ingest interface between ICS / INS Workstation and METIS AIV Archive
+### 3.1 Interface1: ingest interface between ICS / INS Workstation and METIS AIV Archive
 
 The ICS / INS Workstation outputs on the staging area the FITS data that are ESO compliant and conform to the METIS DRLD. During normal operations, the OLAS software will upload the FITS files to the ESO archive. During AIV,  a python Monitoring & Ingest Script installed on the INST Workstation will monitor arrival of new raw FITS data and ingest it into the METIS AIV Archive instead.
 
 Alternatively, if feasible, the METIS AIV Archive will support the data ingestion interface of the ESO Archive such that the OLAS software itself can be used to ingest the data. This option mimics operations more closely, but would require the OLAS software to be available to us in a timely manner.
 
-### Interface2: ingest interface between METIS AIV Pipeline Workstation and and METIS AIV Archivea
+### 3.2 Interface2: ingest interface between METIS AIV Pipeline Workstation and and METIS AIV Archivea
 
 Interface2 will have three levels:
 - Interface4 already contains support for ingesting data that can be used as-is. Based upon that we will provide:
 - A script to ingest a specific FITS file.
 - A script + cronjob to monitor a specific directory for new files to ingest automatically.
 
-### Interface3: Web-browser-based Graphical User Interface between the user and the METIS AIV Archive
+### 3.3 Interface3: Web-browser-based Graphical User Interface between the user and the METIS AIV Archive
 For illustration, the similar interface for the MICADO Simulated Archive: the  MICADO Simulated Archive web service.
 
-### Interface4: Application Programmatic Interface between Python programs and METIS AIV Archive
+### 3.4 Interface4: Application Programmatic Interface between Python programs and METIS AIV Archive
 All other interfaces are built upon the Python Object-Relational Mapping, but this Python interface can be used on its own. For example, some of the METIS AIV tests might require data that is no longer on the Staging Area. This data can then be queried and retrieved programmatically from the archive.
 
-## Data Rates
+## 4 Data Rates
 
 TODO
 
 
-## Use Cases
+## 5 Use Cases
 
 The Platform is meant to be used by following users:
 
@@ -158,7 +158,7 @@ For this Teddy needs to access the processed LMS data from the previous bore-sig
 
 
 
-## Requirements
+## 6 Requirements
 
 We summarize the following requirements:
 
@@ -200,11 +200,11 @@ Achieving the following data rates/volumes
 
 
 
-## Verification Matrices for Deliveries per Phase
+## 7 Verification Matrices for Deliveries per Phase
 
 Four delivery phases are identified, where the requirements are met in stages.
 
-### Phase 1: Development database system for raw data.
+### 7.1 Phase 1: Development database system for raw data.
 
 Deployments:
 
@@ -232,7 +232,7 @@ External risks:
 - Simulated data should have the proper structure (as currently defined in the DRLD). Workaround: support part of the data.
 - The WISE system is properly open sourced. Workaround: have the software behind a login.
 
-### Phase 2: Test database system for raw and processed data
+### 7.2 Phase 2: Test database system for raw and processed data
  Deployments:
 
 - Test database and data server systems.
@@ -255,7 +255,7 @@ Interfaces supported (for raw and processed data data, test infrastructure):
 External Risks:
 - Pipeline produces incorrect files. Workaround: support only the files that are available.
 
-### Phase 3: Delivery of functional database system: entry level for Pipeline development
+### 7.3 Phase 3: Delivery of functional database system: entry level for Pipeline development
 
 Deployments:
 
@@ -281,7 +281,7 @@ External Risks:
 - Pipeline produces incorrect files. Workaround: store files as dumb files.
 - No agreement for production infrastructure reached. Workaround: use an interim environment.
 
-### Phase 4: Delivery of production database system
+### 7.4 Phase 4: Delivery of production database system
 
 Deployments:
 

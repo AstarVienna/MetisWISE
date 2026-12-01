@@ -82,6 +82,6 @@ pre code { padding: 0; }
   thead { display: table-header-group; }
   a { color: inherit; text-decoration: none; }
   p { orphans: 3; widows: 3; }
-  #contents, #introduction, .requirements-appendix { break-before: page; }
+  #contents, #introduction, [id="1-introduction"], .requirements-appendix { break-before: page; }
   th, blockquote { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
 }
