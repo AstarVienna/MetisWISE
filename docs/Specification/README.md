@@ -32,6 +32,19 @@ could not run in this environment, so the print layout is not visually verified.
 
 ## Editing later
 
+After changing headings, rebuild the Contents section from the repository root:
+
+```sh
+python3 docs/Specification/tools/update_contents.py
+```
+
+The tool finds the specification relative to its own location. An optional file
+argument selects another Markdown
+document. It replaces the existing `## Contents` section with links to level 2–6
+headings, excluding Contents itself and headings inside fenced code blocks.
+It uses the same Markdown dependency and anchor rules as the HTML renderer.
+Regenerate the HTML preview afterward with `tools/render.py`.
+
 - Update the title and metadata in `METIS_AIT_Archive_Specification.md`, and the project title in `myst.yml`.
 - Add sections with Markdown headings. Link to source code or existing repository
   documentation when the information is maintained there.
