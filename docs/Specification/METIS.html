@@ -203,8 +203,6 @@ pre code { padding: 0; }
 <p>This document specifies the METIS AIT Archive.</p>
 <h3 id="scope">Scope</h3>
 <p>This document describes the AIT Archive for the Mid-infrared E-ELT Imager and Spectrograph (METIS), one of the instruments for the Extremely Large Telescope (ELT).</p>
-<h3 id="overview">Overview</h3>
-<p><img alt="METIS AIT Archive Overvies" src="assets/METIS_AIT_Archive_Overview.svg" /></p>
 <h3 id="reference-documents">Reference documents</h3>
 <table>
 <thead>
@@ -276,11 +274,12 @@ The following list helps the reader recall the extended meaning of each short ex
 </ul>
 <p>The production system will grow with the respective data rates.</p>
 <h3 id="interfaces">Interfaces</h3>
+<p><img alt="METIS AIT Archive Overvies" src="assets/METIS_AIT_Archive_Overview.svg" /></p>
 <p>The archive has four interfaces</p>
 <ul>
-<li>InterFace1: ingest interface between the ICS / INS Workstation and METIS AIV Archive. This is a software→software interface that allows the raw FITS files to be ingested into the METIS Archive.</li>
-<li>InterFace2: an interface between the ESO-Data Processing System with the METIS pipeline on the PIP Workstation and the METIS AIV Archive. This is a software→software interface that allows the processed FITS files output by the pipeline to be ingested into the METIS AIV Archive. </li>
-<li>InterFace3: a web-browser-based Graphical User Interface between the user and the METIS AIV Archive. This is a user↔software interface that allows any person anywhere to query and download data items from the archive. Provided that user has a METIS AIT Archive user account.</li>
+<li>Interface1: ingest interface between the ICS / INS Workstation and METIS AIV Archive. This is a software→software interface that allows the raw FITS files to be ingested into the METIS Archive.</li>
+<li>Interface2: an interface between the ESO-Data Processing System with the METIS pipeline on the PIP Workstation and the METIS AIV Archive. This is a software→software interface that allows the processed FITS files output by the pipeline to be ingested into the METIS AIV Archive. </li>
+<li>Interface3: a web-browser-based Graphical User Interface between the user and the METIS AIV Archive. This is a user↔software interface that allows any person anywhere to query and download data items from the archive. Provided that user has a METIS AIT Archive user account.</li>
 <li>Interface4: an Application Programming Interface for software applications (including jupyter notebooks) to query the METIS Archive and then retrieve data items from the archive as Python objects.</li>
 </ul>
 <h3 id="python-library">Python Library</h3>
@@ -292,17 +291,17 @@ The following list helps the reader recall the extended meaning of each short ex
 </ul>
 <h2 id="interfaces_1">Interfaces</h2>
 <p>Four interfaces are distinguished.</p>
-<h3 id="interface1-ingest-interface-between-ics-ins-workstation-and-metis-aiv-archive">InterFace1: ingest interface between ICS / INS Workstation and METIS AIV Archive</h3>
+<h3 id="interface1-ingest-interface-between-ics-ins-workstation-and-metis-aiv-archive">Interface1: ingest interface between ICS / INS Workstation and METIS AIV Archive</h3>
 <p>The ICS / INS Workstation outputs on the staging area the FITS data that are ESO compliant and conform to the METIS DRLD. During normal operations, the OLAS software will upload the FITS files to the ESO archive. During AIV,  a python Monitoring &amp; Ingest Script installed on the INST Workstation will monitor arrival of new raw FITS data and ingest it into the METIS AIV Archive instead.</p>
 <p>Alternatively, if feasible, the METIS AIV Archive will support the data ingestion interface of the ESO Archive such that the OLAS software itself can be used to ingest the data. This option mimics operations more closely, but would require the OLAS software to be available to us in a timely manner.</p>
-<h3 id="interface2-ingest-interface-between-metis-aiv-pipeline-workstation-and-and-metis-aiv-archivea">InterFace2: ingest interface between METIS AIV Pipeline Workstation and and METIS AIV Archivea</h3>
+<h3 id="interface2-ingest-interface-between-metis-aiv-pipeline-workstation-and-and-metis-aiv-archivea">Interface2: ingest interface between METIS AIV Pipeline Workstation and and METIS AIV Archivea</h3>
 <p>Interface2 will have three levels:
 - Interface4 already contains support for ingesting data that can be used as-is. Based upon that we will provide:
 - A script to ingest a specific FITS file.
 - A script + cronjob to monitor a specific directory for new files to ingest automatically.</p>
 <h3 id="interface3-web-browser-based-graphical-user-interface-between-the-user-and-the-metis-aiv-archive">Interface3: Web-browser-based Graphical User Interface between the user and the METIS AIV Archive</h3>
 <p>For illustration, the similar interface for the MICADO Simulated Archive: the  MICADO Simulated Archive web service.</p>
-<h3 id="interface4-application-programmatic-interface-between-python-programs-and-metis-aiv-archive">InterFace4: Application Programmatic Interface between Python programs and METIS AIV Archive</h3>
+<h3 id="interface4-application-programmatic-interface-between-python-programs-and-metis-aiv-archive">Interface4: Application Programmatic Interface between Python programs and METIS AIV Archive</h3>
 <p>All other interfaces are built upon the Python Object-Relational Mapping, but this Python interface can be used on its own. For example, some of the METIS AIV tests might require data that is no longer on the Staging Area. This data can then be queried and retrieved programmatically from the archive.</p>
 <h2 id="data-rates">Data Rates</h2>
 <p>TODO</p>
@@ -372,7 +371,7 @@ For this Teddy needs to access the processed LMS data from the previous bore-sig
 <li>[ ] Usecase 5</li>
 <li>[ ] Usecase 6</li>
 </ul>
-<p>Achieving the following data rates</p>
+<p>Achieving the following data rates/volumes</p>
 <ul>
 <li>[ ] TODO</li>
 </ul>
@@ -393,66 +392,94 @@ For this Teddy needs to access the processed LMS data from the previous bore-sig
 <li>Tests for consistency with DRLD and Pipeline.</li>
 <li>Initial ingestion script to run in Leiden integration hall.</li>
 </ul>
-<p>Interfaces supported (for raw data, development infrastructure):
-- Interface 1: Ready for functional testing.
-- Interface 2: Not ready.
-- Interface 3: Ready for functional testing.
-- Interface 4: Ready for functional testing.</p>
-<p>External risks:
-- Simulated data should have the proper structure (as currently defined in the DRLD). Workaround: support part of the data.
-- The WISE system is properly open sourced. Workaround: have the software behind a login.</p>
+<p>Interfaces supported (for raw data, development infrastructure):</p>
+<ul>
+<li>Interface 1: Ready for functional testing.</li>
+<li>Interface 2: Not ready.</li>
+<li>Interface 3: Ready for functional testing.</li>
+<li>Interface 4: Ready for functional testing.</li>
+</ul>
+<p>External risks:</p>
+<ul>
+<li>Simulated data should have the proper structure (as currently defined in the DRLD). Workaround: support part of the data.</li>
+<li>The WISE system is properly open sourced. Workaround: have the software behind a login.</li>
+</ul>
 <h3 id="phase-2-test-database-system-for-raw-and-processed-data">Phase 2: Test database system for raw and processed data</h3>
-<p>Deployments:
-- Test database and data server systems.</p>
-<p>Deliveries:
-- Python package with MetisWISE library.
-  - Everything from Phase 1.
-  - Support for ingesting, querying, and retrieving processed data.
-  - Queries with the WISE hierarchical dot-syntax.
-- Ingestion script for raw and processed data in Leiden integration hall.</p>
-<p>Interfaces supported (for raw and processed data data, test infrastructure):
-- Interface 1: Ready for functional testing.
-- Interface 2: Ready for functional testing.
-- Interface 3: Ready for functional testing.
-- Interface 4: Ready for functional testing.</p>
+<p>Deployments:</p>
+<ul>
+<li>Test database and data server systems.</li>
+</ul>
+<p>Deliveries:</p>
+<ul>
+<li>Python package with MetisWISE library.</li>
+<li>Everything from Phase 1.</li>
+<li>Support for ingesting, querying, and retrieving processed data.</li>
+<li>Queries with the WISE hierarchical dot-syntax.</li>
+<li>Ingestion script for raw and processed data in Leiden integration hall.</li>
+</ul>
+<p>Interfaces supported (for raw and processed data data, test infrastructure):</p>
+<ul>
+<li>Interface 1: Ready for functional testing.</li>
+<li>Interface 2: Ready for functional testing.</li>
+<li>Interface 3: Ready for functional testing.</li>
+<li>Interface 4: Ready for functional testing.</li>
+</ul>
 <p>External Risks:
 - Pipeline produces incorrect files. Workaround: support only the files that are available.</p>
 <h3 id="phase-3-delivery-of-functional-database-system-entry-level-for-pipeline-development">Phase 3: Delivery of functional database system: entry level for Pipeline development</h3>
-<p>Deployments:
-- Production database and data server systems.</p>
-<p>Deliveries:
-- Python package with
-  - Everything from Phase 1 and 2.
-  - Support for raw data from the instrument control software.
-- Ingestion script for raw and processed data in Leiden integration hall.</p>
-<p>Interfaces supported (for raw and processed data data, on proposed production infrastructure):
-- Interface 1: Ready for performance testing.
-- Interface 2: Ready for performance testing.
-- Interface 3: Ready for performance testing.
-- Interface 4: Ready for performance testing.</p>
-<p>External Risks:
-- Instrument control software produces incorrect files. Workaround: store files as dumb files.
-- Pipeline produces incorrect files. Workaround: store files as dumb files.
-- No agreement for production infrastructure reached. Workaround: use an interim environment.</p>
+<p>Deployments:</p>
+<ul>
+<li>Production database and data server systems.</li>
+</ul>
+<p>Deliveries:</p>
+<ul>
+<li>Python package with</li>
+<li>Everything from Phase 1 and 2.</li>
+<li>Support for raw data from the instrument control software.</li>
+<li>Ingestion script for raw and processed data in Leiden integration hall.</li>
+</ul>
+<p>Interfaces supported (for raw and processed data data, on proposed production infrastructure):</p>
+<ul>
+<li>Interface 1: Ready for performance testing.</li>
+<li>Interface 2: Ready for performance testing.</li>
+<li>Interface 3: Ready for performance testing.</li>
+<li>Interface 4: Ready for performance testing.</li>
+</ul>
+<p>External Risks:</p>
+<ul>
+<li>Instrument control software produces incorrect files. Workaround: store files as dumb files.</li>
+<li>Pipeline produces incorrect files. Workaround: store files as dumb files.</li>
+<li>No agreement for production infrastructure reached. Workaround: use an interim environment.</li>
+</ul>
 <h3 id="phase-4-delivery-of-production-database-system">Phase 4: Delivery of production database system</h3>
-<p>Deployments:
-- Production database and data server systems.</p>
-<p>Deliveries:
-- Python package with
-  - Everything from Phase 1, 2 and 3.
-- Ingestion script for raw and processed data in Leiden integration hall.</p>
-<p>Interfaces supported (for raw and processed data data, on production infrastructure):
-- Interface 1: Ready for production.
-- Interface 2: Ready for production.
-- Interface 3: Ready for production.
-- Interface 4: Ready for production.</p>
-<p>Performance capabilities:
-- Archive client and server software should support expected data rates.
-- Maximum data rate is currently expected to be 100,000 files totaling 1 TiB per hour.</p>
-<p>External Risks:
-- Instrument control software produces incorrect files. Workaround: store files as dumb files.
-- Pipeline produces incorrect files. Workaround: store files as dumb files.
-- No agreement for production infrastructure reached. Workaround: scale back.</p>
+<p>Deployments:</p>
+<ul>
+<li>Production database and data server systems.</li>
+</ul>
+<p>Deliveries:</p>
+<ul>
+<li>Python package with</li>
+<li>Everything from Phase 1, 2 and 3.</li>
+<li>Ingestion script for raw and processed data in Leiden integration hall.</li>
+</ul>
+<p>Interfaces supported (for raw and processed data data, on production infrastructure):</p>
+<ul>
+<li>Interface 1: Ready for production.</li>
+<li>Interface 2: Ready for production.</li>
+<li>Interface 3: Ready for production.</li>
+<li>Interface 4: Ready for production.</li>
+</ul>
+<p>Performance capabilities:</p>
+<ul>
+<li>Archive client and server software should support expected data rates.</li>
+<li>Maximum data rate is currently expected to be 100,000 files totaling 1 TiB per hour.</li>
+</ul>
+<p>External Risks:</p>
+<ul>
+<li>Instrument control software produces incorrect files. Workaround: store files as dumb files.</li>
+<li>Pipeline produces incorrect files. Workaround: store files as dumb files.</li>
+<li>No agreement for production infrastructure reached. Workaround: scale back.</li>
+</ul>
     </article>
   </main>
   <footer class="running-footer" aria-hidden="true">
