@@ -6,7 +6,7 @@
 | --- | --- |
 | Document number | E-SPE-NOVA-MET-2449 |
 | Issue | 0.1 |
-| Issue date | 2026-11-24 |
+| Issue date | 2026-12-01 |
 | Work package | 2.5.2 |
 
 ## Signature and approval
