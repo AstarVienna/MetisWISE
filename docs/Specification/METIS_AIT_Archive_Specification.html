@@ -60,6 +60,15 @@ pre code { padding: 0; }
 .approvals th, .approvals td { border-width: 0 0 1px; background: white; }
 .approvals th { font-size: 8pt; }
 .document-body { border-top: 1px solid var(--metis-brown); }
+.document-body ul, .document-body ol { margin: .8em 0; padding-left: 1.6em; }
+.document-body ul { list-style-type: square; }
+.document-body li { margin: .45em 0; padding-left: .25em; }
+.document-body li::marker { color: var(--metis-brown); }
+.document-body ol > li::marker { font-weight: bold; }
+.document-body li > ul, .document-body li > ol { margin: .35em 0 .5em; }
+.document-body li > ul { list-style-type: circle; }
+.document-body li li { margin: .25em 0; }
+.document-body li > p { margin: .35em 0; }
 .requirements-appendix { margin-top: 3em; }
 .requirements-appendix table { font-size: 9pt; }
 .requirements-appendix td:first-child { white-space: nowrap; }
@@ -325,10 +334,12 @@ The following list helps the reader recall the extended meaning of each short ex
 <p>The ICS / INS Workstation outputs on the staging area the FITS data that are ESO compliant and conform to the METIS DRLD. During normal operations, the OLAS software will upload the FITS files to the ESO archive. During AIT,  a python Monitoring &amp; Ingest Script installed on the INST Workstation will monitor arrival of new raw FITS data and ingest it into the METIS AIT Archive instead.</p>
 <p>Alternatively, if feasible, the METIS AIT Archive will support the data ingestion interface of the ESO Archive such that the OLAS software itself can be used to ingest the data. This option mimics operations more closely, but would require the OLAS software to be available to us in a timely manner.</p>
 <h3 id="32-interface-2-ingest-interface-between-metis-ait-pipeline-workstation-and-metis-ait-archive">3.2 Interface 2: ingest interface between METIS AIT Pipeline Workstation and METIS AIT Archive</h3>
-<p>Interface 2 will have three levels:
-- Interface 4 already contains support for ingesting data that can be used as-is. Based upon that we will provide:
-- A script to ingest a specific FITS file.
-- A script + cronjob to monitor a specific directory for new files to ingest automatically.</p>
+<p>Interface 2 will have three levels:</p>
+<ul>
+<li>Interface 4 already contains support for ingesting data that can be used as-is. Based upon that we will provide:</li>
+<li>A script to ingest a specific FITS file.</li>
+<li>A script + cronjob to monitor a specific directory for new files to ingest automatically.</li>
+</ul>
 <h3 id="33-interface-3-web-browser-based-graphical-user-interface-between-the-user-and-the-metis-ait-archive">3.3 Interface 3: Web-browser-based Graphical User Interface between the user and the METIS AIT Archive</h3>
 <p>For illustration, see the similar interface for the Kilo Degree Survey on https://dbview.astro-wise.org/.</p>
 <h3 id="34-interface-4-application-programmatic-interface-between-python-programs-and-metis-ait-archive">3.4 Interface 4: Application Programmatic Interface between Python programs and METIS AIT Archive</h3>
@@ -818,8 +829,10 @@ methods. More detailed requirements can be derived.</p>
 <li>Interface 3: Ready for functional testing.</li>
 <li>Interface 4: Ready for functional testing.</li>
 </ul>
-<p>External Risks:
-- Pipeline produces incorrect files. Workaround: support only the files that are available.</p>
+<p>External Risks:</p>
+<ul>
+<li>Pipeline produces incorrect files. Workaround: support only the files that are available.</li>
+</ul>
 <h3 id="73-phase-3-delivery-of-functional-database-system-entry-level-for-pipeline-development">7.3 Phase 3: Delivery of functional database system: entry level for Pipeline development</h3>
 <p>Deployments:</p>
 <ul>

@@ -54,6 +54,15 @@ pre code { padding: 0; }
 .approvals th, .approvals td { border-width: 0 0 1px; background: white; }
 .approvals th { font-size: 8pt; }
 .document-body { border-top: 1px solid var(--metis-brown); }
+.document-body ul, .document-body ol { margin: .8em 0; padding-left: 1.6em; }
+.document-body ul { list-style-type: square; }
+.document-body li { margin: .45em 0; padding-left: .25em; }
+.document-body li::marker { color: var(--metis-brown); }
+.document-body ol > li::marker { font-weight: bold; }
+.document-body li > ul, .document-body li > ol { margin: .35em 0 .5em; }
+.document-body li > ul { list-style-type: circle; }
+.document-body li li { margin: .25em 0; }
+.document-body li > p { margin: .35em 0; }
 .requirements-appendix { margin-top: 3em; }
 .requirements-appendix table { font-size: 9pt; }
 .requirements-appendix td:first-child { white-space: nowrap; }

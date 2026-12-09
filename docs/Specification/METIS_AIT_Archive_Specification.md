@@ -120,6 +120,7 @@ Alternatively, if feasible, the METIS AIT Archive will support the data ingestio
 ### 3.2 Interface 2: ingest interface between METIS AIT Pipeline Workstation and METIS AIT Archive
 
 Interface 2 will have three levels:
+
 - Interface 4 already contains support for ingesting data that can be used as-is. Based upon that we will provide:
 - A script to ingest a specific FITS file.
 - A script + cronjob to monitor a specific directory for new files to ingest automatically.
@@ -347,6 +348,7 @@ Interfaces supported (for raw and processed data, test infrastructure):
 - Interface 4: Ready for functional testing.
 
 External Risks:
+
 - Pipeline produces incorrect files. Workaround: support only the files that are available.
 
 ### 7.3 Phase 3: Delivery of functional database system: entry level for Pipeline development
