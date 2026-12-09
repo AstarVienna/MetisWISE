@@ -229,11 +229,6 @@ methods. More detailed requirements can be derived.
 | **Rationale** | Data should be accessible through a web interface. |
 | **Verification** | Design, Test |
 
-| R_ARC_010 | Interface 4, a web interface, will be supported. |
-| --- | --- |
-| **Rationale** | Data should be accessible through a web interface. |
-| **Verification** | Design, Test |
-
 | R_ARC_011 | Interface 4, a web interface, will be supported. |
 | --- | --- |
 | **Rationale** | Data should be accessible through a web interface. |
