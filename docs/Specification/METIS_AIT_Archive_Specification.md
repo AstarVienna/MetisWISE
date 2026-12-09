@@ -5,8 +5,8 @@
 | Document field | Value |
 | --- | --- |
 | Document number | E-SPE-NOVA-MET-2449 |
-| Issue | 0.1 |
-| Issue date | 2026-12-01 |
+| Issue | 0.2 |
+| Issue date | 2026-12-08 |
 | Work package | 2.5.2 |
 
 ## Signature and approval
@@ -163,49 +163,107 @@ For this Teddy needs to access the processed LMS data from the previous bore-sig
 
 6. Roy van Boekel finds out that certain data sets are processed incorrectly, and suspects a dependency on the time of day. Roy quickly puts a script together that fetches a key QC parameter of the processed data, as well as the date and the fractional lunar illumination of the raw data, for hundreds of thousands of observations and plots the QC parameter as a function of time.
 
-
-
 ## 6 Requirements
 
-We summarize the following requirements:
+We summarize the following top level requirements.
+More detailed requirements can be derived
 
 Software:
 
-- A Python library for the archive (MetisWISE)
-- Using the Data Model as defined by the Pipeline
+- R_ARC_001: The Archive client software will be delivered as a Python library.
+- Rationale: The rest of the METIS data reduction environment is mostly Python.
+- Verification: Design, Inspection
+
+- R_ARC_002: The Archive uses the Data Model as defined by the Pipeline
+- Rationale: The Archive and the Pipeline should use the same data model.
+- Verification: Design, Inspection
 
 Services:
 
-- Metadadata database
-- Bulk file storage
+- R_ARC_003: The Archive should include a metadadata database that stores the header information from the FITS files.
+- Rationale: The database allows the users to search for the FITS files they need.
+- Verification: Design, Inspection
+
+- R_ARC_004: The Archive should include a bulk data server to store the FITS files themselves.
+- Rationale: The data server allows the users to download the FITS files.
+- Verification: Design, Inspection
 
 In three different deployments:
 
-- Development
-- Testing
-- Production
+- R_ARC_005: There will be a development environment that people can set-up locally.
+- Rationale: A development environment allows people to experiment with the archive software themselves.
+- Verification: Design, Inspection
+
+- R_ARC_006: There will be a testing environment of the archive that can be used to test and validate new versions of the archive software.
+- Rationale: This will ensure smooth upgrades of the archive and will allow tests to be performed.
+- Verification: Design, Inspection
+
+- R_ARC_007: There will be a production archive.
+- Rationale: This archive will host the data.
+- Verification: Design, Inspection
 
 Supporting the following interfaces
 
-- Interface 1
-- Interface 2
-- Interface 3
-- Interface 4
+- R_ARC_008: Interface 1, automatic ingestion of raw data, will be supported.
+- Rationale: Data should be ingested automatically.
+- Verification: Design, Test
+
+- R_ARC_009: Interface 2, automatic ingestion of processed data, will be supported.
+- Rationale: Processed data should be ingested automatically.
+- Verification: Design, Test
+
+- R_ARC_010: Interface 3, a web interface, will be supported.
+- Rationale: Data should be accessible through a web interface.
+- Verification: Design, Test
+
+- R_ARC_010: Interface 4, a web interface, will be supported.
+- Rationale: Data should be accessible through a web interface.
+- Verification: Design, Test
+
+- R_ARC_011: Interface 4, a web interface, will be supported.
+- Rationale: Data should be accessible through a web interface.
+- Verification: Design, Test
 
 Meeting the following use cases
 
-- Usecase 1
-- Usecase 2
-- Usecase 3
-- Usecase 4
-- Usecase 5
-- Usecase 6
+- R_ARC_101: Use case 1  will be supported.
+- Rationale: See use case description.
+- Verification: Design, Test
+
+- R_ARC_102: Use case 2  will be supported.
+- Rationale: See use case description.
+- Verification: Design, Test
+
+- R_ARC_103: Use case 3  will be supported.
+- Rationale: See use case description.
+- Verification: Design, Test
+
+- R_ARC_104: Use case 4  will be supported.
+- Rationale: See use case description.
+- Verification: Design, Test
+
+- R_ARC_105: Use case 5  will be supported.
+- Rationale: See use case description.
+- Verification: Design, Test
+
+- R_ARC_106: Use case 6  will be supported.
+- Rationale: See use case description.
+- Verification: Design, Test
+
 
 Achieving the following data rates/volumes
 
-- 200 TiB for 2027 and 2028
-- 2 PiB in total
-- minimal supported data rate of 1TiB per hour
+- R_ARC_201: The METIS Data Archive shall have a minimum useable capacity of 2.1 PiB.
+Rationale: 2026 December METIS AIT Data Flow with Data Rates estimate of 1.62 PiB plus 30% margin. The maximum capacity is not needed until the start of Phase E of the METIS AIT Flow.
+Verification: Design, Inspection
+
+- R_ARC_202: The Archive shall have a minimum capacity of 300 TiB for up to Phase E of the METIS AIT Flow.
+- Rationale: 2026 December METIS AIT Data Flow with Data Rates estimate of 200 TiB plus 30% margin.
+- Verification: Design, Inspection
+
+R_ARC_203: The METIS Data Archive shall receive data from the Instrument Workstation at rates up to 1.05 TiB per hour.
+Rationale: E-LIS-NOVA-MET-1161 Rev 4 science mode maximum data rate of 10.5 TiB over 10 hour night. 
+Verification: Design, Test
 
 ## 7 Verification Matrices for Deliveries per Phase
 

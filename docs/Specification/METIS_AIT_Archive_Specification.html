@@ -96,7 +96,7 @@ pre code { padding: 0; }
 <body>
   <header class="running-header" aria-hidden="true">
     <span>METIS AIT Data Archive Specification</span><span>E-SPE-NOVA-MET-2449</span>
-    <span>0.1</span><span>2026-12-01</span>
+    <span>0.2</span><span>2026-12-08</span>
   </header>
   <main>
     <section class="cover" aria-labelledby="document-title">
@@ -117,11 +117,11 @@ pre code { padding: 0; }
 </tr>
 <tr>
 <td>Issue</td>
-<td>0.1</td>
+<td>0.2</td>
 </tr>
 <tr>
 <td>Issue date</td>
-<td>2026-12-01</td>
+<td>2026-12-08</td>
 </tr>
 <tr>
 <td>Work package</td>
@@ -347,45 +347,145 @@ For this Teddy needs to access the processed LMS data from the previous bore-sig
 </li>
 </ol>
 <h2 id="6-requirements">6 Requirements</h2>
-<p>We summarize the following requirements:</p>
+<p>We summarize the following top level requirements.
+More detailed requirements can be derived</p>
 <p>Software:</p>
 <ul>
-<li>A Python library for the archive (MetisWISE)</li>
-<li>Using the Data Model as defined by the Pipeline</li>
+<li>R_ARC_001: The Archive client software will be delivered as a Python library.</li>
+<li>Rationale: The rest of the METIS data reduction environment is mostly Python.</li>
+<li>
+<p>Verification: Design, Inspection</p>
+</li>
+<li>
+<p>R_ARC_002: The Archive uses the Data Model as defined by the Pipeline</p>
+</li>
+<li>Rationale: The Archive and the Pipeline should use the same data model.</li>
+<li>Verification: Design, Inspection</li>
 </ul>
 <p>Services:</p>
 <ul>
-<li>Metadadata database</li>
-<li>Bulk file storage</li>
+<li>R_ARC_003: The Archive should include a metadadata database that stores the header information from the FITS files.</li>
+<li>Rationale: The database allows the users to search for the FITS files they need.</li>
+<li>
+<p>Verification: Design, Inspection</p>
+</li>
+<li>
+<p>R_ARC_004: The Archive should include a bulk data server to store the FITS files themselves.</p>
+</li>
+<li>Rationale: The data server allows the users to download the FITS files.</li>
+<li>Verification: Design, Inspection</li>
 </ul>
 <p>In three different deployments:</p>
 <ul>
-<li>Development</li>
-<li>Testing</li>
-<li>Production</li>
+<li>R_ARC_005: There will be a development environment that people can set-up locally.</li>
+<li>Rationale: A development environment allows people to experiment with the archive software themselves.</li>
+<li>
+<p>Verification: Design, Inspection</p>
+</li>
+<li>
+<p>R_ARC_006: There will be a testing environment of the archive that can be used to test and validate new versions of the archive software.</p>
+</li>
+<li>Rationale: This will ensure smooth upgrades of the archive and will allow tests to be performed.</li>
+<li>
+<p>Verification: Design, Inspection</p>
+</li>
+<li>
+<p>R_ARC_007: There will be a production archive.</p>
+</li>
+<li>Rationale: This archive will host the data.</li>
+<li>Verification: Design, Inspection</li>
 </ul>
 <p>Supporting the following interfaces</p>
 <ul>
-<li>Interface 1</li>
-<li>Interface 2</li>
-<li>Interface 3</li>
-<li>Interface 4</li>
+<li>R_ARC_008: Interface 1, automatic ingestion of raw data, will be supported.</li>
+<li>Rationale: Data should be ingested automatically.</li>
+<li>
+<p>Verification: Design, Test</p>
+</li>
+<li>
+<p>R_ARC_009: Interface 2, automatic ingestion of processed data, will be supported.</p>
+</li>
+<li>Rationale: Processed data should be ingested automatically.</li>
+<li>
+<p>Verification: Design, Test</p>
+</li>
+<li>
+<p>R_ARC_010: Interface 3, a web interface, will be supported.</p>
+</li>
+<li>Rationale: Data should be accessible through a web interface.</li>
+<li>
+<p>Verification: Design, Test</p>
+</li>
+<li>
+<p>R_ARC_010: Interface 4, a web interface, will be supported.</p>
+</li>
+<li>Rationale: Data should be accessible through a web interface.</li>
+<li>
+<p>Verification: Design, Test</p>
+</li>
+<li>
+<p>R_ARC_011: Interface 4, a web interface, will be supported.</p>
+</li>
+<li>Rationale: Data should be accessible through a web interface.</li>
+<li>Verification: Design, Test</li>
 </ul>
 <p>Meeting the following use cases</p>
 <ul>
-<li>Usecase 1</li>
-<li>Usecase 2</li>
-<li>Usecase 3</li>
-<li>Usecase 4</li>
-<li>Usecase 5</li>
-<li>Usecase 6</li>
+<li>R_ARC_101: Use case 1  will be supported.</li>
+<li>Rationale: See use case description.</li>
+<li>
+<p>Verification: Design, Test</p>
+</li>
+<li>
+<p>R_ARC_102: Use case 2  will be supported.</p>
+</li>
+<li>Rationale: See use case description.</li>
+<li>
+<p>Verification: Design, Test</p>
+</li>
+<li>
+<p>R_ARC_103: Use case 3  will be supported.</p>
+</li>
+<li>Rationale: See use case description.</li>
+<li>
+<p>Verification: Design, Test</p>
+</li>
+<li>
+<p>R_ARC_104: Use case 4  will be supported.</p>
+</li>
+<li>Rationale: See use case description.</li>
+<li>
+<p>Verification: Design, Test</p>
+</li>
+<li>
+<p>R_ARC_105: Use case 5  will be supported.</p>
+</li>
+<li>Rationale: See use case description.</li>
+<li>
+<p>Verification: Design, Test</p>
+</li>
+<li>
+<p>R_ARC_106: Use case 6  will be supported.</p>
+</li>
+<li>Rationale: See use case description.</li>
+<li>Verification: Design, Test</li>
 </ul>
 <p>Achieving the following data rates/volumes</p>
 <ul>
-<li>200 TiB for 2027 and 2028</li>
-<li>2 PiB in total</li>
-<li>minimal supported data rate of 1TiB per hour</li>
+<li>
+<p>R_ARC_201: The METIS Data Archive shall have a minimum useable capacity of 2.1 PiB.
+Rationale: 2026 December METIS AIT Data Flow with Data Rates estimate of 1.62 PiB plus 30% margin. The maximum capacity is not needed until the start of Phase E of the METIS AIT Flow.
+Verification: Design, Inspection</p>
+</li>
+<li>
+<p>R_ARC_202: The Archive shall have a minimum capacity of 300 TiB for up to Phase E of the METIS AIT Flow.</p>
+</li>
+<li>Rationale: 2026 December METIS AIT Data Flow with Data Rates estimate of 200 TiB plus 30% margin.</li>
+<li>Verification: Design, Inspection</li>
 </ul>
+<p>R_ARC_203: The METIS Data Archive shall receive data from the Instrument Workstation at rates up to 1.05 TiB per hour.
+Rationale: E-LIS-NOVA-MET-1161 Rev 4 science mode maximum data rate of 10.5 TiB over 10 hour night. 
+Verification: Design, Test</p>
 <h2 id="7-verification-matrices-for-deliveries-per-phase">7 Verification Matrices for Deliveries per Phase</h2>
 <p>Four delivery phases are identified, where the requirements are met in stages.</p>
 <h3 id="71-phase-1-development-database-system-for-raw-data">7.1 Phase 1: Development database system for raw data.</h3>
