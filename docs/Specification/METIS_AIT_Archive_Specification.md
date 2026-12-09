@@ -163,6 +163,8 @@ For this Teddy needs to access the processed LMS data from the previous bore-sig
 
 6. Roy van Boekel finds out that certain data sets are processed incorrectly, and suspects a dependency on the time of day. Roy quickly puts a script together that fetches a key QC parameter of the processed data, as well as the date and the fractional lunar illumination of the raw data, for hundreds of thousands of observations and plots the QC parameter as a function of time.
 
+7. The alignment of one of the filter wheels seems off during AIT; the archive is consulted for exposures from the WCU camera to proof the filters were correctly installed.
+
 ## 6 Requirements
 
 We summarize the following top level requirements.
@@ -247,6 +249,10 @@ Meeting the following use cases
 - Verification: Design, Test
 
 - R_ARC_106: Use case 6  will be supported.
+- Rationale: See use case description.
+- Verification: Design, Test
+
+- R_ARC_107: Use case 7  will be supported.
 - Rationale: See use case description.
 - Verification: Design, Test
 
