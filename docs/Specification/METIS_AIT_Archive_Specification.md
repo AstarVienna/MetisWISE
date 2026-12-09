@@ -39,138 +39,279 @@
 
 ## 1 Introduction
 
-This document specifies the METIS AIT Archive.
+This document specifies the Assembly Integration and Test (AIT) Archive for the
+Mid-infrared E-ELT Imager and Spectrograph (METIS), an instrument for the Extremely
+Large Telescope (ELT). It describes the archive deliverables, interfaces, expected
+data volumes and user workflows, followed by requirements and a phased
+verification plan.
 
 ### 1.1 Scope
 
-This document describes the AIT Archive for the Mid-infrared E-ELT Imager and Spectrograph (METIS), one of the instruments for the Extremely Large Telescope (ELT).
+The archive supports ingestion of simulated and instrument raw FITS data and
+processed FITS products from the METIS Pipeline. It provides a metadata database,
+bulk file storage, a web interface and a Python interface for finding and
+retrieving those data. Its data model follows the Pipeline data model and the
+Data Reduction Library Design (DRLD).
+
+The archive supplies the data access needed for the scientific workflows in
+section 5. Pipeline execution and scientific analysis are performed by users and
+their software, as described in section 7.4. This specification covers the four
+archive delivery phases; subsequent operations and maintenance are outside its
+scope (section 7.6).
 
 ### 1.2 Reference documents
 
-| Citation key | Title | Document number / issue | Link |
+| Citation key | Document / source | Document number / issue | Location / availability |
 | --- | --- | --- | --- |
-| DRLD | Data Reduction Library Design | E-REP-AST-MET-1006, 1.0 | https://github.com/AstarVienna/METIS_DRLD |
+| DRLD | Data Reduction Library Design | E-REP-AST-MET-1006, 1.0 | [METIS DRLD repository](https://github.com/AstarVienna/METIS_DRLD) |
+| AIT data flow | METIS AIT Data Flow with Data Rates | December 2026 estimate | |
+| Science-mode data rate | Science-mode data-rate source | E-LIS-NOVA-MET-1161, Rev 4 | |
 
 ### 1.3 Acronyms
 
-This document employs several abbreviations and acronyms to refer concisely to an item, after it has been introduced.
-The following list helps the reader recall the extended meaning of each short expression.
-
-| Acronym | Meaning                                    |
-| ------- | ------------------------------------------ |
-| AIT     | Assembly Integration and Test              |
-| DRL     | Data Reduction Library                     |
-| DRLD    | Data Reduction Library Design              |
-| ICS     | Instrument Control Software                |
-| ELT     | Extremely Large Telescope                  |
-| ESO     | European Southern Observatory              |
-| FITS    | Flexible Image Transport System            |
-| IFU     | Integral Field Unit                        |
-| LMS     | L/M band Spectrograph Subsystem            |
-| METIS   | Mid-infrared E-ELT Imager and Spectrograph |
-| WCU     | Warm Calibration Unit                      |
+| Acronym | Meaning |
+| --- | --- |
+| AIT | Assembly Integration and Test |
+| API | Application Programming Interface |
+| DRL | Data Reduction Library |
+| DRLD | Data Reduction Library Design |
+| ELT | Extremely Large Telescope |
+| ESO | European Southern Observatory |
+| FITS | Flexible Image Transport System |
+| GUI | Graphical User Interface |
+| ICS | Instrument Control Software |
+| IFU | Integral Field Unit |
+| LMS | L/M band Spectrograph Subsystem |
+| METIS | Mid-infrared E-ELT Imager and Spectrograph |
+| QC | Quality Control |
+| WCU | Warm Calibration Unit |
 
 ## 2 Deliverables
 
+The following deliverables implement the requirements in section 6. Their
+availability and verification targets for each archive delivery phase are defined
+in section 7.
+
 ### 2.1 Infrastructure
 
-METIS AIT Archive infrastructure consisting of following components:
+The archive separates searchable metadata from bulk file storage.
 
-- database for metadata, e.g. FITS headers (the current version is accessible for those with an account at https://metis.hpc.rug.nl)
-- bulk storage area for FITS files (and any other bulky data items if needed).
+| Component | Purpose | Requirements |
+| --- | --- | --- |
+| Metadata database | Store FITS header information for archive queries. | [R_ARC_011](#r-arc-011) |
+| Bulk data server | Store and retrieve the FITS files themselves. | [R_ARC_012](#r-arc-012) |
 
-There will be three versions of this infrastructure:
+Both components are provided in three environments:
 
-- Development, to run locally on your machine.
-- Testing, a shared infrastructure for testing and validation, with a small amount of storage.
-- Production, a shared infrastructure with a large amount of storage.
+| Environment | Purpose | Requirement |
+| --- | --- | --- |
+| Development | Local setup for developing and experimenting with archive software. | [R_ARC_021](#r-arc-021) |
+| Testing | Shared setup with a limited amount of storage for testing and validating new versions. | [R_ARC_022](#r-arc-022) |
+| Production | Shared archive hosting the AIT data, with storage growing according to the capacity milestones. | [R_ARC_023](#r-arc-023) |
 
-The production system will grow with the respective data rates.
+Archive access for account holders: [metis.hpc.rug.nl](https://metis.hpc.rug.nl).
+Production capacity targets are
+summarized in section 4 and verified at the METIS AIT Flow milestones in section 7.5.
 
 ### 2.2 Interfaces
 
 ![METIS AIT Archive Overview](assets/METIS_AIT_Archive_Overview.svg)
 
-The archive has four interfaces
+*Figure 1. Archive components and their four interfaces.*
 
-- Interface 1: ingest interface between the ICS / INS Workstation and METIS AIT Archive. This is a software→software interface that allows the raw FITS files to be ingested into the METIS Archive.
-- Interface 2: an interface between the ESO-Data Processing System with the METIS pipeline on the PIP Workstation and the METIS AIT Archive. This is a software→software interface that allows the processed FITS files output by the pipeline to be ingested into the METIS AIT Archive.
-- Interface 3: a web-browser-based Graphical User Interface between the user and the METIS AIT Archive. This is a user↔software interface that allows any person anywhere to query and download data items from the archive. Provided that user has a METIS AIT Archive user account.
-- Interface 4: an Application Programming Interface for software applications (including jupyter notebooks) to query the METIS Archive and then retrieve data items from the archive as Python objects.
+| Interface | Caller and purpose | Requirement |
+| --- | --- | --- |
+| 1 — Raw-data ingestion | Software on the ICS / INS Workstation ingests raw FITS data. | [R_ARC_031](#r-arc-031) |
+| 2 — Processed-data ingestion | Software on the Pipeline Workstation ingests processed FITS products. | [R_ARC_032](#r-arc-032) |
+| 3 — Web GUI | Users with an archive account query metadata and download selected files through a browser. | [R_ARC_033](#r-arc-033) |
+| 4 — Python API | Python applications and Jupyter notebooks ingest, query and retrieve archive data. | [R_ARC_034](#r-arc-034) |
 
-### 2.3 Python Library
+Section 3 describes the workflow and data exchanged through each interface.
 
-Open source python package(s) called `MetisWISE`, with
+### 2.3 Python library and delivery tools
 
-- The METIS AIT Data Model (see below)
-- The server side software for both infrastructure components above.
-- The client software for interfaces 1, 2 and 4 above.
+The archive software delivery includes the `MetisWISE` Python library, the data
+model, server-side software for the infrastructure components in section 2.1,
+and client software for interfaces 1, 2 and 4. The intended distribution is open
+source; the conditional distribution arrangement is defined by
+[R_ARC_304](#r-arc-304).
 
+| Deliverable | Purpose | Requirements |
+| --- | --- | --- |
+| Installable Python library | Provide the MetisWISE client library as a package installable using pip or conda. | [R_ARC_001](#r-arc-001), [R_ARC_003](#r-arc-003) |
+| Initialization and setup scripts | Initialize the database and set up development and testing environments. | [R_ARC_051](#r-arc-051), [R_ARC_052](#r-arc-052) |
+| Model consistency tests | Check the archive data model against the DRLD and Pipeline. | [R_ARC_053](#r-arc-053) |
+| Ingestion scripts | Ingest raw and processed FITS data in the Leiden integration hall. | [R_ARC_054](#r-arc-054), [R_ARC_055](#r-arc-055) |
+| Delivery verification report | Record evidence, results and outstanding requirements for each delivery. | [R_ARC_057](#r-arc-057) |
+
+### 2.4 Data model and supported data
+
+The archive uses the data model defined by the Pipeline
+([R_ARC_002](#r-arc-002)), with representations for raw and processed FITS data
+([R_ARC_004](#r-arc-004), [R_ARC_005](#r-arc-005)). FITS header metadata are stored
+in the database, while the FITS files are held by the bulk data server.
+
+Data support is introduced in stages: simulated raw data for development, processed
+Pipeline products for testing, and raw data from the instrument control software
+for the production deployment ([R_ARC_041](#r-arc-041),
+[R_ARC_042](#r-arc-042), [R_ARC_043](#r-arc-043)). The Python interface supports
+queries across related objects using the WISE hierarchical dot-syntax
+([R_ARC_035](#r-arc-035)). The phase assignments are specified in section 7.
 
 ## 3 Interfaces
 
-Four interfaces are distinguished.
+All four interfaces use the Python object-relational mapping provided through
+Interface 4. Interfaces 1 and 2 provide ingestion workflows; Interface 3 provides
+browser access; Interface 4 is also available directly to Python programs.
 
-### 3.1 Interface 1: ingest interface between ICS / INS Workstation and METIS AIT Archive
+### 3.1 Interface 1: Raw-data ingestion
 
-The ICS / INS Workstation outputs on the staging area the FITS data that are ESO compliant and conform to the METIS DRLD. During normal operations, the OLAS software will upload the FITS files to the ESO archive. During AIT,  a python Monitoring & Ingest Script installed on the INST Workstation will monitor arrival of new raw FITS data and ingest it into the METIS AIT Archive instead.
+**Caller and location:** The ICS / INS Workstation produces raw FITS data in its
+staging area. A Python monitoring and ingestion script on the Instrument
+Workstation monitors new data during AIT.
 
-Alternatively, if feasible, the METIS AIT Archive will support the data ingestion interface of the ESO Archive such that the OLAS software itself can be used to ingest the data. This option mimics operations more closely, but would require the OLAS software to be available to us in a timely manner.
+**Input:** Raw FITS files produced by the instrument control software, conforming
+to the ESO format and METIS DRLD. Simulated raw data are used for the initial
+development delivery.
 
-### 3.2 Interface 2: ingest interface between METIS AIT Pipeline Workstation and METIS AIT Archive
+**Operation and result:** The script automatically ingests the raw data into the
+archive, making metadata available for queries and files available for retrieval.
+The interface and the Leiden ingestion script are covered by
+[R_ARC_031](#r-arc-031) and [R_ARC_054](#r-arc-054).
 
-Interface 2 will have three levels:
+During normal instrument operations, OLAS uploads FITS files to the ESO archive.
+An alternative for AIT is to support the ESO Archive ingestion interface so that
+OLAS can upload directly to the METIS AIT Archive. This remains a feasibility
+option, dependent on timely availability of OLAS; the monitoring and ingestion
+script is the specified delivery approach.
 
-- Interface 4 already contains support for ingesting data that can be used as-is. Based upon that we will provide:
-- A script to ingest a specific FITS file.
-- A script + cronjob to monitor a specific directory for new files to ingest automatically.
+### 3.2 Interface 2: Processed-data ingestion
 
-### 3.3 Interface 3: Web-browser-based Graphical User Interface between the user and the METIS AIT Archive
-For illustration, see the similar interface for the Kilo Degree Survey on https://dbview.astro-wise.org/.
+**Caller and location:** The ESO data-processing system running the METIS Pipeline
+on the Pipeline Workstation produces processed FITS products.
 
-### 3.4 Interface 4: Application Programmatic Interface between Python programs and METIS AIT Archive
-All other interfaces are built upon the Python Object-Relational Mapping, but this Python interface can be used on its own. For example, some of the METIS AIT tests might require data that is no longer on the Staging Area. This data can then be queried and retrieved programmatically from the archive.
+**Input:** FITS products produced by the METIS Pipeline.
+
+**Operation and result:** Processed products are ingested into the archive for
+metadata queries and file retrieval. Three levels of access are provided:
+
+1. Direct ingestion through the Python API (Interface 4).
+2. A script to ingest a specified FITS file.
+3. A script and cron job to monitor a specified directory and ingest new files
+   automatically.
+
+The automatic interface is covered by [R_ARC_032](#r-arc-032), processed-data
+support by [R_ARC_042](#r-arc-042), and the Leiden ingestion script by
+[R_ARC_055](#r-arc-055).
+
+### 3.3 Interface 3: Web GUI
+
+**User and location:** A user with a METIS AIT Archive account accesses the archive
+through a web browser.
+
+**Input:** User queries and selections of archive data.
+
+**Operation and result:** The user searches archive metadata, selects data and
+downloads the corresponding files ([R_ARC_033](#r-arc-033)).
+
+The [Kilo Degree Survey interface](https://dbview.astro-wise.org/) illustrates a
+similar browser-based archive interface.
+
+### 3.4 Interface 4: Python API
+
+**Caller and location:** Python programs and Jupyter notebooks use the MetisWISE
+client library in their Python environment.
+
+**Input:** FITS files for ingestion, metadata query criteria and selections of
+archive objects for retrieval.
+
+**Operation and result:** The API supports ingestion, queries and retrieval through
+the Python object-relational mapping ([R_ARC_034](#r-arc-034)). Queries can traverse
+related archive objects using the WISE hierarchical dot-syntax
+([R_ARC_035](#r-arc-035)); selected data are accessible as Python objects, and the
+associated FITS files can be retrieved.
+
+For example, an AIT test can query and retrieve earlier data that are no longer
+available in the Instrument Workstation staging area.
 
 ## 4 Data Rates and Volume
 
-The data rate will increase over time as more subsystems of METIS will be integrated.  The data floodgates will be expected around January 2029.
+The data volume and ingestion rate are expected to increase as more METIS
+subsystems are integrated, with a substantial increase around January 2029.
+The approximate planning figures and the specified delivery targets are
+summarized below. The requirements in section 6 define the acceptance targets.
 
-The following assumptions are made about the data:
+| Quantity / period | Planning basis | Requirement / target |
+| --- | --- | --- |
+| Storage for 2027–2028 | Approximately 200 TiB; the December 2026 AIT data-flow estimate is the basis for the early capacity requirement. | [R_ARC_202](#r-arc-202): at least 260 TiB up to METIS AIT Flow Phase E. |
+| Total archive storage | Approximately 2 PiB; the capacity rationale uses the December 2026 estimate of 1.62 PiB plus approximately 30% margin. | [R_ARC_201](#r-arc-201): at least 2.1 PiB of usable capacity by the start of METIS AIT Flow Phase E. |
+| Ingested data volume per hour | Approximately 1 TiB/hour; E-LIS-NOVA-MET-1161 Rev 4 gives a science-mode maximum of 10.5 TiB over a 10-hour night. | [R_ARC_203](#r-arc-203): up to 1.05 TiB/hour. |
+| Ingested files per hour | The production delivery workload includes up to 100,000 FITS files per hour. | [R_ARC_204](#r-arc-204): up to 100,000 FITS files/hour. |
 
-- About 200 TiB is sufficient for 2027 and 2028.
-- About 2 PiB will be needed in total.
-- The maximum expected data rate is about 1 TiB / hour.
+The calendar planning estimates and the lettered METIS AIT Flow milestones describe
+different aspects of the storage plan; this document does not assign a calendar
+date to Phase E. Archive delivery phases are numbered separately, as explained in
+section 7.
 
 ![Expected METIS Data Volume](assets/cumulative_data_volume.svg)
 
+*Figure 2. Expected cumulative archive data volume during METIS integration.*
+
 ## 5 Use Cases
 
-The Platform is meant to be used by following users:
+The archive serves AIT test operators, AIT managers, calibration scientists and
+METIS Pipeline operators. Additional users can apply for an archive account; the
+account application procedure remains to be defined.
 
-- AIT Test Operator
-- AIT manager
-- Calibration Scientist
-- METIS Pipeline Operator
+The following stories describe the scientific context. Each **Archive outcome**
+identifies the archive operations needed by the user and links to the corresponding
+requirement. Section 7.4 defines the verification targets for these operations.
+Scientific analysis and Pipeline execution are carried out by the users and their
+software.
 
-Additional users can apply for an account on the METIS AIT Archive; the procedure for this is to be written.
+### 5.1 Use case 1: Historical comparison and re-reduction
 
-Some user stories for the archive
-
-1. Time evolution of METIS construction / functionality
 Teddy is part of the IFU integration team in Leiden and needs to determine whether the correction to the alignment of the LMS boresight was successful (METIS-9795). He takes data with cold METIS, determines the position of the boresight from the fresh data (multiple 10s of frames), and then calls up data from the archive to check whether the offset matches that determined during the warm intervention.
+
 For this Teddy needs to access the processed LMS data from the previous bore-sight integration test 2 months ago. Teddy notices that the pipeline software has been updated in the intervening months, and hence wants to re-reduce the raw data from the initial boresight test.
 
-2. Benoit works at ESO in Garching. He needs to characterize the dark current of the Geosnap detector to see if this has changed due to the frequent warm up and cool down cycles. For this he needs access to >10 raw dark frames at >10 different exposure times from all the cool down periods (>5 epochs). This totals >500 frames (30 GB of data). He wishes to download this data set and analyze them locally on his own machine.
+**Archive outcome:** Find and retrieve historical processed LMS data and the corresponding raw data for comparison and re-reduction. ([R_ARC_101](#r-arc-101)).
 
-3. Remko has just finished running the imager in burst mode for 10 minutes (60k frames = 4TB) to monitor the temperature of the readout electronics. He is interested in fine-tuning the liquid nitrogen pumps to reduce vibrations. After plotting the dark current properties against the temperature sensor values in the FITS headers, he plans to discard the data set. Just in case some-one else redoes the test in the next cool down period, Remko wants to upload every 100th frame to the archive for posterity. Maybe they will be useful again in the future.
+### 5.2 Use case 2: Dark-current comparison across observing epochs
 
-4. Yannis is responsible for tracking the scientific performance of METIS during AIT and commissioning. Therefore he is interested in determining the final sensitivity of METIS after using all the tricks the pipeline has to offer. He writes scripts which mimic the use of METIS on-sky and runs mock METIS observations in the integration Hall. To mock an hour-long observation, Yannis runs METIS with the expected read-out parameters for an hour-long OB, thus producing ~100 GB of raw data and several 10 GB's of processed data. As it is his job to track the scientific readiness of METIS over time, he wishes to keep all raw and processed data from each observing run in the archive.
+Benoit works at ESO in Garching. He needs to characterize the dark current of the Geosnap detector to see if this has changed due to the frequent warm up and cool down cycles. For this he needs access to >10 raw dark frames at >10 different exposure times from all the cool down periods (>5 epochs). This totals >500 frames (30 GB of data). He wishes to download this data set and analyze them locally on his own machine.
 
-5. Kieran is working on the pipeline and wants to test whether the new persistence correction algorithm from ESO is any good. So Kieran uses some QC parameters to find a particular bright observation, and subsequently queries all exposures taken in the next two hours and downloads those to test the new algorithm.
+**Archive outcome:** Select raw dark frames by exposure time and observing epoch and retrieve the selected dataset for local analysis. ([R_ARC_102](#r-arc-102)).
 
-6. Roy van Boekel finds out that certain data sets are processed incorrectly, and suspects a dependency on the time of day. Roy quickly puts a script together that fetches a key QC parameter of the processed data, as well as the date and the fractional lunar illumination of the raw data, for hundreds of thousands of observations and plots the QC parameter as a function of time.
+### 5.3 Use case 3: Selective archiving of burst-mode data
 
-7. The alignment of one of the filter wheels seems off during AIT; the archive is consulted for exposures from the WCU camera to proof the filters were correctly installed.
+Remko has just finished running the imager in burst mode for 10 minutes (60k frames = 4TB) to monitor the temperature of the readout electronics. He is interested in fine-tuning the liquid nitrogen pumps to reduce vibrations. After plotting the dark current properties against the temperature sensor values in the FITS headers, he plans to discard the data set. Just in case someone else redoes the test in the next cool down period, Remko wants to upload every 100th frame to the archive for posterity. Maybe they will be useful again in the future.
+
+**Archive outcome:** Ingest a selected subset of burst-mode frames and make that subset available for later queries and retrieval. ([R_ARC_103](#r-arc-103)).
+
+### 5.4 Use case 4: Retention of raw and processed observing runs
+
+Yannis is responsible for tracking the scientific performance of METIS during AIT and commissioning. Therefore he is interested in determining the final sensitivity of METIS after using all the tricks the pipeline has to offer. He writes scripts which mimic the use of METIS on-sky and runs mock METIS observations in the integration Hall. To mock an hour-long observation, Yannis runs METIS with the expected read-out parameters for an hour-long OB, thus producing ~100 GB of raw data and several tens of GB of processed data. As it is his job to track the scientific readiness of METIS over time, he wishes to keep all raw and processed data from each observing run in the archive.
+
+**Archive outcome:** Ingest, retain, query and retrieve the raw and processed data from each observing run. ([R_ARC_104](#r-arc-104)).
+
+### 5.5 Use case 5: Selection by QC parameters and observation time
+
+Kieran is working on the pipeline and wants to test whether the new persistence correction algorithm from ESO is any good. So Kieran uses some QC parameters to find a particular bright observation, and subsequently queries all exposures taken in the next two hours and downloads those to test the new algorithm.
+
+**Archive outcome:** Find an observation using QC parameters, select exposures taken in the following two hours and retrieve them. ([R_ARC_105](#r-arc-105)).
+
+### 5.6 Use case 6: Programmatic analysis of archive metadata
+
+Roy van Boekel finds out that certain data sets are processed incorrectly, and suspects a dependency on the time of day. Roy quickly puts a script together that fetches a key QC parameter of the processed data, as well as the date and the fractional lunar illumination of the raw data, for hundreds of thousands of observations and plots the QC parameter as a function of time.
+
+**Archive outcome:** Retrieve QC values, observation dates and fractional lunar illumination programmatically for hundreds of thousands of observations. ([R_ARC_106](#r-arc-106)).
+
+### 5.7 Use case 7: Retrieval of WCU exposures for installation checks
+
+The alignment of one of the filter wheels seems off during AIT; the archive is consulted for exposures from the WCU camera to verify that the filters were correctly installed.
+
+**Archive outcome:** Find and retrieve WCU camera exposures relevant to checking the filter-wheel installation. ([R_ARC_107](#r-arc-107)).
 
 ## 6 Requirements
 
