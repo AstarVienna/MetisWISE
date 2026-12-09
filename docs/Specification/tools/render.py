@@ -18,6 +18,11 @@ def render(text):
     # Match the document's two-space list indentation.
     html = markdown.markdown(text, extensions=["tables", "fenced_code", "toc"],
                              tab_length=2)
+    # Give requirement records a shared layout without styling other tables.
+    html = re.sub(r'<table>(?=\s*<thead>\s*<tr>\s*<th>R_ARC_\d+</th>)',
+                  '<table class="requirement">', html)
+    html = re.sub(r'<table>(?=\s*<thead>\s*<tr>\s*<th>Requirement\(s\)</th>)',
+                  '<table class="verification-matrix">', html)
     # Both Markdown source files are combined into this standalone document.
     html = re.sub(r'href="METIS_AIT_Archive_Specification\.md(?:#([^" ]+))?"',
                   lambda m: f'href="#{m[1] or "document-title"}"', html)

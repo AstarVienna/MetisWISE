@@ -36,6 +36,9 @@ th, td { padding: .45em .6em; border: 1px solid var(--metis-brown); text-align: 
 th { background: var(--metis-rose); font-weight: bold; }
 tbody tr:nth-child(even) { background: #fcf7f7; }
 td { overflow-wrap: anywhere; }
+table.requirement, table.verification-matrix { table-layout: fixed; }
+table.requirement th:first-child, table.requirement td:first-child,
+table.verification-matrix th:first-child, table.verification-matrix td:first-child { width: 9em; }
 blockquote { margin: 1em 0; padding: .3em 1em; border-left: 3px solid var(--metis-brown); background: #faf5f5; color: #555; }
 code { font: .88em/1.4 monospace; background: #f2f2f2; padding: .1em .2em; overflow-wrap: anywhere; }
 pre { padding: 1em; border: 1px solid #ccc; background: #f2f2f2; white-space: pre-wrap; }
@@ -58,6 +61,15 @@ pre code { padding: 0; }
 .approvals th, .approvals td { border-width: 0 0 1px; background: white; }
 .approvals th { font-size: 8pt; }
 .document-body { border-top: 1px solid var(--metis-brown); }
+.document-body ul, .document-body ol { margin: .8em 0; padding-left: 1.6em; }
+.document-body ul { list-style-type: square; }
+.document-body li { margin: .45em 0; padding-left: .25em; }
+.document-body li::marker { color: var(--metis-brown); }
+.document-body ol > li::marker { font-weight: bold; }
+.document-body li > ul, .document-body li > ol { margin: .35em 0 .5em; }
+.document-body li > ul { list-style-type: circle; }
+.document-body li li { margin: .25em 0; }
+.document-body li > p { margin: .35em 0; }
 .requirements-appendix { margin-top: 3em; }
 .requirements-appendix table { font-size: 9pt; }
 .requirements-appendix td:first-child { white-space: nowrap; }
@@ -96,7 +108,7 @@ pre code { padding: 0; }
 <body>
   <header class="running-header" aria-hidden="true">
     <span>METIS AIT Data Archive Specification</span><span>E-SPE-NOVA-MET-2449</span>
-    <span>0.1</span><span>2026-11-24</span>
+    <span>0.2</span><span>2026-12-08</span>
   </header>
   <main>
     <section class="cover" aria-labelledby="document-title">
@@ -117,11 +129,11 @@ pre code { padding: 0; }
 </tr>
 <tr>
 <td>Issue</td>
-<td>0.1</td>
+<td>0.2</td>
 </tr>
 <tr>
 <td>Issue date</td>
-<td>2026-11-24</td>
+<td>2026-12-08</td>
 </tr>
 <tr>
 <td>Work package</td>
@@ -185,7 +197,13 @@ pre code { padding: 0; }
 <td>0.1</td>
 <td>2026-11-24</td>
 <td>H. Buddelmeijer</td>
-<td>Initial Version</td>
+<td>Initial Draft</td>
+</tr>
+<tr>
+<td>0.2</td>
+<td>2026-12-08</td>
+<td>H. Buddelmeijer</td>
+<td>Second Draft</td>
 </tr>
 </tbody>
 </table>
@@ -202,31 +220,54 @@ pre code { padding: 0; }
 <li><a href="#7-verification-matrices-for-deliveries-per-phase">7 Verification Matrices for Deliveries per Phase</a></li>
 </ul>
 <h2 id="1-introduction">1 Introduction</h2>
-<p>This document specifies the METIS AIT Archive.</p>
+<p>This document specifies the Assembly Integration and Test (AIT) Archive for the
+Mid-infrared E-ELT Imager and Spectrograph (METIS), an instrument for the Extremely
+Large Telescope (ELT). It describes the archive deliverables, interfaces, expected
+data volumes and user workflows, followed by requirements and a phased
+verification plan.</p>
 <h3 id="11-scope">1.1 Scope</h3>
-<p>This document describes the AIT Archive for the Mid-infrared E-ELT Imager and Spectrograph (METIS), one of the instruments for the Extremely Large Telescope (ELT).</p>
+<p>The archive supports ingestion of simulated and instrument raw FITS data and
+processed FITS products from the METIS Pipeline. It provides a metadata database,
+bulk file storage, a web interface and a Python interface for finding and
+retrieving those data. Its data model follows the Pipeline data model and the
+Data Reduction Library Design (DRLD).</p>
+<p>The archive supplies the data access needed for the scientific workflows in
+section 5. Pipeline execution and scientific analysis are performed by users and
+their software, as described in section 7.4. This specification covers the four
+archive delivery phases; subsequent operations and maintenance are outside its
+scope (section 7.6).</p>
 <h3 id="12-reference-documents">1.2 Reference documents</h3>
 <table>
 <thead>
 <tr>
 <th>Citation key</th>
-<th>Title</th>
+<th>Document / source</th>
 <th>Document number / issue</th>
-<th>Link</th>
+<th>Location / availability</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>DRLD</td>
 <td>Data Reduction Library Design</td>
-<td>(E-REP-AST-MET-1006, 1.0</td>
-<td>https://github.com/AstarVienna/METIS_DRLD</td>
+<td>E-REP-AST-MET-1006, 1.0</td>
+<td><a href="https://github.com/AstarVienna/METIS_DRLD">METIS DRLD repository</a></td>
+</tr>
+<tr>
+<td>AIT data flow</td>
+<td>METIS AIT Data Flow with Data Rates</td>
+<td>December 2026 estimate</td>
+<td></td>
+</tr>
+<tr>
+<td>Science-mode data rate</td>
+<td>Science-mode data-rate source</td>
+<td>E-LIS-NOVA-MET-1161, Rev 4</td>
+<td></td>
 </tr>
 </tbody>
 </table>
 <h3 id="13-acronyms">1.3 Acronyms</h3>
-<p>This document employs several abbreviations and acronyms to refer concisely to an item, after it has been introduced.
-The following list helps the reader recall the extended meaning of each short expression.</p>
 <table>
 <thead>
 <tr>
@@ -240,8 +281,16 @@ The following list helps the reader recall the extended meaning of each short ex
 <td>Assembly Integration and Test</td>
 </tr>
 <tr>
+<td>API</td>
+<td>Application Programming Interface</td>
+</tr>
+<tr>
 <td>DRL</td>
 <td>Data Reduction Library</td>
+</tr>
+<tr>
+<td>DRLD</td>
+<td>Data Reduction Library Design</td>
 </tr>
 <tr>
 <td>ELT</td>
@@ -256,251 +305,1434 @@ The following list helps the reader recall the extended meaning of each short ex
 <td>Flexible Image Transport System</td>
 </tr>
 <tr>
+<td>GUI</td>
+<td>Graphical User Interface</td>
+</tr>
+<tr>
+<td>ICS</td>
+<td>Instrument Control Software</td>
+</tr>
+<tr>
+<td>IFU</td>
+<td>Integral Field Unit</td>
+</tr>
+<tr>
+<td>LMS</td>
+<td>L/M band Spectrograph Subsystem</td>
+</tr>
+<tr>
 <td>METIS</td>
 <td>Mid-infrared E-ELT Imager and Spectrograph</td>
+</tr>
+<tr>
+<td>QC</td>
+<td>Quality Control</td>
+</tr>
+<tr>
+<td>WCU</td>
+<td>Warm Calibration Unit</td>
 </tr>
 </tbody>
 </table>
 <h2 id="2-deliverables">2 Deliverables</h2>
+<p>The following deliverables implement the requirements in section 6. Their
+availability and verification targets for each archive delivery phase are defined
+in section 7.</p>
 <h3 id="21-infrastructure">2.1 Infrastructure</h3>
-<p>METIS AIV Archive infrastructure consisting of following components:</p>
-<ul>
-<li>database for metadata, e.g. FITS headers (the current version is accessible for those with an account at https://metis.hpc.rug.nl)</li>
-<li>bulk storage area for FITS files (and any other bulky data items if needed).</li>
-</ul>
-<p>There will be three versions of this infrastructure:</p>
-<ul>
-<li>Development, to run locally on your machine.</li>
-<li>Testing, a shared infrastructure for testing and validation, with a small amount of storage.</li>
-<li>Production, a shared infrastructure with a large amount of storage.</li>
-</ul>
-<p>The production system will grow with the respective data rates.</p>
+<p>The archive separates searchable metadata from bulk file storage.</p>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Purpose</th>
+<th>Requirements</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Metadata database</td>
+<td>Store FITS header information for archive queries.</td>
+<td><a href="#r-arc-011">R_ARC_011</a></td>
+</tr>
+<tr>
+<td>Bulk data server</td>
+<td>Store and retrieve the FITS files themselves.</td>
+<td><a href="#r-arc-012">R_ARC_012</a></td>
+</tr>
+</tbody>
+</table>
+<p>Both components are provided in three environments:</p>
+<table>
+<thead>
+<tr>
+<th>Environment</th>
+<th>Purpose</th>
+<th>Requirement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Development</td>
+<td>Local setup for developing and experimenting with archive software.</td>
+<td><a href="#r-arc-021">R_ARC_021</a></td>
+</tr>
+<tr>
+<td>Testing</td>
+<td>Shared setup with a limited amount of storage for testing and validating new versions.</td>
+<td><a href="#r-arc-022">R_ARC_022</a></td>
+</tr>
+<tr>
+<td>Production</td>
+<td>Shared archive hosting the AIT data, with storage growing according to the capacity milestones.</td>
+<td><a href="#r-arc-023">R_ARC_023</a></td>
+</tr>
+</tbody>
+</table>
+<p>Archive access for account holders: <a href="https://metis.hpc.rug.nl">metis.hpc.rug.nl</a>.
+Production capacity targets are
+summarized in section 4 and verified at the METIS AIT Flow milestones in section 7.5.</p>
 <h3 id="22-interfaces">2.2 Interfaces</h3>
-<p><img alt="METIS AIT Archive Overvies" src="assets/METIS_AIT_Archive_Overview.svg" /></p>
-<p>The archive has four interfaces</p>
-<ul>
-<li>Interface1: ingest interface between the ICS / INS Workstation and METIS AIV Archive. This is a software→software interface that allows the raw FITS files to be ingested into the METIS Archive.</li>
-<li>Interface2: an interface between the ESO-Data Processing System with the METIS pipeline on the PIP Workstation and the METIS AIV Archive. This is a software→software interface that allows the processed FITS files output by the pipeline to be ingested into the METIS AIV Archive. </li>
-<li>Interface3: a web-browser-based Graphical User Interface between the user and the METIS AIV Archive. This is a user↔software interface that allows any person anywhere to query and download data items from the archive. Provided that user has a METIS AIT Archive user account.</li>
-<li>Interface4: an Application Programming Interface for software applications (including jupyter notebooks) to query the METIS Archive and then retrieve data items from the archive as Python objects.</li>
-</ul>
-<h3 id="23-python-library">2.3 Python Library</h3>
-<p>Open source python package(s) called <code>MetisWISE</code>, with</p>
-<ul>
-<li>The METIS AIV Data Model (see below)</li>
-<li>The server side software for both infrastructure components above.</li>
-<li>The client software for interfaces 1, 2 and 4 above.</li>
-</ul>
+<p><img alt="METIS AIT Archive Overview" src="assets/METIS_AIT_Archive_Overview.svg" /></p>
+<p><em>Figure 1. Archive components and their four interfaces.</em></p>
+<table>
+<thead>
+<tr>
+<th>Interface</th>
+<th>Caller and purpose</th>
+<th>Requirement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 — Raw-data ingestion</td>
+<td>Software on the ICS / INS Workstation ingests raw FITS data.</td>
+<td><a href="#r-arc-031">R_ARC_031</a></td>
+</tr>
+<tr>
+<td>2 — Processed-data ingestion</td>
+<td>Software on the Pipeline Workstation ingests processed FITS products.</td>
+<td><a href="#r-arc-032">R_ARC_032</a></td>
+</tr>
+<tr>
+<td>3 — Web GUI</td>
+<td>Users with an archive account query metadata and download selected files through a browser.</td>
+<td><a href="#r-arc-033">R_ARC_033</a></td>
+</tr>
+<tr>
+<td>4 — Python API</td>
+<td>Python applications and Jupyter notebooks ingest, query and retrieve archive data.</td>
+<td><a href="#r-arc-034">R_ARC_034</a></td>
+</tr>
+</tbody>
+</table>
+<p>Section 3 describes the workflow and data exchanged through each interface.</p>
+<h3 id="23-python-library-and-delivery-tools">2.3 Python library and delivery tools</h3>
+<p>The archive software delivery includes the <code>MetisWISE</code> Python library, the data
+model, server-side software for the infrastructure components in section 2.1,
+and client software for interfaces 1, 2 and 4. The intended distribution is open
+source; the conditional distribution arrangement is defined by
+<a href="#r-arc-304">R_ARC_304</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Deliverable</th>
+<th>Purpose</th>
+<th>Requirements</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Installable Python library</td>
+<td>Provide the MetisWISE client library as a package installable using pip or conda.</td>
+<td><a href="#r-arc-001">R_ARC_001</a>, <a href="#r-arc-003">R_ARC_003</a></td>
+</tr>
+<tr>
+<td>Initialization and setup scripts</td>
+<td>Initialize the database and set up development and testing environments.</td>
+<td><a href="#r-arc-051">R_ARC_051</a>, <a href="#r-arc-052">R_ARC_052</a></td>
+</tr>
+<tr>
+<td>Model consistency tests</td>
+<td>Check the archive data model against the DRLD and Pipeline.</td>
+<td><a href="#r-arc-053">R_ARC_053</a></td>
+</tr>
+<tr>
+<td>Ingestion scripts</td>
+<td>Ingest raw and processed FITS data in the Leiden integration hall.</td>
+<td><a href="#r-arc-054">R_ARC_054</a>, <a href="#r-arc-055">R_ARC_055</a></td>
+</tr>
+<tr>
+<td>Delivery verification report</td>
+<td>Record evidence, results and outstanding requirements for each delivery.</td>
+<td><a href="#r-arc-057">R_ARC_057</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="24-data-model-and-supported-data">2.4 Data model and supported data</h3>
+<p>The archive uses the data model defined by the Pipeline
+(<a href="#r-arc-002">R_ARC_002</a>), with representations for raw and processed FITS data
+(<a href="#r-arc-004">R_ARC_004</a>, <a href="#r-arc-005">R_ARC_005</a>). FITS header metadata are stored
+in the database, while the FITS files are held by the bulk data server.</p>
+<p>Data support is introduced in stages: simulated raw data for development, processed
+Pipeline products for testing, and raw data from the instrument control software
+for the production deployment (<a href="#r-arc-041">R_ARC_041</a>,
+<a href="#r-arc-042">R_ARC_042</a>, <a href="#r-arc-043">R_ARC_043</a>). The Python interface supports
+queries across related objects using the WISE hierarchical dot-syntax
+(<a href="#r-arc-035">R_ARC_035</a>). The phase assignments are specified in section 7.</p>
 <h2 id="3-interfaces">3 Interfaces</h2>
-<p>Four interfaces are distinguished.</p>
-<h3 id="31-interface1-ingest-interface-between-ics-ins-workstation-and-metis-aiv-archive">3.1 Interface1: ingest interface between ICS / INS Workstation and METIS AIV Archive</h3>
-<p>The ICS / INS Workstation outputs on the staging area the FITS data that are ESO compliant and conform to the METIS DRLD. During normal operations, the OLAS software will upload the FITS files to the ESO archive. During AIV,  a python Monitoring &amp; Ingest Script installed on the INST Workstation will monitor arrival of new raw FITS data and ingest it into the METIS AIV Archive instead.</p>
-<p>Alternatively, if feasible, the METIS AIV Archive will support the data ingestion interface of the ESO Archive such that the OLAS software itself can be used to ingest the data. This option mimics operations more closely, but would require the OLAS software to be available to us in a timely manner.</p>
-<h3 id="32-interface2-ingest-interface-between-metis-aiv-pipeline-workstation-and-and-metis-aiv-archivea">3.2 Interface2: ingest interface between METIS AIV Pipeline Workstation and and METIS AIV Archivea</h3>
-<p>Interface2 will have three levels:
-- Interface4 already contains support for ingesting data that can be used as-is. Based upon that we will provide:
-- A script to ingest a specific FITS file.
-- A script + cronjob to monitor a specific directory for new files to ingest automatically.</p>
-<h3 id="33-interface3-web-browser-based-graphical-user-interface-between-the-user-and-the-metis-aiv-archive">3.3 Interface3: Web-browser-based Graphical User Interface between the user and the METIS AIV Archive</h3>
-<p>For illustration, the similar interface for the MICADO Simulated Archive: the  MICADO Simulated Archive web service.</p>
-<h3 id="34-interface4-application-programmatic-interface-between-python-programs-and-metis-aiv-archive">3.4 Interface4: Application Programmatic Interface between Python programs and METIS AIV Archive</h3>
-<p>All other interfaces are built upon the Python Object-Relational Mapping, but this Python interface can be used on its own. For example, some of the METIS AIV tests might require data that is no longer on the Staging Area. This data can then be queried and retrieved programmatically from the archive.</p>
-<h2 id="4-data-rates-and-volume">4 Data Rates and Volume</h2>
-<p>The data rate will increase over time as more subsystems of METIS will be integrated.  The data floodgates will be expected around January 2029.</p>
-<p>The following assumptions are made about the data:</p>
-<ul>
-<li>About 200 TiB is sufficient for 2027 and 2028.</li>
-<li>About 2 PiB will be needed in total.</li>
-<li>The maximum expected data rate is about 1TiB / hour.</li>
-</ul>
-<p><img alt="Expected METIS Data Volume" src="assets/cumulative_data_volume.svg" /></p>
-<h2 id="5-use-cases">5 Use Cases</h2>
-<p>The Platform is meant to be used by following users:</p>
-<ul>
-<li>AIV Test Operator</li>
-<li>AIV manager</li>
-<li>Calibration Scientist</li>
-<li>METIS Pipeline Operator</li>
-</ul>
-<p>Additional users can apply for an account on the METIS AIV Archive; the procedure for this is to be written.</p>
-<p>Some user stories for the archive</p>
+<p>All four interfaces use the Python object-relational mapping provided through
+Interface 4. Interfaces 1 and 2 provide ingestion workflows; Interface 3 provides
+browser access; Interface 4 is also available directly to Python programs.</p>
+<h3 id="31-interface-1-raw-data-ingestion">3.1 Interface 1: Raw-data ingestion</h3>
+<p><strong>Caller and location:</strong> The ICS / INS Workstation produces raw FITS data in its
+staging area. A Python monitoring and ingestion script on the Instrument
+Workstation monitors new data during AIT.</p>
+<p><strong>Input:</strong> Raw FITS files produced by the instrument control software, conforming
+to the ESO format and METIS DRLD. Simulated raw data are used for the initial
+development delivery.</p>
+<p><strong>Operation and result:</strong> The script automatically ingests the raw data into the
+archive, making metadata available for queries and files available for retrieval.
+The interface and the Leiden ingestion script are covered by
+<a href="#r-arc-031">R_ARC_031</a> and <a href="#r-arc-054">R_ARC_054</a>.</p>
+<p>During normal instrument operations, OLAS uploads FITS files to the ESO archive.
+An alternative for AIT is to support the ESO Archive ingestion interface so that
+OLAS can upload directly to the METIS AIT Archive. This remains a feasibility
+option, dependent on timely availability of OLAS; the monitoring and ingestion
+script is the specified delivery approach.</p>
+<h3 id="32-interface-2-processed-data-ingestion">3.2 Interface 2: Processed-data ingestion</h3>
+<p><strong>Caller and location:</strong> The ESO data-processing system running the METIS Pipeline
+on the Pipeline Workstation produces processed FITS products.</p>
+<p><strong>Input:</strong> FITS products produced by the METIS Pipeline.</p>
+<p><strong>Operation and result:</strong> Processed products are ingested into the archive for
+metadata queries and file retrieval. Three levels of access are provided:</p>
 <ol>
-<li>
-<p>Time evolution of METIS construction / functionality
-Teddy is part of the IFU integration team in Leiden and needs to determine whether the correction to the alignment of the LMS boresight was successful (METIS-9795). He takes data with cold METIS, determines the position of the boresight from the fresh data (multiple 10s of frames), and then calls up data from the archive to check whether the offset matches that determined during the warm intervention. 
-For this Teddy needs to access the processed LMS data from the previous bore-sight integration test 2 months ago. Teddy notices that the pipeline software has been updated in the intervening months, and hence wants to re-reduce the raw data from the initial boresight test.</p>
-</li>
-<li>
-<p>Benoit works at ESO in Garching. He needs to characterise the dark current of the Geosnap detector to see if this has changed due to the frequent warm up and cool down cycles. For this he needs access to &gt;10 raw dark frames at &gt;10 different exposure times from all the cool down periods (&gt;5 epochs). This totals &gt;500 frames (30 GB of data). He wishes to download this data set and analyse them locally on his own machine.</p>
-</li>
-<li>
-<p>Remko has just finished running the imager in burst mode for 10 minutes (60k frames = 4TB) to monitor the temperature of the readout electronics. He is interested in fine-tuning the liquid nitrogen pumps to reduce vibrations. After plotting the dark current properties against the temperature sensor values in the FITS headers, he plans to discard the data set. Just in case some-one else redoes the test in the next cool down period, Remko wants to upload every 100th frame to the archive for posterity. Maybe they will be useful again in the future.</p>
-</li>
-<li>
-<p>Yannis is responsible for tracking the scientific performance of METIS during AIV and commissioning. Therefore he is interested in determining the final sensitivity of METIS after using all the tricks the pipeline has to offer. He writes scripts which mimic the use of METIS on-sky and runs mock METIS observations in the integration Hall. To mock an hour-long observation, Yannis runs METIS with the expected read-out parameters for an hour-long OB, thus producing ~100 GB of raw data and several 10 GBs of processed data. As it is his job to track the scientific readiness of METIS over time, he wishes to keep all raw and processed data from each observing run in the archive.</p>
-</li>
-<li>
-<p>Kieran is working on the pipeline and wants to test whether the new persistence correction algorithm from ESO is any good. So Kieran uses some QC parameters to find a particular bright observation, and subsequently queries all exposures taken in the next two hours and downloads those to test the new algorithm.</p>
-</li>
-<li>
-<p>Roy van Boekel finds out that certain data sets are processed incorrectly, and suspects a dependency on the time of day. Roy quickly puts a script together that fetches a key QC parameter of the processed data, as well as the date and the fractional lunar illumination of the raw data, for hundreds of thousands of observations and plots the QC parameter as a function of time.</p>
-</li>
+<li>Direct ingestion through the Python API (Interface 4).</li>
+<li>A script to ingest a specified FITS file.</li>
+<li>A script and cron job to monitor a specified directory and ingest new files
+   automatically.</li>
 </ol>
+<p>The automatic interface is covered by <a href="#r-arc-032">R_ARC_032</a>, processed-data
+support by <a href="#r-arc-042">R_ARC_042</a>, and the Leiden ingestion script by
+<a href="#r-arc-055">R_ARC_055</a>.</p>
+<h3 id="33-interface-3-web-gui">3.3 Interface 3: Web GUI</h3>
+<p><strong>User and location:</strong> A user with a METIS AIT Archive account accesses the archive
+through a web browser.</p>
+<p><strong>Input:</strong> User queries and selections of archive data.</p>
+<p><strong>Operation and result:</strong> The user searches archive metadata, selects data and
+downloads the corresponding files (<a href="#r-arc-033">R_ARC_033</a>).</p>
+<p>The <a href="https://dbview.astro-wise.org/">Kilo Degree Survey interface</a> illustrates a
+similar browser-based archive interface.</p>
+<h3 id="34-interface-4-python-api">3.4 Interface 4: Python API</h3>
+<p><strong>Caller and location:</strong> Python programs and Jupyter notebooks use the MetisWISE
+client library in their Python environment.</p>
+<p><strong>Input:</strong> FITS files for ingestion, metadata query criteria and selections of
+archive objects for retrieval.</p>
+<p><strong>Operation and result:</strong> The API supports ingestion, queries and retrieval through
+the Python object-relational mapping (<a href="#r-arc-034">R_ARC_034</a>). Queries can traverse
+related archive objects using the WISE hierarchical dot-syntax
+(<a href="#r-arc-035">R_ARC_035</a>); selected data are accessible as Python objects, and the
+associated FITS files can be retrieved.</p>
+<p>For example, an AIT test can query and retrieve earlier data that are no longer
+available in the Instrument Workstation staging area.</p>
+<h2 id="4-data-rates-and-volume">4 Data Rates and Volume</h2>
+<p>The data volume and ingestion rate are expected to increase as more METIS
+subsystems are integrated, with a substantial increase around January 2029.
+The approximate planning figures and the specified delivery targets are
+summarized below. The requirements in section 6 define the acceptance targets.</p>
+<table>
+<thead>
+<tr>
+<th>Quantity / period</th>
+<th>Planning basis</th>
+<th>Requirement / target</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Storage for 2027–2028</td>
+<td>Approximately 200 TiB; the December 2026 AIT data-flow estimate is the basis for the early capacity requirement.</td>
+<td><a href="#r-arc-202">R_ARC_202</a>: at least 260 TiB up to METIS AIT Flow Phase E.</td>
+</tr>
+<tr>
+<td>Total archive storage</td>
+<td>Approximately 2 PiB; the capacity rationale uses the December 2026 estimate of 1.62 PiB plus approximately 30% margin.</td>
+<td><a href="#r-arc-201">R_ARC_201</a>: at least 2.1 PiB of usable capacity by the start of METIS AIT Flow Phase E.</td>
+</tr>
+<tr>
+<td>Ingested data volume per hour</td>
+<td>Approximately 1 TiB/hour; E-LIS-NOVA-MET-1161 Rev 4 gives a science-mode maximum of 10.5 TiB over a 10-hour night.</td>
+<td><a href="#r-arc-203">R_ARC_203</a>: up to 1.05 TiB/hour.</td>
+</tr>
+<tr>
+<td>Ingested files per hour</td>
+<td>The production delivery workload includes up to 100,000 FITS files per hour.</td>
+<td><a href="#r-arc-204">R_ARC_204</a>: up to 100,000 FITS files/hour.</td>
+</tr>
+</tbody>
+</table>
+<p>The calendar planning estimates and the lettered METIS AIT Flow milestones describe
+different aspects of the storage plan; this document does not assign a calendar
+date to Phase E. Archive delivery phases are numbered separately, as explained in
+section 7.</p>
+<p><img alt="Expected METIS Data Volume" src="assets/cumulative_data_volume.svg" /></p>
+<p><em>Figure 2. Expected cumulative archive data volume during METIS integration.</em></p>
+<h2 id="5-use-cases">5 Use Cases</h2>
+<p>The archive serves AIT test operators, AIT managers, calibration scientists and
+METIS Pipeline operators. Additional users can apply for an archive account; the
+account application procedure remains to be defined.</p>
+<p>The following stories describe the scientific context. Each <strong>Archive outcome</strong>
+identifies the archive operations needed by the user and links to the corresponding
+requirement. Section 7.4 defines the verification targets for these operations.
+Scientific analysis and Pipeline execution are carried out by the users and their
+software.</p>
+<h3 id="51-use-case-1-historical-comparison-and-re-reduction">5.1 Use case 1: Historical comparison and re-reduction</h3>
+<p>Teddy is part of the IFU integration team in Leiden and needs to determine whether the correction to the alignment of the LMS boresight was successful (METIS-9795). He takes data with cold METIS, determines the position of the boresight from the fresh data (multiple 10s of frames), and then calls up data from the archive to check whether the offset matches that determined during the warm intervention.</p>
+<p>For this Teddy needs to access the processed LMS data from the previous bore-sight integration test 2 months ago. Teddy notices that the pipeline software has been updated in the intervening months, and hence wants to re-reduce the raw data from the initial boresight test.</p>
+<p><strong>Archive outcome:</strong> Find and retrieve historical processed LMS data and the corresponding raw data for comparison and re-reduction. (<a href="#r-arc-101">R_ARC_101</a>).</p>
+<h3 id="52-use-case-2-dark-current-comparison-across-observing-epochs">5.2 Use case 2: Dark-current comparison across observing epochs</h3>
+<p>Benoit works at ESO in Garching. He needs to characterize the dark current of the Geosnap detector to see if this has changed due to the frequent warm up and cool down cycles. For this he needs access to &gt;10 raw dark frames at &gt;10 different exposure times from all the cool down periods (&gt;5 epochs). This totals &gt;500 frames (30 GB of data). He wishes to download this data set and analyze them locally on his own machine.</p>
+<p><strong>Archive outcome:</strong> Select raw dark frames by exposure time and observing epoch and retrieve the selected dataset for local analysis. (<a href="#r-arc-102">R_ARC_102</a>).</p>
+<h3 id="53-use-case-3-selective-archiving-of-burst-mode-data">5.3 Use case 3: Selective archiving of burst-mode data</h3>
+<p>Remko has just finished running the imager in burst mode for 10 minutes (60k frames = 4TB) to monitor the temperature of the readout electronics. He is interested in fine-tuning the liquid nitrogen pumps to reduce vibrations. After plotting the dark current properties against the temperature sensor values in the FITS headers, he plans to discard the data set. Just in case someone else redoes the test in the next cool down period, Remko wants to upload every 100th frame to the archive for posterity. Maybe they will be useful again in the future.</p>
+<p><strong>Archive outcome:</strong> Ingest a selected subset of burst-mode frames and make that subset available for later queries and retrieval. (<a href="#r-arc-103">R_ARC_103</a>).</p>
+<h3 id="54-use-case-4-retention-of-raw-and-processed-observing-runs">5.4 Use case 4: Retention of raw and processed observing runs</h3>
+<p>Yannis is responsible for tracking the scientific performance of METIS during AIT and commissioning. Therefore he is interested in determining the final sensitivity of METIS after using all the tricks the pipeline has to offer. He writes scripts which mimic the use of METIS on-sky and runs mock METIS observations in the integration Hall. To mock an hour-long observation, Yannis runs METIS with the expected read-out parameters for an hour-long OB, thus producing ~100 GB of raw data and several tens of GB of processed data. As it is his job to track the scientific readiness of METIS over time, he wishes to keep all raw and processed data from each observing run in the archive.</p>
+<p><strong>Archive outcome:</strong> Ingest, retain, query and retrieve the raw and processed data from each observing run. (<a href="#r-arc-104">R_ARC_104</a>).</p>
+<h3 id="55-use-case-5-selection-by-qc-parameters-and-observation-time">5.5 Use case 5: Selection by QC parameters and observation time</h3>
+<p>Kieran is working on the pipeline and wants to test whether the new persistence correction algorithm from ESO is any good. So Kieran uses some QC parameters to find a particular bright observation, and subsequently queries all exposures taken in the next two hours and downloads those to test the new algorithm.</p>
+<p><strong>Archive outcome:</strong> Find an observation using QC parameters, select exposures taken in the following two hours and retrieve them. (<a href="#r-arc-105">R_ARC_105</a>).</p>
+<h3 id="56-use-case-6-programmatic-analysis-of-archive-metadata">5.6 Use case 6: Programmatic analysis of archive metadata</h3>
+<p>Roy van Boekel finds out that certain data sets are processed incorrectly, and suspects a dependency on the time of day. Roy quickly puts a script together that fetches a key QC parameter of the processed data, as well as the date and the fractional lunar illumination of the raw data, for hundreds of thousands of observations and plots the QC parameter as a function of time.</p>
+<p><strong>Archive outcome:</strong> Retrieve QC values, observation dates and fractional lunar illumination programmatically for hundreds of thousands of observations. (<a href="#r-arc-106">R_ARC_106</a>).</p>
+<h3 id="57-use-case-7-retrieval-of-wcu-exposures-for-installation-checks">5.7 Use case 7: Retrieval of WCU exposures for installation checks</h3>
+<p>The alignment of one of the filter wheels seems off during AIT; the archive is consulted for exposures from the WCU camera to verify that the filters were correctly installed.</p>
+<p><strong>Archive outcome:</strong> Find and retrieve WCU camera exposures relevant to checking the filter-wheel installation. (<a href="#r-arc-107">R_ARC_107</a>).</p>
 <h2 id="6-requirements">6 Requirements</h2>
-<p>We summarize the following requirements:</p>
-<p>Software:</p>
-<ul>
-<li>A Python library for the archive (MetisWISE)</li>
-<li>Using the Data Model as defined by the Pipeline</li>
-</ul>
-<p>Services:</p>
-<ul>
-<li>Metadadata database</li>
-<li>Bulk file storage</li>
-</ul>
-<p>In three different deployments:</p>
-<ul>
-<li>Development</li>
-<li>Testing</li>
-<li>Production</li>
-</ul>
-<p>Supporting the following interfaces</p>
-<ul>
-<li>Interface 1</li>
-<li>Interface 2</li>
-<li>Interface 3</li>
-<li>Interface 4</li>
-</ul>
-<p>Meeting the following use cases</p>
-<ul>
-<li>Usecase 1</li>
-<li>Usecase 2</li>
-<li>Usecase 3</li>
-<li>Usecase 4</li>
-<li>Usecase 5</li>
-<li>Usecase 6</li>
-</ul>
-<p>Achieving the following data rates/volumes</p>
-<ul>
-<li>200 TiB for 2027 and 2028</li>
-<li>2 PiB in total</li>
-<li>minimal supported data rate of 1TiB per hour</li>
-</ul>
+<p>The requirements are grouped by topic. Each table gives the requirement identifier
+and statement, followed by its rationale and verification methods. Section 7 links
+these requirements to the archive delivery phases and their verification evidence.
+Identifiers are allocated in ranges by topic; their numbers do not imply a
+delivery sequence.</p>
+<p>Verification methods are <strong>Design</strong> (review the proposed design), <strong>Inspection</strong>
+(examine delivered software, configuration or records), and <strong>Test</strong> (exercise the
+specified behaviour and record the result).</p>
+<p>Requirements R_ARC_301 to R_ARC_306 apply only when the stated condition occurs.
+A fallback does not demonstrate compliance with a requirement that it cannot meet;
+any remaining gaps must be recorded in the delivery verification report.</p>
+<h3 id="61-software-and-data-model">6.1 Software and data model</h3>
+<p><a id="r-arc-001"></a></p>
+<table class="requirement">
+<thead>
+<tr>
+<th>R_ARC_001</th>
+<th>The Archive client software shall be delivered as a Python library.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Rationale</strong></td>
+<td>The rest of the METIS data reduction environment is mostly Python.</td>
+</tr>
+<tr>
+<td><strong>Verification</strong></td>
+<td>Design, Inspection</td>
+</tr>
+</tbody>
+</table>
+<p><a id="r-arc-002"></a></p>
+<table class="requirement">
+<thead>
+<tr>
+<th>R_ARC_002</th>
+<th>The Archive shall use the data model defined by the Pipeline.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Rationale</strong></td>
+<td>The Archive and the Pipeline should use the same data model.</td>
+</tr>
+<tr>
+<td><strong>Verification</strong></td>
+<td>Design, Inspection</td>
+</tr>
+</tbody>
+</table>
+<p><a id="r-arc-003"></a></p>
+<table class="requirement">
+<thead>
+<tr>
+<th>R_ARC_003</th>
+<th>The MetisWISE Python library shall be delivered as an installable package using pip or conda.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Rationale</strong></td>
+<td>Each deployment needs a reproducible way to install the delivered library.</td>
+</tr>
+<tr>
+<td><strong>Verification</strong></td>
+<td>Inspection, Test</td>
+</tr>
+</tbody>
+</table>
+<p><a id="r-arc-004"></a></p>
+<table class="requirement">
+<thead>
+<tr>
+<th>R_ARC_004</th>
+<th>The Archive data model shall represent raw FITS data in accordance with the DRLD and Pipeline data model.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Rationale</strong></td>
+<td>Raw data support is needed before processed data support is delivered.</td>
+</tr>
+<tr>
+<td><strong>Verification</strong></td>
+<td>Design, Test</td>
+</tr>
+</tbody>
+</table>
+<p><a id="r-arc-005"></a></p>
+<table class="requirement">
+<thead>
+<tr>
+<th>R_ARC_005</th>
+<th>The Archive data model shall represent processed FITS data in accordance with the DRLD and Pipeline data model.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Rationale</strong></td>
+<td>Raw and processed products need a common model for archive access.</td>
+</tr>
+<tr>
+<td><strong>Verification</strong></td>
+<td>Design, Test</td>
+</tr>
+</tbody>
+</table>
+<h3 id="62-services">6.2 Services</h3>
+<p><a id="r-arc-011"></a></p>
+<table class="requirement">
+<thead>
+<tr>
+<th>R_ARC_011</th>
+<th>The Archive shall include a metadata database that stores FITS header information.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Rationale</strong></td>
+<td>The database allows the users to search for the FITS files they need.</td>
+</tr>
+<tr>
+<td><strong>Verification</strong></td>
+<td>Design, Inspection</td>
+</tr>
+</tbody>
+</table>
+<p><a id="r-arc-012"></a></p>
+<table class="requirement">
+<thead>
+<tr>
+<th>R_ARC_012</th>
+<th>The Archive shall include a bulk data server to store and retrieve FITS files.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Rationale</strong></td>
+<td>The data server allows the users to download the FITS files.</td>
+</tr>
+<tr>
+<td><strong>Verification</strong></td>
+<td>Design, Inspection</td>
+</tr>
+</tbody>
+</table>
+<h3 id="63-deployments">6.3 Deployments</h3>
+<p><a id="r-arc-021"></a></p>
+<table class="requirement">
+<thead>
+<tr>
+<th>R_ARC_021</th>
+<th>The Archive shall provide a development environment with a metadata database and bulk data server that users can set up locally.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Rationale</strong></td>
+<td>A development environment allows people to experiment with the archive software themselves.</td>
+</tr>
+<tr>
+<td><strong>Verification</strong></td>
+<td>Design, Inspection</td>
+</tr>
+</tbody>
+</table>
+<p><a id="r-arc-022"></a></p>
+<table class="requirement">
+<thead>
+<tr>
+<th>R_ARC_022</th>
+<th>The Archive shall provide a shared testing environment with a metadata database and bulk data server for testing and validating new software versions.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Rationale</strong></td>
+<td>This will ensure smooth upgrades of the archive and will allow tests to be performed.</td>
+</tr>
+<tr>
+<td><strong>Verification</strong></td>
+<td>Design, Inspection</td>
+</tr>
+</tbody>
+</table>
+<p><a id="r-arc-023"></a></p>
+<table class="requirement">
+<thead>
+<tr>
+<th>R_ARC_023</th>
+<th>The Archive shall provide a production environment with a metadata database and bulk data server.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Rationale</strong></td>
+<td>This archive will host the data.</td>
+</tr>
+<tr>
+<td><strong>Verification</strong></td>
+<td>Design, Inspection</td>
+</tr>
+</tbody>
+</table>
+<h3 id="64-interfaces">6.4 Interfaces</h3>
+<p><a id="r-arc-031"></a></p>
+<table class="requirement">
+<thead>
+<tr>
+<th>R_ARC_031</th>
+<th>The Archive shall support Interface 1 for automatic ingestion of raw FITS data.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Rationale</strong></td>
+<td>Data should be ingested automatically.</td>
+</tr>
+<tr>
+<td><strong>Verification</strong></td>
+<td>Design, Test</td>
+</tr>
+</tbody>
+</table>
+<p><a id="r-arc-032"></a></p>
+<table class="requirement">
+<thead>
+<tr>
+<th>R_ARC_032</th>
+<th>The Archive shall support Interface 2 for automatic ingestion of processed FITS data.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Rationale</strong></td>
+<td>Processed data should be ingested automatically.</td>
+</tr>
+<tr>
+<td><strong>Verification</strong></td>
+<td>Design, Test</td>
+</tr>
+</tbody>
+</table>
+<p><a id="r-arc-033"></a></p>
+<table class="requirement">
+<thead>
+<tr>
+<th>R_ARC_033</th>
+<th>The Archive shall support Interface 3 for querying and downloading data through a web interface.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Rationale</strong></td>
+<td>Data should be accessible through a web interface.</td>
+</tr>
+<tr>
+<td><strong>Verification</strong></td>
+<td>Design, Test</td>
+</tr>
+</tbody>
+</table>
+<p><a id="r-arc-034"></a></p>
+<table class="requirement">
+<thead>
+<tr>
+<th>R_ARC_034</th>
+<th>The Archive shall support Interface 4 for ingesting, querying and retrieving data through a Python client library.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Rationale</strong></td>
+<td>Data should be accessible through a Python environment.</td>
+</tr>
+<tr>
+<td><strong>Verification</strong></td>
+<td>Design, Test</td>
+</tr>
+</tbody>
+</table>
+<p><a id="r-arc-035"></a></p>
+<table class="requirement">
+<thead>
+<tr>
+<th>R_ARC_035</th>
+<th>The Python interface shall support queries using the WISE hierarchical dot-syntax.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Rationale</strong></td>
+<td>Users need to query related archive objects through the data model.</td>
+</tr>
+<tr>
+<td><strong>Verification</strong></td>
+<td>Design, Test</td>
+</tr>
+</tbody>
+</table>
+<h3 id="65-data-support">6.5 Data support</h3>
+<p><a id="r-arc-041"></a></p>
+<table class="requirement">
+<thead>
+<tr>
+<th>R_ARC_041</th>
+<th>The Archive shall support ingesting, querying and retrieving simulated raw FITS data conforming to the DRLD.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Rationale</strong></td>
+<td>Development and functional verification must be possible before instrument data are available.</td>
+</tr>
+<tr>
+<td><strong>Verification</strong></td>
+<td>Design, Test</td>
+</tr>
+</tbody>
+</table>
+<p><a id="r-arc-042"></a></p>
+<table class="requirement">
+<thead>
+<tr>
+<th>R_ARC_042</th>
+<th>The Archive shall support ingesting, querying and retrieving processed FITS data produced by the METIS Pipeline.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Rationale</strong></td>
+<td>Pipeline products must be accessible alongside raw observations.</td>
+</tr>
+<tr>
+<td><strong>Verification</strong></td>
+<td>Design, Test</td>
+</tr>
+</tbody>
+</table>
+<p><a id="r-arc-043"></a></p>
+<table class="requirement">
+<thead>
+<tr>
+<th>R_ARC_043</th>
+<th>The Archive shall support ingesting, querying and retrieving raw FITS data produced by the instrument control software.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Rationale</strong></td>
+<td>The production archive must support data from the instrument as well as simulations.</td>
+</tr>
+<tr>
+<td><strong>Verification</strong></td>
+<td>Design, Test</td>
+</tr>
+</tbody>
+</table>
+<h3 id="66-delivery-tools-and-continuity">6.6 Delivery tools and continuity</h3>
+<p><a id="r-arc-051"></a></p>
+<table class="requirement">
+<thead>
+<tr>
+<th>R_ARC_051</th>
+<th>The Archive delivery shall include database initialization scripts.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Rationale</strong></td>
+<td>A new archive deployment needs a repeatable database initialization procedure.</td>
+</tr>
+<tr>
+<td><strong>Verification</strong></td>
+<td>Inspection, Test</td>
+</tr>
+</tbody>
+</table>
+<p><a id="r-arc-052"></a></p>
+<table class="requirement">
+<thead>
+<tr>
+<th>R_ARC_052</th>
+<th>The Archive delivery shall include scripts to set up the development and testing environments.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Rationale</strong></td>
+<td>Developers and testers need to reproduce the supported environments.</td>
+</tr>
+<tr>
+<td><strong>Verification</strong></td>
+<td>Inspection, Test</td>
+</tr>
+</tbody>
+</table>
+<p><a id="r-arc-053"></a></p>
+<table class="requirement">
+<thead>
+<tr>
+<th>R_ARC_053</th>
+<th>The Archive delivery shall include tests for consistency of its data model with the DRLD and Pipeline.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Rationale</strong></td>
+<td>Model differences must be detected before a delivery is accepted.</td>
+</tr>
+<tr>
+<td><strong>Verification</strong></td>
+<td>Inspection, Test</td>
+</tr>
+</tbody>
+</table>
+<p><a id="r-arc-054"></a></p>
+<table class="requirement">
+<thead>
+<tr>
+<th>R_ARC_054</th>
+<th>The Archive delivery shall include an ingestion script for raw FITS data for use in the Leiden integration hall.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Rationale</strong></td>
+<td>Raw data ingestion must be deployable where integration tests are performed.</td>
+</tr>
+<tr>
+<td><strong>Verification</strong></td>
+<td>Inspection, Test</td>
+</tr>
+</tbody>
+</table>
+<p><a id="r-arc-055"></a></p>
+<table class="requirement">
+<thead>
+<tr>
+<th>R_ARC_055</th>
+<th>The Archive delivery shall include an ingestion script for processed FITS data for use in the Leiden integration hall.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Rationale</strong></td>
+<td>Processed data ingestion must be deployable alongside raw data ingestion.</td>
+</tr>
+<tr>
+<td><strong>Verification</strong></td>
+<td>Inspection, Test</td>
+</tr>
+</tbody>
+</table>
+<p><a id="r-arc-056"></a></p>
+<table class="requirement">
+<thead>
+<tr>
+<th>R_ARC_056</th>
+<th>Each archive delivery shall retain the capabilities delivered in earlier archive delivery phases.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Rationale</strong></td>
+<td>Later deliveries extend the archive while preserving existing workflows.</td>
+</tr>
+<tr>
+<td><strong>Verification</strong></td>
+<td>Inspection, Test</td>
+</tr>
+</tbody>
+</table>
+<p><a id="r-arc-057"></a></p>
+<table class="requirement">
+<thead>
+<tr>
+<th>R_ARC_057</th>
+<th>Each archive delivery shall include a verification report recording the result and supporting evidence for each applicable requirement, the applicable archive delivery phase and METIS AIT Flow milestone, any conditional fallbacks used, and outstanding requirements.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Rationale</strong></td>
+<td>Delivery acceptance needs a traceable record of what was verified and which limitations remain.</td>
+</tr>
+<tr>
+<td><strong>Verification</strong></td>
+<td>Inspection</td>
+</tr>
+</tbody>
+</table>
+<h3 id="67-use-cases">6.7 Use cases</h3>
+<p><a id="r-arc-101"></a></p>
+<table class="requirement">
+<thead>
+<tr>
+<th>R_ARC_101</th>
+<th>The Archive shall support the archive operations described in use case 1 in section 5.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Rationale</strong></td>
+<td>See use case description.</td>
+</tr>
+<tr>
+<td><strong>Verification</strong></td>
+<td>Design, Test</td>
+</tr>
+</tbody>
+</table>
+<p><a id="r-arc-102"></a></p>
+<table class="requirement">
+<thead>
+<tr>
+<th>R_ARC_102</th>
+<th>The Archive shall support the archive operations described in use case 2 in section 5.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Rationale</strong></td>
+<td>See use case description.</td>
+</tr>
+<tr>
+<td><strong>Verification</strong></td>
+<td>Design, Test</td>
+</tr>
+</tbody>
+</table>
+<p><a id="r-arc-103"></a></p>
+<table class="requirement">
+<thead>
+<tr>
+<th>R_ARC_103</th>
+<th>The Archive shall support the archive operations described in use case 3 in section 5.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Rationale</strong></td>
+<td>See use case description.</td>
+</tr>
+<tr>
+<td><strong>Verification</strong></td>
+<td>Design, Test</td>
+</tr>
+</tbody>
+</table>
+<p><a id="r-arc-104"></a></p>
+<table class="requirement">
+<thead>
+<tr>
+<th>R_ARC_104</th>
+<th>The Archive shall support the archive operations described in use case 4 in section 5.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Rationale</strong></td>
+<td>See use case description.</td>
+</tr>
+<tr>
+<td><strong>Verification</strong></td>
+<td>Design, Test</td>
+</tr>
+</tbody>
+</table>
+<p><a id="r-arc-105"></a></p>
+<table class="requirement">
+<thead>
+<tr>
+<th>R_ARC_105</th>
+<th>The Archive shall support the archive operations described in use case 5 in section 5.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Rationale</strong></td>
+<td>See use case description.</td>
+</tr>
+<tr>
+<td><strong>Verification</strong></td>
+<td>Design, Test</td>
+</tr>
+</tbody>
+</table>
+<p><a id="r-arc-106"></a></p>
+<table class="requirement">
+<thead>
+<tr>
+<th>R_ARC_106</th>
+<th>The Archive shall support the archive operations described in use case 6 in section 5.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Rationale</strong></td>
+<td>See use case description.</td>
+</tr>
+<tr>
+<td><strong>Verification</strong></td>
+<td>Design, Test</td>
+</tr>
+</tbody>
+</table>
+<p><a id="r-arc-107"></a></p>
+<table class="requirement">
+<thead>
+<tr>
+<th>R_ARC_107</th>
+<th>The Archive shall support the archive operations described in use case 7 in section 5.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Rationale</strong></td>
+<td>See use case description.</td>
+</tr>
+<tr>
+<td><strong>Verification</strong></td>
+<td>Design, Test</td>
+</tr>
+</tbody>
+</table>
+<h3 id="68-data-rates-and-volumes">6.8 Data rates and volumes</h3>
+<p><a id="r-arc-201"></a></p>
+<table class="requirement">
+<thead>
+<tr>
+<th>R_ARC_201</th>
+<th>The METIS Data Archive shall have a minimum usable capacity of 2.1 PiB.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Rationale</strong></td>
+<td>2026 December METIS AIT Data Flow with Data Rates estimate of 1.62 PiB plus 30% margin. The maximum capacity is not needed until the start of Phase E of the METIS AIT Flow.</td>
+</tr>
+<tr>
+<td><strong>Verification</strong></td>
+<td>Design, Inspection</td>
+</tr>
+</tbody>
+</table>
+<p><a id="r-arc-202"></a></p>
+<table class="requirement">
+<thead>
+<tr>
+<th>R_ARC_202</th>
+<th>The Archive shall have a minimum capacity of 260 TiB for up to Phase E of the METIS AIT Flow.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Rationale</strong></td>
+<td>2026 December METIS AIT Data Flow with Data Rates estimate of 200 TiB plus 30% margin.</td>
+</tr>
+<tr>
+<td><strong>Verification</strong></td>
+<td>Design, Inspection</td>
+</tr>
+</tbody>
+</table>
+<p><a id="r-arc-203"></a></p>
+<table class="requirement">
+<thead>
+<tr>
+<th>R_ARC_203</th>
+<th>The METIS Data Archive shall receive data from the Instrument Workstation at rates up to 1.05 TiB per hour.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Rationale</strong></td>
+<td>E-LIS-NOVA-MET-1161 Rev 4 science mode maximum data rate of 10.5 TiB over 10 hour night.</td>
+</tr>
+<tr>
+<td><strong>Verification</strong></td>
+<td>Design, Test</td>
+</tr>
+</tbody>
+</table>
+<p><a id="r-arc-204"></a></p>
+<table class="requirement">
+<thead>
+<tr>
+<th>R_ARC_204</th>
+<th>The Archive client and server software shall support ingestion of up to 100,000 FITS files per hour.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Rationale</strong></td>
+<td>The file handling rate must be verified in addition to the data volume rate.</td>
+</tr>
+<tr>
+<td><strong>Verification</strong></td>
+<td>Design, Test</td>
+</tr>
+</tbody>
+</table>
+<h3 id="69-conditional-delivery-and-fallback-arrangements">6.9 Conditional delivery and fallback arrangements</h3>
+<p><a id="r-arc-301"></a></p>
+<table class="requirement">
+<thead>
+<tr>
+<th>R_ARC_301</th>
+<th>If simulated data do not conform to the DRLD, the development delivery shall identify and support the conforming subset and document unsupported data.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Rationale</strong></td>
+<td>Early development must be able to proceed with incomplete simulator coverage.</td>
+</tr>
+<tr>
+<td><strong>Verification</strong></td>
+<td>Inspection, Test</td>
+</tr>
+</tbody>
+</table>
+<p><a id="r-arc-302"></a></p>
+<table class="requirement">
+<thead>
+<tr>
+<th>R_ARC_302</th>
+<th>If Pipeline products are unavailable or nonconforming during testing, the testing delivery shall identify and support the available conforming subset and document gaps.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Rationale</strong></td>
+<td>Pipeline availability may limit the scope of early functional verification.</td>
+</tr>
+<tr>
+<td><strong>Verification</strong></td>
+<td>Inspection, Test</td>
+</tr>
+</tbody>
+</table>
+<p><a id="r-arc-303"></a></p>
+<table class="requirement">
+<thead>
+<tr>
+<th>R_ARC_303</th>
+<th>If instrument or Pipeline FITS files cannot be represented by the data model, the Archive shall support storing and retrieving those files as bulk files without a typed data-model representation.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Rationale</strong></td>
+<td>Files need to be preserved while upstream format problems are resolved.</td>
+</tr>
+<tr>
+<td><strong>Verification</strong></td>
+<td>Design, Test</td>
+</tr>
+</tbody>
+</table>
+<p><a id="r-arc-304"></a></p>
+<table class="requirement">
+<thead>
+<tr>
+<th>R_ARC_304</th>
+<th>If WISE open-source availability prevents public delivery, the development delivery shall provide access-controlled software distribution.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Rationale</strong></td>
+<td>Development access needs a fallback while open-source availability is unresolved.</td>
+</tr>
+<tr>
+<td><strong>Verification</strong></td>
+<td>Inspection</td>
+</tr>
+</tbody>
+</table>
+<p><a id="r-arc-305"></a></p>
+<table class="requirement">
+<thead>
+<tr>
+<th>R_ARC_305</th>
+<th>If the production infrastructure agreement is not available for archive delivery Phase 3, an interim environment shall be provided for functional verification and preparation for performance testing.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Rationale</strong></td>
+<td>Functional delivery must be able to proceed while infrastructure arrangements are pending.</td>
+</tr>
+<tr>
+<td><strong>Verification</strong></td>
+<td>Inspection, Test</td>
+</tr>
+</tbody>
+</table>
+<p><a id="r-arc-306"></a></p>
+<table class="requirement">
+<thead>
+<tr>
+<th>R_ARC_306</th>
+<th>If the production infrastructure agreement is not available for archive delivery Phase 4, the delivery shall document a reduced deployment scope and identify the requirements that remain unmet.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Rationale</strong></td>
+<td>Scaling back a delivery must make its limitations explicit.</td>
+</tr>
+<tr>
+<td><strong>Verification</strong></td>
+<td>Inspection</td>
+</tr>
+</tbody>
+</table>
 <h2 id="7-verification-matrices-for-deliveries-per-phase">7 Verification Matrices for Deliveries per Phase</h2>
-<p>Four delivery phases are identified, where the requirements are met in stages.</p>
-<h3 id="71-phase-1-development-database-system-for-raw-data">7.1 Phase 1: Development database system for raw data.</h3>
-<p>Deployments:</p>
-<ul>
-<li>Development database and data server systems.</li>
-</ul>
-<p>Deliveries:</p>
-<ul>
-<li>Python package (pip or conda) with MetisWISE library. Including<ul>
-<li>Data Model for raw data.</li>
-<li>Support for ingesting, querying, and retrieving simulated data.</li>
-<li>Database initialization scripts.</li>
-<li>Scripts for development and test setup.</li>
-<li>Tests for consistency with DRLD and Pipeline.</li>
-</ul>
-</li>
-<li>Initial ingestion script to run in Leiden integration hall.</li>
-</ul>
-<p>Interfaces supported (for raw data, development infrastructure):</p>
-<ul>
-<li>Interface 1: Ready for functional testing.</li>
-<li>Interface 2: Not ready.</li>
-<li>Interface 3: Ready for functional testing.</li>
-<li>Interface 4: Ready for functional testing.</li>
-</ul>
-<p>External risks:</p>
-<ul>
-<li>Simulated data should have the proper structure (as currently defined in the DRLD). Workaround: support part of the data.</li>
-<li>The WISE system is properly open sourced. Workaround: have the software behind a login.</li>
-</ul>
+<p>Four archive delivery phases are identified below. These numbered phases are
+separate from the lettered phases of the METIS AIT Flow referenced by the capacity
+requirements. No equivalence between the two phase schemes is assumed.</p>
+<p>The matrices define planned delivery targets and the evidence required to verify
+them; they do not record completed verification. Under <a href="#r-arc-057">R_ARC_057</a>,
+each delivery report records the result and evidence for the applicable requirements, including limitations,
+conditional fallbacks and outstanding requirements. Later deliveries retain earlier
+capabilities under <a href="#r-arc-056">R_ARC_056</a>; their verification includes regression
+checks of those capabilities.</p>
+<p>For interface milestones, <strong>ready for functional testing</strong> means the interface is
+installed and a representative workflow can be exercised on the stated data and
+environment. <strong>Ready for performance testing</strong> means functional checks pass and the
+interface is configured for representative load tests. <strong>Ready for production</strong>
+means the applicable functional, use-case and performance checks pass on the
+production deployment. These are acceptance targets for the linked interface
+requirements, not claims that verification has already succeeded.</p>
+<p><strong>Checks common to the delivery phases</strong></p>
+<table class="verification-matrix">
+<thead>
+<tr>
+<th>Requirement(s)</th>
+<th>Delivery target and verification evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#r-arc-056">R_ARC_056</a></td>
+<td>For Phases 2 to 4, inspect the retained capabilities and record regression-check results against earlier deliveries.</td>
+</tr>
+<tr>
+<td><a href="#r-arc-057">R_ARC_057</a></td>
+<td>Inspect each delivery verification report for requirement-by-requirement results, evidence, applicable milestones, conditional fallbacks and outstanding requirements.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="71-phase-1-development-database-system-for-raw-data">7.1 Phase 1: Development database system for raw data</h3>
+<table class="verification-matrix">
+<thead>
+<tr>
+<th>Requirement(s)</th>
+<th>Delivery target and verification evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#r-arc-011">R_ARC_011</a>, <a href="#r-arc-012">R_ARC_012</a>, <a href="#r-arc-021">R_ARC_021</a></td>
+<td>Provide the local development database and bulk data server. Inspect configuration and demonstrate metadata access and file storage/retrieval.</td>
+</tr>
+<tr>
+<td><a href="#r-arc-001">R_ARC_001</a>, <a href="#r-arc-003">R_ARC_003</a></td>
+<td>Deliver the MetisWISE library as a pip- or conda-installable package. Inspect the package and demonstrate installation and import.</td>
+</tr>
+<tr>
+<td><a href="#r-arc-002">R_ARC_002</a>, <a href="#r-arc-004">R_ARC_004</a>, <a href="#r-arc-053">R_ARC_053</a></td>
+<td>Deliver the raw-data model and consistency tests. Review the model against the DRLD and Pipeline and record the test results.</td>
+</tr>
+<tr>
+<td><a href="#r-arc-041">R_ARC_041</a></td>
+<td>Demonstrate ingestion, querying and retrieval of simulated raw FITS data.</td>
+</tr>
+<tr>
+<td><a href="#r-arc-051">R_ARC_051</a>, <a href="#r-arc-052">R_ARC_052</a></td>
+<td>Deliver database initialization and development/test setup scripts. Inspect them and demonstrate setup of a clean development environment; verify the shared test setup in Phase 2.</td>
+</tr>
+<tr>
+<td><a href="#r-arc-054">R_ARC_054</a></td>
+<td>Deliver the initial raw-data ingestion script for the Leiden integration hall. Inspect the deployment procedure and exercise the script with representative simulated raw data.</td>
+</tr>
+<tr>
+<td><a href="#r-arc-031">R_ARC_031</a>, <a href="#r-arc-033">R_ARC_033</a>, <a href="#r-arc-034">R_ARC_034</a></td>
+<td>Interfaces 1, 3 and 4 are ready for functional testing with raw data on the development infrastructure. Demonstrate their representative workflows and record limitations.</td>
+</tr>
+<tr>
+<td><a href="#r-arc-032">R_ARC_032</a></td>
+<td>Interface 2 is deferred to Phase 2; processed-data ingestion is not an acceptance target for Phase 1.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Conditional fallbacks</strong></p>
+<table class="verification-matrix">
+<thead>
+<tr>
+<th>Requirement(s)</th>
+<th>Delivery target and verification evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#r-arc-041">R_ARC_041</a>, <a href="#r-arc-301">R_ARC_301</a></td>
+<td>If simulated files do not match the DRLD, identify and test the conforming subset and record the unsupported files and verification gaps.</td>
+</tr>
+<tr>
+<td><a href="#r-arc-001">R_ARC_001</a>, <a href="#r-arc-003">R_ARC_003</a>, <a href="#r-arc-304">R_ARC_304</a></td>
+<td>If WISE open-source availability prevents public delivery, inspect the access-controlled distribution and record how developers obtain the package.</td>
+</tr>
+</tbody>
+</table>
 <h3 id="72-phase-2-test-database-system-for-raw-and-processed-data">7.2 Phase 2: Test database system for raw and processed data</h3>
-<p>Deployments:</p>
-<ul>
-<li>Test database and data server systems.</li>
-</ul>
-<p>Deliveries:</p>
-<ul>
-<li>Python package with MetisWISE library.<ul>
-<li>Everything from Phase 1.</li>
-<li>Support for ingesting, querying, and retrieving processed data.</li>
-<li>Queries with the WISE hierarchical dot-syntax.</li>
-</ul>
-</li>
-<li>Ingestion script for raw and processed data in Leiden integration hall.</li>
-</ul>
-<p>Interfaces supported (for raw and processed data data, test infrastructure):</p>
-<ul>
-<li>Interface 1: Ready for functional testing.</li>
-<li>Interface 2: Ready for functional testing.</li>
-<li>Interface 3: Ready for functional testing.</li>
-<li>Interface 4: Ready for functional testing.</li>
-</ul>
-<p>External Risks:
-- Pipeline produces incorrect files. Workaround: support only the files that are available.</p>
-<h3 id="73-phase-3-delivery-of-functional-database-system-entry-level-for-pipeline-development">7.3 Phase 3: Delivery of functional database system: entry level for Pipeline development</h3>
-<p>Deployments:</p>
-<ul>
-<li>Production database and data server systems.</li>
-</ul>
-<p>Deliveries:</p>
-<ul>
-<li>Python package with<ul>
-<li>Everything from Phase 1 and 2.</li>
-<li>Support for raw data from the instrument control software.</li>
-</ul>
-</li>
-<li>Ingestion script for raw and processed data in Leiden integration hall.</li>
-</ul>
-<p>Interfaces supported (for raw and processed data data, on proposed production infrastructure):</p>
-<ul>
-<li>Interface 1: Ready for performance testing.</li>
-<li>Interface 2: Ready for performance testing.</li>
-<li>Interface 3: Ready for performance testing.</li>
-<li>Interface 4: Ready for performance testing.</li>
-</ul>
-<p>External Risks:</p>
-<ul>
-<li>Instrument control software produces incorrect files. Workaround: store files as dumb files.</li>
-<li>Pipeline produces incorrect files. Workaround: store files as dumb files.</li>
-<li>No agreement for production infrastructure reached. Workaround: use an interim environment.</li>
-</ul>
-<h3 id="74-phase-4-delivery-of-production-database-system">7.4 Phase 4: Delivery of production database system</h3>
-<p>Deployments:</p>
-<ul>
-<li>Production database and data server systems.</li>
-</ul>
-<p>Deliveries:</p>
-<ul>
-<li>Python package with<ul>
-<li>Everything from Phase 1, 2 and 3.</li>
-</ul>
-</li>
-<li>Ingestion script for raw and processed data in Leiden integration hall.</li>
-</ul>
-<p>Interfaces supported (for raw and processed data data, on production infrastructure):</p>
-<ul>
-<li>Interface 1: Ready for production.</li>
-<li>Interface 2: Ready for production.</li>
-<li>Interface 3: Ready for production.</li>
-<li>Interface 4: Ready for production.</li>
-</ul>
-<p>Performance capabilities:</p>
-<ul>
-<li>Archive client and server software should support expected data rates.</li>
-<li>Maximum data rate is currently expected to be 100,000 files totaling 1 TiB per hour.</li>
-</ul>
-<p>External Risks:</p>
-<ul>
-<li>Instrument control software produces incorrect files. Workaround: store files as dumb files.</li>
-<li>Pipeline produces incorrect files. Workaround: store files as dumb files.</li>
-<li>No agreement for production infrastructure reached. Workaround: scale back.</li>
-</ul>
-<h3 id="75-phase-5-6-operations-and-maintenance-of-the-archive">7.5 Phase 5 &amp; 6: Operations and Maintenance of the Archive</h3>
-<p>The maintenance and operations phases are beyond the scope of the archive specification.</p>
+<table class="verification-matrix">
+<thead>
+<tr>
+<th>Requirement(s)</th>
+<th>Delivery target and verification evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#r-arc-011">R_ARC_011</a>, <a href="#r-arc-012">R_ARC_012</a>, <a href="#r-arc-022">R_ARC_022</a>, <a href="#r-arc-052">R_ARC_052</a></td>
+<td>Provide the shared testing database and bulk data server. Demonstrate the test setup scripts and metadata and file access on that environment.</td>
+</tr>
+<tr>
+<td><a href="#r-arc-001">R_ARC_001</a>, <a href="#r-arc-003">R_ARC_003</a>, <a href="#r-arc-056">R_ARC_056</a></td>
+<td>Deliver the updated MetisWISE package, retaining Phase 1 capabilities. Record installation and regression-check results.</td>
+</tr>
+<tr>
+<td><a href="#r-arc-002">R_ARC_002</a>, <a href="#r-arc-005">R_ARC_005</a>, <a href="#r-arc-042">R_ARC_042</a>, <a href="#r-arc-053">R_ARC_053</a></td>
+<td>Deliver the processed-data model and demonstrate ingestion, querying and retrieval of Pipeline products. Record DRLD/Pipeline consistency-test results.</td>
+</tr>
+<tr>
+<td><a href="#r-arc-034">R_ARC_034</a>, <a href="#r-arc-035">R_ARC_035</a></td>
+<td>Demonstrate queries traversing related objects using the WISE hierarchical dot-syntax.</td>
+</tr>
+<tr>
+<td><a href="#r-arc-054">R_ARC_054</a>, <a href="#r-arc-055">R_ARC_055</a></td>
+<td>Deliver the raw- and processed-data ingestion scripts for the Leiden integration hall and demonstrate both on representative FITS files.</td>
+</tr>
+<tr>
+<td><a href="#r-arc-031">R_ARC_031</a>, <a href="#r-arc-032">R_ARC_032</a>, <a href="#r-arc-033">R_ARC_033</a>, <a href="#r-arc-034">R_ARC_034</a></td>
+<td>All four interfaces are ready for functional testing with raw and processed data on the testing infrastructure. Record representative workflow results.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Conditional fallbacks</strong></p>
+<table class="verification-matrix">
+<thead>
+<tr>
+<th>Requirement(s)</th>
+<th>Delivery target and verification evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#r-arc-005">R_ARC_005</a>, <a href="#r-arc-042">R_ARC_042</a>, <a href="#r-arc-302">R_ARC_302</a></td>
+<td>If Pipeline products are unavailable or nonconforming, identify and test the available conforming subset and record missing products and verification gaps.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="73-phase-3-functional-production-database-system-for-pipeline-development">7.3 Phase 3: Functional production database system for Pipeline development</h3>
+<table class="verification-matrix">
+<thead>
+<tr>
+<th>Requirement(s)</th>
+<th>Delivery target and verification evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#r-arc-011">R_ARC_011</a>, <a href="#r-arc-012">R_ARC_012</a>, <a href="#r-arc-023">R_ARC_023</a></td>
+<td>Deploy the production database and bulk data server on the proposed production infrastructure. Inspect configuration and demonstrate metadata and file access.</td>
+</tr>
+<tr>
+<td><a href="#r-arc-001">R_ARC_001</a>, <a href="#r-arc-003">R_ARC_003</a>, <a href="#r-arc-056">R_ARC_056</a></td>
+<td>Deliver the updated MetisWISE package with the Phase 1 and 2 capabilities retained. Record installation and regression-check results.</td>
+</tr>
+<tr>
+<td><a href="#r-arc-004">R_ARC_004</a>, <a href="#r-arc-043">R_ARC_043</a>, <a href="#r-arc-053">R_ARC_053</a></td>
+<td>Demonstrate ingestion, querying and retrieval of raw data from the instrument control software and record model consistency-test results.</td>
+</tr>
+<tr>
+<td><a href="#r-arc-054">R_ARC_054</a>, <a href="#r-arc-055">R_ARC_055</a></td>
+<td>Demonstrate the Leiden ingestion scripts with instrument raw data and Pipeline products.</td>
+</tr>
+<tr>
+<td><a href="#r-arc-031">R_ARC_031</a>, <a href="#r-arc-032">R_ARC_032</a>, <a href="#r-arc-033">R_ARC_033</a>, <a href="#r-arc-034">R_ARC_034</a>, <a href="#r-arc-203">R_ARC_203</a>, <a href="#r-arc-204">R_ARC_204</a></td>
+<td>All four interfaces are ready for performance testing with raw and processed data. Record functional-check results and the load-test configuration for the data-volume and file-count targets; full performance acceptance is due in Phase 4.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Conditional fallbacks</strong></p>
+<table class="verification-matrix">
+<thead>
+<tr>
+<th>Requirement(s)</th>
+<th>Delivery target and verification evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#r-arc-042">R_ARC_042</a>, <a href="#r-arc-043">R_ARC_043</a>, <a href="#r-arc-303">R_ARC_303</a></td>
+<td>If instrument or Pipeline files cannot be represented by the data model, demonstrate bulk-file storage and retrieval and identify which typed ingestion checks remain unmet.</td>
+</tr>
+<tr>
+<td><a href="#r-arc-023">R_ARC_023</a>, <a href="#r-arc-305">R_ARC_305</a></td>
+<td>If the production infrastructure agreement is pending, demonstrate the interim environment and document which production deployment and performance checks remain outstanding.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="74-phase-4-production-database-system">7.4 Phase 4: Production database system</h3>
+<table class="verification-matrix">
+<thead>
+<tr>
+<th>Requirement(s)</th>
+<th>Delivery target and verification evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#r-arc-011">R_ARC_011</a>, <a href="#r-arc-012">R_ARC_012</a>, <a href="#r-arc-023">R_ARC_023</a></td>
+<td>Inspect the production database and bulk data server configuration and demonstrate operational metadata and file access.</td>
+</tr>
+<tr>
+<td><a href="#r-arc-001">R_ARC_001</a>, <a href="#r-arc-003">R_ARC_003</a>, <a href="#r-arc-056">R_ARC_056</a></td>
+<td>Deliver the production MetisWISE package with the Phase 1, 2 and 3 capabilities retained. Record installation and regression-check results.</td>
+</tr>
+<tr>
+<td><a href="#r-arc-054">R_ARC_054</a>, <a href="#r-arc-055">R_ARC_055</a></td>
+<td>Verify the raw- and processed-data ingestion scripts in the Leiden integration hall deployment.</td>
+</tr>
+<tr>
+<td><a href="#r-arc-031">R_ARC_031</a>, <a href="#r-arc-032">R_ARC_032</a>, <a href="#r-arc-033">R_ARC_033</a>, <a href="#r-arc-034">R_ARC_034</a></td>
+<td>All four interfaces are ready for production with raw and processed data. Record functional acceptance on the production infrastructure.</td>
+</tr>
+<tr>
+<td><a href="#r-arc-101">R_ARC_101</a></td>
+<td>Use case 1: retrieve historical processed LMS data and the corresponding raw data needed for re-reduction.</td>
+</tr>
+<tr>
+<td><a href="#r-arc-102">R_ARC_102</a></td>
+<td>Use case 2: select dark frames by exposure time and observing epoch and retrieve the selected dataset.</td>
+</tr>
+<tr>
+<td><a href="#r-arc-103">R_ARC_103</a></td>
+<td>Use case 3: ingest a selected subset of burst-mode frames and demonstrate that this subset can be queried and retrieved.</td>
+</tr>
+<tr>
+<td><a href="#r-arc-104">R_ARC_104</a></td>
+<td>Use case 4: ingest, retain, query and retrieve the raw and processed data from an observing run.</td>
+</tr>
+<tr>
+<td><a href="#r-arc-105">R_ARC_105</a></td>
+<td>Use case 5: select an observation by QC parameters, query exposures taken in the following two hours and retrieve them.</td>
+</tr>
+<tr>
+<td><a href="#r-arc-106">R_ARC_106</a></td>
+<td>Use case 6: retrieve QC values, observation dates and fractional lunar illumination through a Python script for hundreds of thousands of observations; record the sample size and query results.</td>
+</tr>
+<tr>
+<td><a href="#r-arc-107">R_ARC_107</a></td>
+<td>Use case 7: select and retrieve WCU camera exposures relevant to filter-wheel installation checks.</td>
+</tr>
+<tr>
+<td><a href="#r-arc-203">R_ARC_203</a>, <a href="#r-arc-204">R_ARC_204</a></td>
+<td>Measure ingestion throughput through the Archive client and server: up to 1.05 TiB per hour and up to 100,000 FITS files per hour. Record the workload, file sizes, duration, configuration and achieved rates against both requirements.</td>
+</tr>
+</tbody>
+</table>
+<p>Use-case verification covers the archive operations needed for the scientific
+workflows in section 5. The subsequent scientific analysis and Pipeline reduction
+are performed by the users and their software.</p>
+<p><strong>Conditional fallbacks</strong></p>
+<table class="verification-matrix">
+<thead>
+<tr>
+<th>Requirement(s)</th>
+<th>Delivery target and verification evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#r-arc-042">R_ARC_042</a>, <a href="#r-arc-043">R_ARC_043</a>, <a href="#r-arc-303">R_ARC_303</a></td>
+<td>If instrument or Pipeline files remain nonconforming, demonstrate bulk-file preservation and retrieval and record the unmet typed ingestion requirements.</td>
+</tr>
+<tr>
+<td><a href="#r-arc-023">R_ARC_023</a>, <a href="#r-arc-203">R_ARC_203</a>, <a href="#r-arc-204">R_ARC_204</a>, <a href="#r-arc-306">R_ARC_306</a></td>
+<td>If the production infrastructure agreement is still pending, inspect the reduced deployment scope and list the production and performance requirements that remain unmet. A scaled-back delivery does not establish full production acceptance.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="75-capacity-verification-at-metis-ait-flow-milestones">7.5 Capacity verification at METIS AIT Flow milestones</h3>
+<p>Capacity grows with the METIS AIT Flow, independently of the archive delivery phase
+number. The delivery report shall identify the applicable AIT Flow milestone and
+record the capacity available at that milestone.</p>
+<table class="verification-matrix">
+<thead>
+<tr>
+<th>Requirement(s)</th>
+<th>Delivery target and verification evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#r-arc-202">R_ARC_202</a></td>
+<td>Verify at least 260 TiB for the period up to AIT Flow Phase E by inspecting the allocated storage and recording its capacity.</td>
+</tr>
+<tr>
+<td><a href="#r-arc-201">R_ARC_201</a></td>
+<td>Verify at least 2.1 PiB of usable capacity by the start of AIT Flow Phase E by inspecting the storage configuration and recording usable capacity.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="76-phases-5-and-6-operations-and-maintenance">7.6 Phases 5 and 6: Operations and maintenance</h3>
+<p>The operations and maintenance phases remain outside the scope of this specification;
+no additional delivery requirements or verification targets are assigned to them.</p>
+<!--
+LocalWords:  AST SPE LIS 10s 60k
+ -->
     </article>
   </main>
   <footer class="running-footer" aria-hidden="true">

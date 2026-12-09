@@ -30,6 +30,9 @@ th, td { padding: .45em .6em; border: 1px solid var(--metis-brown); text-align: 
 th { background: var(--metis-rose); font-weight: bold; }
 tbody tr:nth-child(even) { background: #fcf7f7; }
 td { overflow-wrap: anywhere; }
+table.requirement, table.verification-matrix { table-layout: fixed; }
+table.requirement th:first-child, table.requirement td:first-child,
+table.verification-matrix th:first-child, table.verification-matrix td:first-child { width: 9em; }
 blockquote { margin: 1em 0; padding: .3em 1em; border-left: 3px solid var(--metis-brown); background: #faf5f5; color: #555; }
 code { font: .88em/1.4 monospace; background: #f2f2f2; padding: .1em .2em; overflow-wrap: anywhere; }
 pre { padding: 1em; border: 1px solid #ccc; background: #f2f2f2; white-space: pre-wrap; }
@@ -52,6 +55,15 @@ pre code { padding: 0; }
 .approvals th, .approvals td { border-width: 0 0 1px; background: white; }
 .approvals th { font-size: 8pt; }
 .document-body { border-top: 1px solid var(--metis-brown); }
+.document-body ul, .document-body ol { margin: .8em 0; padding-left: 1.6em; }
+.document-body ul { list-style-type: square; }
+.document-body li { margin: .45em 0; padding-left: .25em; }
+.document-body li::marker { color: var(--metis-brown); }
+.document-body ol > li::marker { font-weight: bold; }
+.document-body li > ul, .document-body li > ol { margin: .35em 0 .5em; }
+.document-body li > ul { list-style-type: circle; }
+.document-body li li { margin: .25em 0; }
+.document-body li > p { margin: .35em 0; }
 .requirements-appendix { margin-top: 3em; }
 .requirements-appendix table { font-size: 9pt; }
 .requirements-appendix td:first-child { white-space: nowrap; }
