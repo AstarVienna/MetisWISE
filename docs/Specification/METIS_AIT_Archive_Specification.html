@@ -187,7 +187,13 @@ pre code { padding: 0; }
 <td>0.1</td>
 <td>2026-11-24</td>
 <td>H. Buddelmeijer</td>
-<td>Initial Version</td>
+<td>Initial Draft</td>
+</tr>
+<tr>
+<td>0.2</td>
+<td>2026-12-08</td>
+<td>H. Buddelmeijer</td>
+<td>Second Draft</td>
 </tr>
 </tbody>
 </table>
@@ -221,7 +227,7 @@ pre code { padding: 0; }
 <tr>
 <td>DRLD</td>
 <td>Data Reduction Library Design</td>
-<td>(E-REP-AST-MET-1006, 1.0</td>
+<td>E-REP-AST-MET-1006, 1.0</td>
 <td>https://github.com/AstarVienna/METIS_DRLD</td>
 </tr>
 </tbody>
@@ -261,11 +267,15 @@ The following list helps the reader recall the extended meaning of each short ex
 <td>METIS</td>
 <td>Mid-infrared E-ELT Imager and Spectrograph</td>
 </tr>
+<tr>
+<td>WCU</td>
+<td>Warm Calibration Unit</td>
+</tr>
 </tbody>
 </table>
 <h2 id="2-deliverables">2 Deliverables</h2>
 <h3 id="21-infrastructure">2.1 Infrastructure</h3>
-<p>METIS AIV Archive infrastructure consisting of following components:</p>
+<p>METIS AIT Archive infrastructure consisting of following components:</p>
 <ul>
 <li>database for metadata, e.g. FITS headers (the current version is accessible for those with an account at https://metis.hpc.rug.nl)</li>
 <li>bulk storage area for FITS files (and any other bulky data items if needed).</li>
@@ -281,32 +291,32 @@ The following list helps the reader recall the extended meaning of each short ex
 <p><img alt="METIS AIT Archive Overvies" src="assets/METIS_AIT_Archive_Overview.svg" /></p>
 <p>The archive has four interfaces</p>
 <ul>
-<li>Interface1: ingest interface between the ICS / INS Workstation and METIS AIV Archive. This is a software→software interface that allows the raw FITS files to be ingested into the METIS Archive.</li>
-<li>Interface2: an interface between the ESO-Data Processing System with the METIS pipeline on the PIP Workstation and the METIS AIV Archive. This is a software→software interface that allows the processed FITS files output by the pipeline to be ingested into the METIS AIV Archive. </li>
-<li>Interface3: a web-browser-based Graphical User Interface between the user and the METIS AIV Archive. This is a user↔software interface that allows any person anywhere to query and download data items from the archive. Provided that user has a METIS AIT Archive user account.</li>
+<li>Interface1: ingest interface between the ICS / INS Workstation and METIS AIT Archive. This is a software→software interface that allows the raw FITS files to be ingested into the METIS Archive.</li>
+<li>Interface2: an interface between the ESO-Data Processing System with the METIS pipeline on the PIP Workstation and the METIS AIT Archive. This is a software→software interface that allows the processed FITS files output by the pipeline to be ingested into the METIS AIT Archive. </li>
+<li>Interface3: a web-browser-based Graphical User Interface between the user and the METIS AIT Archive. This is a user↔software interface that allows any person anywhere to query and download data items from the archive. Provided that user has a METIS AIT Archive user account.</li>
 <li>Interface4: an Application Programming Interface for software applications (including jupyter notebooks) to query the METIS Archive and then retrieve data items from the archive as Python objects.</li>
 </ul>
 <h3 id="23-python-library">2.3 Python Library</h3>
 <p>Open source python package(s) called <code>MetisWISE</code>, with</p>
 <ul>
-<li>The METIS AIV Data Model (see below)</li>
+<li>The METIS AIT Data Model (see below)</li>
 <li>The server side software for both infrastructure components above.</li>
 <li>The client software for interfaces 1, 2 and 4 above.</li>
 </ul>
 <h2 id="3-interfaces">3 Interfaces</h2>
 <p>Four interfaces are distinguished.</p>
-<h3 id="31-interface1-ingest-interface-between-ics-ins-workstation-and-metis-aiv-archive">3.1 Interface1: ingest interface between ICS / INS Workstation and METIS AIV Archive</h3>
-<p>The ICS / INS Workstation outputs on the staging area the FITS data that are ESO compliant and conform to the METIS DRLD. During normal operations, the OLAS software will upload the FITS files to the ESO archive. During AIV,  a python Monitoring &amp; Ingest Script installed on the INST Workstation will monitor arrival of new raw FITS data and ingest it into the METIS AIV Archive instead.</p>
-<p>Alternatively, if feasible, the METIS AIV Archive will support the data ingestion interface of the ESO Archive such that the OLAS software itself can be used to ingest the data. This option mimics operations more closely, but would require the OLAS software to be available to us in a timely manner.</p>
-<h3 id="32-interface2-ingest-interface-between-metis-aiv-pipeline-workstation-and-and-metis-aiv-archivea">3.2 Interface2: ingest interface between METIS AIV Pipeline Workstation and and METIS AIV Archivea</h3>
+<h3 id="31-interface1-ingest-interface-between-ics-ins-workstation-and-metis-ait-archive">3.1 Interface1: ingest interface between ICS / INS Workstation and METIS AIT Archive</h3>
+<p>The ICS / INS Workstation outputs on the staging area the FITS data that are ESO compliant and conform to the METIS DRLD. During normal operations, the OLAS software will upload the FITS files to the ESO archive. During AIT,  a python Monitoring &amp; Ingest Script installed on the INST Workstation will monitor arrival of new raw FITS data and ingest it into the METIS AIT Archive instead.</p>
+<p>Alternatively, if feasible, the METIS AIT Archive will support the data ingestion interface of the ESO Archive such that the OLAS software itself can be used to ingest the data. This option mimics operations more closely, but would require the OLAS software to be available to us in a timely manner.</p>
+<h3 id="32-interface2-ingest-interface-between-metis-ait-pipeline-workstation-and-and-metis-ait-archivea">3.2 Interface2: ingest interface between METIS AIT Pipeline Workstation and and METIS AIT Archivea</h3>
 <p>Interface2 will have three levels:
 - Interface4 already contains support for ingesting data that can be used as-is. Based upon that we will provide:
 - A script to ingest a specific FITS file.
 - A script + cronjob to monitor a specific directory for new files to ingest automatically.</p>
-<h3 id="33-interface3-web-browser-based-graphical-user-interface-between-the-user-and-the-metis-aiv-archive">3.3 Interface3: Web-browser-based Graphical User Interface between the user and the METIS AIV Archive</h3>
+<h3 id="33-interface3-web-browser-based-graphical-user-interface-between-the-user-and-the-metis-ait-archive">3.3 Interface3: Web-browser-based Graphical User Interface between the user and the METIS AIT Archive</h3>
 <p>For illustration, the similar interface for the MICADO Simulated Archive: the  MICADO Simulated Archive web service.</p>
-<h3 id="34-interface4-application-programmatic-interface-between-python-programs-and-metis-aiv-archive">3.4 Interface4: Application Programmatic Interface between Python programs and METIS AIV Archive</h3>
-<p>All other interfaces are built upon the Python Object-Relational Mapping, but this Python interface can be used on its own. For example, some of the METIS AIV tests might require data that is no longer on the Staging Area. This data can then be queried and retrieved programmatically from the archive.</p>
+<h3 id="34-interface4-application-programmatic-interface-between-python-programs-and-metis-ait-archive">3.4 Interface4: Application Programmatic Interface between Python programs and METIS AIT Archive</h3>
+<p>All other interfaces are built upon the Python Object-Relational Mapping, but this Python interface can be used on its own. For example, some of the METIS AIT tests might require data that is no longer on the Staging Area. This data can then be queried and retrieved programmatically from the archive.</p>
 <h2 id="4-data-rates-and-volume">4 Data Rates and Volume</h2>
 <p>The data rate will increase over time as more subsystems of METIS will be integrated.  The data floodgates will be expected around January 2029.</p>
 <p>The following assumptions are made about the data:</p>
@@ -319,12 +329,12 @@ The following list helps the reader recall the extended meaning of each short ex
 <h2 id="5-use-cases">5 Use Cases</h2>
 <p>The Platform is meant to be used by following users:</p>
 <ul>
-<li>AIV Test Operator</li>
-<li>AIV manager</li>
+<li>AIT Test Operator</li>
+<li>AIT manager</li>
 <li>Calibration Scientist</li>
 <li>METIS Pipeline Operator</li>
 </ul>
-<p>Additional users can apply for an account on the METIS AIV Archive; the procedure for this is to be written.</p>
+<p>Additional users can apply for an account on the METIS AIT Archive; the procedure for this is to be written.</p>
 <p>Some user stories for the archive</p>
 <ol>
 <li>
@@ -339,7 +349,7 @@ For this Teddy needs to access the processed LMS data from the previous bore-sig
 <p>Remko has just finished running the imager in burst mode for 10 minutes (60k frames = 4TB) to monitor the temperature of the readout electronics. He is interested in fine-tuning the liquid nitrogen pumps to reduce vibrations. After plotting the dark current properties against the temperature sensor values in the FITS headers, he plans to discard the data set. Just in case some-one else redoes the test in the next cool down period, Remko wants to upload every 100th frame to the archive for posterity. Maybe they will be useful again in the future.</p>
 </li>
 <li>
-<p>Yannis is responsible for tracking the scientific performance of METIS during AIV and commissioning. Therefore he is interested in determining the final sensitivity of METIS after using all the tricks the pipeline has to offer. He writes scripts which mimic the use of METIS on-sky and runs mock METIS observations in the integration Hall. To mock an hour-long observation, Yannis runs METIS with the expected read-out parameters for an hour-long OB, thus producing ~100 GB of raw data and several 10 GBs of processed data. As it is his job to track the scientific readiness of METIS over time, he wishes to keep all raw and processed data from each observing run in the archive.</p>
+<p>Yannis is responsible for tracking the scientific performance of METIS during AIT and commissioning. Therefore he is interested in determining the final sensitivity of METIS after using all the tricks the pipeline has to offer. He writes scripts which mimic the use of METIS on-sky and runs mock METIS observations in the integration Hall. To mock an hour-long observation, Yannis runs METIS with the expected read-out parameters for an hour-long OB, thus producing ~100 GB of raw data and several 10 GBs of processed data. As it is his job to track the scientific readiness of METIS over time, he wishes to keep all raw and processed data from each observing run in the archive.</p>
 </li>
 <li>
 <p>Kieran is working on the pipeline and wants to test whether the new persistence correction algorithm from ESO is any good. So Kieran uses some QC parameters to find a particular bright observation, and subsequently queries all exposures taken in the next two hours and downloads those to test the new algorithm.</p>
@@ -543,13 +553,13 @@ methods. More detailed requirements can be derived.</p>
 <thead>
 <tr>
 <th>R_ARC_011</th>
-<th>Interface 4, a web interface, will be supported.</th>
+<th>Interface 4, a Python client library, will be supported.</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><strong>Rationale</strong></td>
-<td>Data should be accessible through a web interface.</td>
+<td>Data should be accessible through a Python environment.</td>
 </tr>
 <tr>
 <td><strong>Verification</strong></td>
@@ -707,7 +717,7 @@ methods. More detailed requirements can be derived.</p>
 <thead>
 <tr>
 <th>R_ARC_202</th>
-<th>The Archive shall have a minimum capacity of 300 TiB for up to Phase E of the METIS AIT Flow.</th>
+<th>The Archive shall have a minimum capacity of 260 TiB for up to Phase E of the METIS AIT Flow.</th>
 </tr>
 </thead>
 <tbody>
