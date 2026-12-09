@@ -30,6 +30,8 @@ th, td { padding: .45em .6em; border: 1px solid var(--metis-brown); text-align: 
 th { background: var(--metis-rose); font-weight: bold; }
 tbody tr:nth-child(even) { background: #fcf7f7; }
 td { overflow-wrap: anywhere; }
+table.requirement { table-layout: fixed; }
+table.requirement th:first-child, table.requirement td:first-child { width: 9em; }
 blockquote { margin: 1em 0; padding: .3em 1em; border-left: 3px solid var(--metis-brown); background: #faf5f5; color: #555; }
 code { font: .88em/1.4 monospace; background: #f2f2f2; padding: .1em .2em; overflow-wrap: anywhere; }
 pre { padding: 1em; border: 1px solid #ccc; background: #f2f2f2; white-space: pre-wrap; }
