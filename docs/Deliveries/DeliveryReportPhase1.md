@@ -107,10 +107,7 @@ Interfaces 1, 3 and 4 available for functional testing on development infrastruc
 ## 3 Phase 1 requirements matrix
 
 The matrix follows the Phase 1 targets and conditional fallbacks in
-[Specification section 7.1](../Specification/METIS_AIT_Archive_Specification.md#71-phase-1-development-database-system-for-raw-data),
-including the common delivery-report requirement. Interface milestones refer to
-readiness for functional testing on development infrastructure. The applicable
-METIS AIT Flow milestone is not yet identified in this report.
+[Specification section 7.1](../Specification/METIS_AIT_Archive_Specification.md#71-phase-1-development-database-system-for-raw-data).
 
 | Requirement | Phase 1 target | Report reference | Recorded status | Evidence and outstanding verification |
 | --- | --- | --- | --- | --- |
