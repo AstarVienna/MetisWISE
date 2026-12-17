@@ -207,6 +207,7 @@ pre code { padding: 0; }
 <li><a href="#revision-history">Revision history</a></li>
 <li><a href="#1-metis-ait-archive-delivery-report-phase-1">1 METIS AIT Archive Delivery Report Phase 1</a></li>
 <li><a href="#2-deliveries">2 Deliveries</a></li>
+<li><a href="#3-phase-1-requirements-matrix">3 Phase 1 requirements matrix</a></li>
 </ul>
 <h2 id="1-metis-ait-archive-delivery-report-phase-1">1 METIS AIT Archive Delivery Report Phase 1</h2>
 <p>This report describes the delivery corresponding to the <a href="#11-reference-documents">Statement of Work (SOW), TT-MTS-SOW-001</a>, and the <a href="#11-reference-documents">Project Order (PO), PO-TT-Entropynaut-261215-14</a>. Both documents are version 1, dated 2026/12/14.</p>
@@ -234,6 +235,12 @@ pre code { padding: 0; }
 <td></td>
 </tr>
 <tr>
+<td>Specification</td>
+<td>METIS AIT Data Archive Specification</td>
+<td>E-SPE-NOVA-MET-2449, issue 0.2, 2026-12-08</td>
+<td><a href="../Specification/METIS_AIT_Archive_Specification.md">Archive Specification</a></td>
+</tr>
+<tr>
 <td>DRLD</td>
 <td>Data Reduction Library Design</td>
 <td>E-REP-AST-MET-1006, 1.0</td>
@@ -256,6 +263,8 @@ D6. Interfaces 1, 3 and 4 available for functional testing on development infras
 <li>Manually by following the podman files in <code>METIS_Environments</code>.</li>
 </ul>
 <p>The <code>METIS_Environments</code> code can be found at https://github.com/AstarVienna/METIS_Environments, see the <a href="https://github.com/AstarVienna/METIS_Environments/blob/main/README.md">README.md</a> for usage instructions.</p>
+<p><code>METIS_Environments</code> provides a local development database and data server, an interactive Jupyter notebook environment for accessing the database.
+The ScopeSIM simulator is automatically ran through <code>METIS_Simulations</code>, the data is processed with the METIS Pipeline through the <code>EDPS</code> and the data is subsequently ingested into the development archive.</p>
 <h3 id="22-d2-metiswise-python-package">2.2 D2 MetisWISE Python package</h3>
 <p>This delivery corresponds to version 0.0.6 of the MetisWISE Python package.
 The MetisWISE Python package can be found as</p>
@@ -265,6 +274,7 @@ The MetisWISE Python package can be found as</p>
 <li>Source repository on https://github.com/AstarVienna/MetisWISE/tree/v0.0.6.</li>
 </ul>
 <p>For the installation instructions, see the package <a href="https://github.com/AstarVienna/MetisWISE/tree/v0.0.6">README.md</a>.</p>
+<p>The needed <code>commonwise</code> dependency can be found on the same pipe server;</p>
 <h3 id="23-d3-database-initialization-scripts">2.3 D3 Database Initialization scripts</h3>
 <p>The database initialization script is the <a href="https://github.com/AstarVienna/MetisWISE/blob/v0.0.6/metiswise/tools/dbtestsetup.py"><code>dbtestsetup.py</code></a> script.</p>
 <h3 id="24-d4-test-for-consistency">2.4 D4 Test for consistency</h3>
@@ -281,6 +291,165 @@ The MetisWISE Python package can be found as</p>
 <li>Interface 3 can be used by visiting the dbviewer container when starting a <code>METIS_Environment</code>.</li>
 <li>Interface 4 can be used by importing <code>metiswise</code> from the <code>MetisWISE</code> Python package.</li>
 </ul>
+<h2 id="3-phase-1-requirements-matrix">3 Phase 1 requirements matrix</h2>
+<p>The matrix follows the Phase 1 targets and conditional fallbacks in
+<a href="../Specification/METIS_AIT_Archive_Specification.md#71-phase-1-development-database-system-for-raw-data">Specification section 7.1</a>,
+including the common delivery-report requirement. Interface milestones refer to
+readiness for functional testing on development infrastructure. The applicable
+METIS AIT Flow milestone is not yet identified in this report.</p>
+<table>
+<thead>
+<tr>
+<th>Requirement</th>
+<th>Phase 1 target</th>
+<th>Report reference</th>
+<th>Recorded status</th>
+<th>Evidence and outstanding verification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../Specification/METIS_AIT_Archive_Specification.md#r-arc-001">R_ARC_001</a></td>
+<td>Python client library</td>
+<td><a href="#22-d2-metiswise-python-package">D2</a></td>
+<td>Delivery described</td>
+<td>Version 0.0.6 package and source links are provided.</td>
+</tr>
+<tr>
+<td><a href="../Specification/METIS_AIT_Archive_Specification.md#r-arc-002">R_ARC_002</a></td>
+<td>Pipeline data model</td>
+<td><a href="#24-d4-test-for-consistency">D4</a></td>
+<td>Delivery described</td>
+<td>The model is generated from the DRLD.</td>
+</tr>
+<tr>
+<td><a href="../Specification/METIS_AIT_Archive_Specification.md#r-arc-003">R_ARC_003</a></td>
+<td>Installable package</td>
+<td><a href="#22-d2-metiswise-python-package">D2</a></td>
+<td>Delivery described</td>
+<td>Wheel, source package and installation instructions are linked.</td>
+</tr>
+<tr>
+<td><a href="../Specification/METIS_AIT_Archive_Specification.md#r-arc-004">R_ARC_004</a></td>
+<td>Raw FITS data model</td>
+<td><a href="#24-d4-test-for-consistency">D4</a></td>
+<td>Limitations reported</td>
+<td>Ingestion is reported with two unsupported raw categories.</td>
+</tr>
+<tr>
+<td><a href="../Specification/METIS_AIT_Archive_Specification.md#r-arc-011">R_ARC_011</a></td>
+<td>Metadata database</td>
+<td><a href="#21-d1-development-database">D1</a></td>
+<td>Delivery described</td>
+<td>Deployment methods are provided.</td>
+</tr>
+<tr>
+<td><a href="../Specification/METIS_AIT_Archive_Specification.md#r-arc-012">R_ARC_012</a></td>
+<td>Bulk data server</td>
+<td><a href="#21-d1-development-database">D1</a></td>
+<td>Delivery described</td>
+<td>The deployment of a development data server is described..</td>
+</tr>
+<tr>
+<td><a href="../Specification/METIS_AIT_Archive_Specification.md#r-arc-021">R_ARC_021</a></td>
+<td>Development environment</td>
+<td><a href="#21-d1-development-database">D1</a></td>
+<td>Delivery described</td>
+<td>Local deployment options are listed.</td>
+</tr>
+<tr>
+<td><a href="../Specification/METIS_AIT_Archive_Specification.md#r-arc-031">R_ARC_031</a></td>
+<td>Interface 1: raw ingestion</td>
+<td><a href="#25-d5-initial-ingestion-script">D5</a>, <a href="#26-d6-interfaces-ready">D6</a></td>
+<td>Readiness reported</td>
+<td>ConanTheLibrarian is identified.</td>
+</tr>
+<tr>
+<td><a href="../Specification/METIS_AIT_Archive_Specification.md#r-arc-032">R_ARC_032</a></td>
+<td>Interface 2: processed ingestion</td>
+<td><a href="#26-d6-interfaces-ready">D6</a></td>
+<td>Deferred to Phase 2</td>
+<td>Interface 2 is not ready and is outside the Phase 1 acceptance target.</td>
+</tr>
+<tr>
+<td><a href="../Specification/METIS_AIT_Archive_Specification.md#r-arc-033">R_ARC_033</a></td>
+<td>Interface 3: web access</td>
+<td><a href="#26-d6-interfaces-ready">D6</a></td>
+<td>Readiness reported</td>
+<td>The dbviewer container is identified.</td>
+</tr>
+<tr>
+<td><a href="../Specification/METIS_AIT_Archive_Specification.md#r-arc-034">R_ARC_034</a></td>
+<td>Interface 4: Python access</td>
+<td><a href="#22-d2-metiswise-python-package">D2</a>, <a href="#26-d6-interfaces-ready">D6</a></td>
+<td>Readiness reported</td>
+<td>The package entry point is identified.</td>
+</tr>
+<tr>
+<td><a href="../Specification/METIS_AIT_Archive_Specification.md#r-arc-041">R_ARC_041</a></td>
+<td>Simulated raw ingestion, query and retrieval</td>
+<td><a href="#24-d4-test-for-consistency">D4</a></td>
+<td>Limitations reported</td>
+<td>Ingestion is reported except for LM_IMAGE_SKY_RAW and N_IMAGE_SKY_RAW.</td>
+</tr>
+<tr>
+<td><a href="../Specification/METIS_AIT_Archive_Specification.md#r-arc-051">R_ARC_051</a></td>
+<td>Database initialization scripts</td>
+<td><a href="#23-d3-database-initialization-scripts">D3</a></td>
+<td>Delivery described</td>
+<td>dbtestsetup.py is linked at v0.0.6.</td>
+</tr>
+<tr>
+<td><a href="../Specification/METIS_AIT_Archive_Specification.md#r-arc-052">R_ARC_052</a></td>
+<td>Development/test setup scripts</td>
+<td><a href="#21-d1-development-database">D1</a>, <a href="#23-d3-database-initialization-scripts">D3</a></td>
+<td>Delivery described</td>
+<td>Several setup approaches are described.</td>
+</tr>
+<tr>
+<td><a href="../Specification/METIS_AIT_Archive_Specification.md#r-arc-053">R_ARC_053</a></td>
+<td>DRLD/Pipeline consistency tests</td>
+<td><a href="#24-d4-test-for-consistency">D4</a></td>
+<td>Delivery described</td>
+<td>Model generation and ingestion are described.</td>
+</tr>
+<tr>
+<td><a href="../Specification/METIS_AIT_Archive_Specification.md#r-arc-054">R_ARC_054</a></td>
+<td>Leiden raw-ingestion script</td>
+<td><a href="#25-d5-initial-ingestion-script">D5</a></td>
+<td>Delivery described</td>
+<td>The ConanTheLibrarian source location is given.</td>
+</tr>
+<tr>
+<td><a href="../Specification/METIS_AIT_Archive_Specification.md#r-arc-056">R_ARC_056</a></td>
+<td>Retain earlier delivery capabilities</td>
+<td>Phase 1 scope</td>
+<td>Not applicable in Phase 1</td>
+<td>Regression against earlier archive delivery phases starts in Phase 2.</td>
+</tr>
+<tr>
+<td><a href="../Specification/METIS_AIT_Archive_Specification.md#r-arc-057">R_ARC_057</a></td>
+<td>Delivery verification report</td>
+<td><a href="#3-phase-1-requirements-matrix">This matrix</a></td>
+<td>Delivery described</td>
+<td>This report maps Phase 1 requirements to delivery descriptions and gaps.</td>
+</tr>
+<tr>
+<td><a href="../Specification/METIS_AIT_Archive_Specification.md#r-arc-301">R_ARC_301</a></td>
+<td>Fallback for nonconforming simulations</td>
+<td><a href="#24-d4-test-for-consistency">D4</a></td>
+<td>Limitations reported</td>
+<td>The report attributes unsupported LM_IMAGE_SKY_RAW and N_IMAGE_SKY_RAW files to differing DPR keywords.</td>
+</tr>
+<tr>
+<td><a href="../Specification/METIS_AIT_Archive_Specification.md#r-arc-304">R_ARC_304</a></td>
+<td>Fallback for restricted WISE distribution</td>
+<td><a href="#22-d2-metiswise-python-package">D2</a></td>
+<td>Limitations reported</td>
+<td>The required <code>commonwise</code> dependency is not yet open source but is already accessible without password.</td>
+</tr>
+</tbody>
+</table>
 <!--
 LocalWords:  AST SPE LIS 10s 60k
  -->
