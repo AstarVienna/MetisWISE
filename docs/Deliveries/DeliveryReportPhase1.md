@@ -33,7 +33,15 @@
 
 ## 1 METIS AIT Archive Delivery Report Phase 1
 
-This report describes the delivery corresponding to Statement of Work TT-MTS-SOW-001 and Project Order PO-TT-Entropynaut-261215-14.
+This report describes the delivery corresponding to the [Statement of Work (SOW), TT-MTS-SOW-001](#11-reference-documents), and the [Project Order (PO), PO-TT-Entropynaut-261215-14](#11-reference-documents). Both documents are version 1, dated 2026/12/14.
+
+### 1.1 Reference documents
+
+| Citation key | Document / source | Document number / issue | Location / availability |
+| --- | --- | --- | --- |
+| SOW | Statement of Work | TT-MTS-SOW-001, version 1, 2026/12/14 | |
+| PO | Project Order | PO-TT-Entropynaut-261215-14, version 1, 2026/12/14 | |
+| DRLD | Data Reduction Library Design | E-REP-AST-MET-1006, 1.0 | [METIS DRLD repository](https://github.com/AstarVienna/METIS_DRLD) |
 
 ## 2 Deliveries
 
@@ -76,11 +84,11 @@ The consistency with the pipeline is verified by ingesting all files from the si
 
 Subsequent releases of MetisWISE will use the Pipeline as the source of truth to ensure compatibility with the pipeline.
 
-### D5 Initial ingestion script
+### 2.5 D5 Initial ingestion script
 
 The ingestion services is a podman image called `ConanTheLibrarian` hosted at https://gitlab.strw.leidenuniv.nl/metis-ait-leiden/metis-drs-setup/-/tree/main/ConanTheLibrarian.
 
-### D6 Interfaces ready
+### 2.6 D6 Interfaces ready
 
 Interfaces 1, 3 and 4 available for functional testing on development infrastructure (see Specification).
 
@@ -88,11 +96,6 @@ Interfaces 1, 3 and 4 available for functional testing on development infrastruc
 - Interface 2 is not yet ready.
 - Interface 3 can be used by visiting the dbviewer container when starting a `METIS_Environment`.
 - Interface 4 can be used by importing `metiswise` from the `MetisWISE` Python package.
-
-<!--
-TODO
-- reference documents
--->
 
 <!--
 LocalWords:  AST SPE LIS 10s 60k
