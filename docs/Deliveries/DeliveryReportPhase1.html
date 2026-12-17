@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>METIS AIT Archive Delivery Report Phase 1</title>
+  <style>/* METIS palette and typography taken from the supplied LaTeX template. */
+:root {
+  --metis-brown: #632423;
+  --metis-rose: #e5b8b7;
+  --metis-pale: #f2dbdb;
+}
+
+* { box-sizing: border-box; }
+html { background: #e9e7e4; color: #222; }
+body {
+  max-width: 210mm;
+  margin: 2rem auto;
+  background: white;
+  box-shadow: 0 4px 28px #0002;
+  font: 11pt/1.45 "Times New Roman", Times, serif;
+}
+main { padding: 18mm 23mm 22mm; }
+h1, h2, h3, h4, th, .running-header, .running-footer, .cover-metadata, .approvals {
+  font-family: Arial, Helvetica, sans-serif;
+}
+h1, h2, h3, h4 { line-height: 1.2; }
+h2 { margin: 1.7em 0 .7em; font-size: 23pt; font-variant: small-caps; font-weight: normal; }
+h3 { margin: 1.3em 0 .6em; font-size: 17pt; font-weight: normal; }
+h4 { font-size: 13pt; }
+p { margin: .6em 0; }
+a { color: var(--metis-brown); text-underline-offset: .15em; }
+img { max-width: 100%; }
+table { width: 100%; border-collapse: collapse; margin: 1em 0; font-size: 10pt; }
+th, td { padding: .45em .6em; border: 1px solid var(--metis-brown); text-align: left; vertical-align: top; }
+th { background: var(--metis-rose); font-weight: bold; }
+tbody tr:nth-child(even) { background: #fcf7f7; }
+td { overflow-wrap: anywhere; }
+table.requirement, table.verification-matrix { table-layout: fixed; }
+table.requirement th:first-child, table.requirement td:first-child,
+table.verification-matrix th:first-child, table.verification-matrix td:first-child { width: 9em; }
+blockquote { margin: 1em 0; padding: .3em 1em; border-left: 3px solid var(--metis-brown); background: #faf5f5; color: #555; }
+code { font: .88em/1.4 monospace; background: #f2f2f2; padding: .1em .2em; overflow-wrap: anywhere; }
+pre { padding: 1em; border: 1px solid #ccc; background: #f2f2f2; white-space: pre-wrap; }
+pre code { padding: 0; }
+.running-header { display: flex; gap: 1em; padding: 6mm 0 2mm; margin: 0 23mm; border-bottom: .5pt solid var(--metis-brown); font-size: 8pt; }
+.running-header span:first-child { flex: 1; }
+.running-header span:not(:first-child) { white-space: nowrap; }
+.running-footer { display: flex; justify-content: space-between; align-items: center; margin: 0 23mm; padding: 0 0 8mm; font-size: 8pt; }
+.running-footer img { width: 25mm; }
+.cover { min-height: 235mm; display: flex; flex-direction: column; }
+.cover-logo { width: 66.9mm; align-self: flex-start; }
+.cover-title { margin: auto 0; padding: 18mm 0; }
+.cover h1 { font-size: 34pt; font-weight: normal; color: var(--metis-brown); border-top: 1.5pt solid var(--metis-brown); border-bottom: 1.5pt solid var(--metis-brown); padding: .3em 0; margin: 0 0 .5em; }
+.cover-metadata table { width: auto; font-size: 14pt; }
+.cover-metadata thead { display: none; }
+.cover-metadata td { border: 0; padding: .15em 1em .15em 0; background: white; }
+.cover-metadata td:first-child { font-size: 10pt; color: #555; }
+.approvals h2 { font-size: 10pt; font-variant: normal; margin: 0; }
+.approvals table { font-size: 9pt; border-top: 1.5pt solid var(--metis-brown); border-bottom: 1.5pt solid var(--metis-brown); }
+.approvals th, .approvals td { border-width: 0 0 1px; background: white; }
+.approvals th { font-size: 8pt; }
+.document-body { border-top: 1px solid var(--metis-brown); }
+.document-body ul, .document-body ol { margin: .8em 0; padding-left: 1.6em; }
+.document-body ul { list-style-type: square; }
+.document-body li { margin: .45em 0; padding-left: .25em; }
+.document-body li::marker { color: var(--metis-brown); }
+.document-body ol > li::marker { font-weight: bold; }
+.document-body li > ul, .document-body li > ol { margin: .35em 0 .5em; }
+.document-body li > ul { list-style-type: circle; }
+.document-body li li { margin: .25em 0; }
+.document-body li > p { margin: .35em 0; }
+.requirements-appendix { margin-top: 3em; }
+.requirements-appendix table { font-size: 9pt; }
+.requirements-appendix td:first-child { white-space: nowrap; }
+
+@media (max-width: 650px) {
+  body { margin: 0; box-shadow: none; }
+  main { padding: 7mm; }
+  .running-header, .running-footer { margin: 0 7mm; }
+  .running-header { flex-wrap: wrap; }
+  .cover { min-height: 90vh; }
+  .cover h1 { font-size: 28pt; }
+  th, td { padding: .3em; }
+  .requirements-appendix td:first-child { white-space: normal; }
+}
+
+@page { size: A4; margin: 22mm 23mm 20mm; }
+@media print {
+  html, body { background: white; }
+  body { max-width: none; margin: 0; box-shadow: none; font-size: 11pt; }
+  main { padding: 0; }
+  .running-header { position: fixed; top: -15mm; left: 0; right: 0; margin: 0; padding-top: 0; }
+  .running-footer { position: fixed; bottom: -15mm; left: 0; right: 0; margin: 0; padding: 0; }
+  .cover { min-height: 253mm; break-after: page; }
+  .cover-title { padding: 10mm 0; }
+  .document-body { border: 0; }
+  h2, h3, h4 { break-after: avoid; }
+  tr, img, pre { break-inside: avoid; }
+  thead { display: table-header-group; }
+  a { color: inherit; text-decoration: none; }
+  p { orphans: 3; widows: 3; }
+  #contents, #introduction, [id="1-introduction"], .requirements-appendix { break-before: page; }
+  th, blockquote { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
+</style>
+</head>
+<body>
+  <header class="running-header" aria-hidden="true">
+    <span>METIS AIT Archive Delivery Report Phase 1</span><span>ENT-TT-MTS-DLV-001</span>
+    <span>0.1</span><span>2026-12-16</span>
+  </header>
+  <main>
+    <section class="cover" aria-labelledby="document-title">
+      <img class="cover-logo" src="assets/metis-logo.png" alt="METIS">
+      <div class="cover-title">
+        <h1 id="document-title">METIS AIT Archive Delivery Report Phase 1</h1>
+        <div class="cover-metadata"><table>
+<thead>
+<tr>
+<th>Document field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Document number</td>
+<td>ENT-TT-MTS-DLV-001</td>
+</tr>
+<tr>
+<td>Issue</td>
+<td>0.1</td>
+</tr>
+<tr>
+<td>Issue date</td>
+<td>2026-12-16</td>
+</tr>
+<tr>
+<td>Work package</td>
+<td>2.5.2</td>
+</tr>
+</tbody>
+</table></div>
+      </div>
+      <div class="approvals"><h2 id="signature-and-approval">Signature and approval</h2>
+        <table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Name</th>
+<th>Date / approval record</th>
+<th>Signature</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Prepared</td>
+<td>H. Buddelmeijer</td>
+<td>2026-12-16</td>
+<td></td>
+</tr>
+<tr>
+<td>Reviewed</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Approved</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Released</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+      </div>
+    </section>
+    <article class="document-body">
+      <h2 id="revision-history">Revision history</h2>
+<table>
+<thead>
+<tr>
+<th>Issue</th>
+<th>Date</th>
+<th>Owner</th>
+<th>Changes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.1</td>
+<td>2026-12-16</td>
+<td>H. Buddelmeijer</td>
+<td>Initial Draft</td>
+</tr>
+</tbody>
+</table>
+<h2 id="contents">Contents</h2>
+<ul>
+<li><a href="#signature-and-approval">Signature and approval</a></li>
+<li><a href="#revision-history">Revision history</a></li>
+<li><a href="#1-metis-ait-archive-delivery-report-phase-1">1 METIS AIT Archive Delivery Report Phase 1</a></li>
+<li><a href="#2-deliveries">2 Deliveries</a></li>
+</ul>
+<h2 id="1-metis-ait-archive-delivery-report-phase-1">1 METIS AIT Archive Delivery Report Phase 1</h2>
+<p>This report describes the delivery corresponding to Statement of Work TT-MTS-SOW-001 and Project Order PO-TT-Entropynaut-261215-14.</p>
+<h2 id="2-deliveries">2 Deliveries</h2>
+<p>D1. Development database and data-server systems, deployed for Phase 1 functional testing.
+D2. Installable MetisWISE Python package (pip or conda), including the raw-data model and simulated raw-data ingestion/query/retrieval functions.
+D3. Database initialization scripts and development/test setup scripts.
+D4. Tests for consistency with METIS DRLD and Pipeline, with test results.
+D5. Initial ingestion script for use in the Leiden integration hall.
+D6. Interfaces 1, 3 and 4 available for functional testing on development infrastructure; Interface 2 is not ready.</p>
+<h3 id="21-d1-development-database">2.1 D1 Development database</h3>
+<p>The development database is ran locally and can be deployed in three ways:</p>
+<ul>
+<li>By running the test suite of <code>MetisWISE</code> (see D2).</li>
+<li>Through <code>podman-compose</code> as described in <code>METIS_Environments</code>.</li>
+<li>Manually by following the podman files in <code>METIS_Environments</code>.</li>
+</ul>
+<p>The <code>METIS_Environments</code> code can be found at https://github.com/AstarVienna/METIS_Environments, see the <a href="https://github.com/AstarVienna/METIS_Environments/blob/main/README.md">README.md</a> for usage instructions.</p>
+<h3 id="22-d2-metiswise-python-package">2.2 D2 MetisWISE Python package</h3>
+<p>This delivery corresponds to version 0.0.6 of the MetisWISE Python package.
+The MetisWISE Python package can be found as</p>
+<ul>
+<li>Wheels package on https://pip.entropynaut.com/packages/metiswise/metiswise-0.0.6-py3-none-any.whl.</li>
+<li>Source package on https://pip.entropynaut.com/packages/metiswise/metiswise-0.0.6.tar.gz.</li>
+<li>Source repository on https://github.com/AstarVienna/MetisWISE/tree/v0.0.6.</li>
+</ul>
+<p>For the installation instructions, see the package <a href="https://github.com/AstarVienna/MetisWISE/tree/v0.0.6">README.md</a>.</p>
+<h3 id="23-d3-database-initialization-scripts">2.3 D3 Database Initialization scripts</h3>
+<p>The database initialization script is the <a href="https://github.com/AstarVienna/MetisWISE/blob/v0.0.6/metiswise/tools/dbtestsetup.py"><code>dbtestsetup.py</code></a> script.</p>
+<h3 id="24-d4-test-for-consistency">2.4 D4 Test for consistency</h3>
+<p>The consistency tests with the Data Reduction Library Design (DRLD) is implicit, as this version of the archive creates the data model from the DRLD.</p>
+<p>The consistency with the pipeline is verified by ingesting all files from the simulations and Pipeline release with the <a href="https://github.com/AstarVienna/MetisWISE/blob/v0.0.6/metiswise/tools/ingest_file.py"><code>ingest_file.py</code></a> script.  The only data products that could not be ingested were <code>LM_IMAGE_SKY_RAW</code> and <code>N_IMAGE_SKY_RAW</code> files, because these used different <code>DPR</code> keywords than described in the DRLD.</p>
+<p>Subsequent releases of MetisWISE will use the Pipeline as the source of truth to ensure compatibility with the pipeline.</p>
+<!--
+TODO
+- reference documents
+-->
+
+<!--
+LocalWords:  AST SPE LIS 10s 60k
+ -->
+    </article>
+  </main>
+  <footer class="running-footer" aria-hidden="true">
+    <span>ENT-TT-MTS-DLV-001</span>
+    <img src="assets/metis-mark.png" alt="">
+  </footer>
+</body>
+</html>
