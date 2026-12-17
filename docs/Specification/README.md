@@ -74,7 +74,8 @@ When specification files are staged, the hook runs `update_contents.py` and then
 stops the commit: review the updates, stage both files, and retry the commit.
 Unstaged changes to the Markdown, stylesheet, or either tool must be staged or
 stashed first, so the generated HTML matches the inputs being committed.
-Commits unrelated to the specification skip these tools.
+The delivery report is handled independently by the same hook. Changes to the
+hook itself check both documents; unrelated commits skip both tools.
 
 The hook uses `docs/Specification/.venv/bin/python`, the repository's
 `.venv/bin/python`, or `python3`, in that order. Install the Markdown dependency

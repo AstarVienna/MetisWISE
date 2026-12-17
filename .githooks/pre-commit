@@ -3,37 +3,48 @@ set -eu
 
 cd "$(git rev-parse --show-toplevel)"
 
-# Unrelated commits do not need the optional documentation dependencies.
-if git diff --cached --quiet -- docs/Specification .githooks/pre-commit; then
-    exit 0
-fi
+documents="docs/Specification/METIS_AIT_Archive_Specification
+ docs/Deliveries/DeliveryReportPhase1"
 
-document=docs/Specification/METIS_AIT_Archive_Specification
-tools=docs/Specification/tools
+# Check all affected inputs before generating anything, preserving partial staging.
+for document in $documents; do
+    directory=${document%/*}
+    tools=$directory/tools
+    if git diff --cached --quiet -- "$directory" .githooks/pre-commit; then
+        continue
+    fi
+    if ! git diff --quiet -- "$document.md" "$directory/assets/metis.css" \
+        "$tools/update_contents.py" "$tools/render.py"; then
+        echo "$directory inputs have unstaged edits. Stage or stash them before committing." >&2
+        exit 1
+    fi
+done
 
-# Generate from exactly the inputs being committed, preserving partial staging.
-if ! git diff --quiet -- "$document.md" docs/Specification/assets/metis.css \
-    "$tools/update_contents.py" "$tools/render.py"; then
-    echo "Specification inputs have unstaged edits. Stage or stash them before committing." >&2
-    exit 1
-fi
+updated=0
+for document in $documents; do
+    directory=${document%/*}
+    tools=$directory/tools
+    # Unrelated commits do not need the optional documentation dependencies.
+    if git diff --cached --quiet -- "$directory" .githooks/pre-commit; then
+        continue
+    fi
 
-if [ -x docs/Specification/.venv/bin/python ]; then
-    python=docs/Specification/.venv/bin/python
-elif [ -x .venv/bin/python ]; then
-    python=.venv/bin/python
-else
-    python=python3
-fi
+    if [ -x "$directory/.venv/bin/python" ]; then
+        python=$directory/.venv/bin/python
+    elif [ -x .venv/bin/python ]; then
+        python=.venv/bin/python
+    else
+        python=python3
+    fi
 
-"$python" "$tools/update_contents.py"
-"$python" "$tools/render.py"
+    "$python" "$tools/update_contents.py"
+    "$python" "$tools/render.py"
 
-if ! git diff --quiet -- "$document.md" "$document.html"; then
-    cat >&2 <<'MESSAGE'
-Updated the specification. Review and stage the Markdown and HTML, then retry:
-  git add docs/Specification/METIS_AIT_Archive_Specification.md \
-    docs/Specification/METIS_AIT_Archive_Specification.html
-MESSAGE
-    exit 1
-fi
+    if ! git diff --quiet -- "$document.md" "$document.html" || \
+        ! git ls-files --error-unmatch "$document.html" >/dev/null 2>&1; then
+        echo "Updated $document. Review and stage the Markdown and HTML, then retry:" >&2
+        echo "  git add $document.md $document.html" >&2
+        updated=1
+    fi
+done
+exit "$updated"
